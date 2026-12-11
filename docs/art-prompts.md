@@ -217,3 +217,13 @@ The first screen on the phone in the landing page. Right now it is cut from the 
 - All five props read at phone size. If it's crowded, drop the truck first.
 - The button is the same yellow, the same height and as wide as the Kick the Can button.
 - No extra words or made-up logos.
+
+## Music
+
+Two loops. Made in the same tool as the Kick the Can track. Instrumental, no vocals, 30 to 60 seconds, so they loop clean. Save as mp3. Each page plays its own loop after the first tap, with a sound button that every page remembers.
+
+**assets/hub/music.mp3** (the CAN GAMES landing)
+> Upbeat 16-bit video game menu music, chiptune with a stadium marching band feel. Punchy drums, bright brass-like square wave lead, a big crowd-chant rhythm. Gameday energy, not frantic. Instrumental, seamless loop, 45 seconds.
+
+**assets/cooler-tetris/music.mp3** (Cooler Tetris)
+> Driving 16-bit puzzle game music, chiptune, steady tempo around 130 bpm, a catchy bouncing bass line and a playful lead that repeats, with a tailgate party feel. Builds focus, not stress. Instrumental, seamless loop, 45 seconds.

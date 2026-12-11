@@ -55,6 +55,8 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 .box button,.box a{font:14px/1 pix,monospace;min-height:48px;padding:16px 14px;margin:4px;border:0;cursor:pointer;background:#fde102;color:#020a3c;box-shadow:inset 0 -5px 0 #b86c00,0 0 0 3px #020a3c;text-decoration:none;display:inline-block}
 .box #no{background:#1238e8;color:#fff;box-shadow:inset 0 -5px 0 #04127a,0 0 0 3px #020a3c}.box a{font-size:10px}
 button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* the sound button, bottom right of the picture */
+.mute{position:absolute;z-index:4;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:#020a3c;color:#fcf7ed;cursor:pointer;box-shadow:0 0 0 3px #fcf7ed}
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){#track,#zoom{transition:none}#track.nudge,#hint button{animation:none}}
 </style>
@@ -71,10 +73,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
   <div id="dots" aria-hidden="true"><i></i></div>
 </div></div>
 <p id="say" aria-live="polite"></p>
+<button class="mute" type="button"></button>
 <div id="gate"><div class="box">
   <div id="ask"><h1>21 OR OVER?</h1><button id="yes">YES</button><button id="no">NOT YET</button><p>ENJOY RESPONSIBLY.<br>CONCEPT. NOT FINAL.</p></div>
   <div id="later" hidden><h1>SEE YOU THEN.</h1><p>THE GAMES WILL WAIT.</p><p><a href="https://www.responsibility.org" target="_blank" rel="noopener">RESPONSIBILITY.ORG</a></p></div>
 </div></div>
+<script src="games/shared/music.js"></script>
 <script>
 'use strict';
 {
@@ -122,7 +126,7 @@ function show() {
 function pick() {
   if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
   const gm = GAMES[at - 1]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; }
-  const go = () => { location.href = gm.href; };
+  const go = () => { location.href = gm.href; }; Music.fade();
   if (reduce) return go();
   const r = screen.getBoundingClientRect(), c = $('col').getBoundingClientRect(), z = document.createElement('div'); z.id = 'zoom';   // the screen comes up to full size
   z.innerHTML = gm.hasArt ? `<img src="${gm.art}" alt="">` : ''; Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '14px' }); document.body.append(z);
@@ -141,8 +145,10 @@ stage.addEventListener('pointerup', e => {
 });
 let touched = false; const nudge = () => { if (touched || reduce || at !== 0 || !$('gate').hidden) return; track.classList.remove('nudge'); void track.offsetWidth; track.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
 setInterval(nudge, 5000); stage.addEventListener('pointerdown', () => { touched = true; }); addEventListener('keydown', () => { touched = true; });
+const tune = () => Music.start(null, 'assets/hub/music.mp3');   // after the YES tap, or the first tap when the gate is skipped
+addEventListener('pointerdown', () => { if ($('gate').hidden) tune(); });
 const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
-$('yes').onclick = () => { try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
+$('yes').onclick = () => { tune(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 bend(); show();
 // the 21+ gate on every visit to the site. Coming back from a game (?back) skips it once you've said yes in this tab

@@ -76,9 +76,9 @@ addEventListener('resize', size);
 
 /* ---- sound ---- */
 const A = { x: null, on: true };
-function wake() { if (!A.x) try { A.x = new (window.AudioContext || window.webkitAudioContext); } catch {} A.x?.resume?.(); }
+function wake() { if (!A.x) try { A.x = new (window.AudioContext || window.webkitAudioContext); } catch {} A.x?.resume?.(); if (A.x && window.Music) Music.start(A.x, '../../assets/cooler-tetris/music.mp3'); }   // the loop, if it's there
 function tone(f, d, { at = 0, type = 'square', v = .05, to } = {}) {
-  if (!A.x || !A.on) return; const t = A.x.currentTime + at, o = A.x.createOscillator(), e = A.x.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  if (!A.x || !(window.Music ? Music.on : A.on)) return; const t = A.x.currentTime + at, o = A.x.createOscillator(), e = A.x.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
   e.gain.setValueAtTime(v, t); e.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(e).connect(A.x.destination); o.start(t); o.stop(t + d + .02);
 }
 const sfx = {
@@ -318,7 +318,7 @@ cv.addEventListener('pointermove', e => {
 const up = () => { if (touch && !touch.moved && !touch.dropped && performance.now() - touch.t < 320 && !G.soft) turn(); touch = null; G.soft = false; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { touch = null; G.soft = false; });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { location.href = '../../?back'; return; }   // back to CAN GAMES, like the button
+  if (e.key === 'Escape') { window.Music?.fade(); location.href = '../../?back'; return; }   // back to CAN GAMES, like the button
   if (G.phase === 'gate') return; wake();
   if ((e.key === 'Enter' || e.key === ' ') && (G.phase === 'title' || retry())) { G.said = 0; G.over = null; fresh(); e.preventDefault(); return; }
   if (G.phase !== 'play') return;
