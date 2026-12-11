@@ -318,6 +318,7 @@ cv.addEventListener('pointermove', e => {
 const up = () => { if (touch && !touch.moved && !touch.dropped && performance.now() - touch.t < 320 && !G.soft) turn(); touch = null; G.soft = false; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { touch = null; G.soft = false; });
 addEventListener('keydown', e => {
+  if (e.key === 'Escape') { location.href = '../'; return; }   // back to CAN GAMES, like the button
   if (G.phase === 'gate') return; wake();
   if ((e.key === 'Enter' || e.key === ' ') && (G.phase === 'title' || retry())) { G.said = 0; G.over = null; fresh(); e.preventDefault(); return; }
   if (G.phase !== 'play') return;
