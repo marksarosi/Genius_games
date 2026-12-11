@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); A = os.path.join(H, 'assets', 'hub')
 # the phone screen's corners in landing.png: top left, top right, bottom left, bottom right. The phone leans, so the right edge slants
-Q = [(250, 256), (683, 256), (254, 1224), (725, 1224)]; SW, SH = 433, 968
+Q = [(250, 256), (683, 256), (254, 1223), (690, 1223)]; SW, SH = 433, 968
 def homography(w, h, q):   # the rectangle w x h onto the four corners q. The same numbers drive PIL here and CSS matrix3d in the page
     src = [(0, 0), (w, 0), (0, h), (w, h)]; M = []; v = []
     for (x, y), (X, Y) in zip(src, q): M += [[x, y, 1, 0, 0, 0, -x * X, -y * X], [0, 0, 0, x, y, 1, -x * Y, -y * Y]]; v += [X, Y]

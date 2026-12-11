@@ -83,7 +83,7 @@ const GAMES = [
   { id: 'the-exit-spot', name: 'THE EXIT SPOT', week: 'WEEK 5', art: '../assets/hub/the-exit-spot.png', verb: 'COMING SOON' },
 ];
 /* where the phone's screen is in landing.png: tools/landing_art.py writes the same corners to landing.json */
-const LAND = { size: [941, 1672], screen: [433, 968], quad: [[250, 256], [683, 256], [254, 1224], [725, 1224]] };
+const LAND = { size: [941, 1672], screen: [433, 968], quad: [[250, 256], [683, 256], [254, 1223], [690, 1223]] };
 const $ = id => document.getElementById(id), track = $('track'), dots = $('dots'), screen = $('screen'), stage = $('stage');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, say = t => { $('say').textContent = t; };
 let at = 0; try { const s = sessionStorage.getItem('gg-door'); if (s !== null) at = +s; } catch {}   // slide 0 is the CAN GAMES screen, then one per game
