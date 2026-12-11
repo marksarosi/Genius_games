@@ -159,6 +159,7 @@ function play(gm) {   // the game, full screen, inside this page. Its back butto
 }
 function shut() { if (!frame) return; frame.remove(); frame = null; $('zoom')?.remove(); Music.play(HUB); Music.unfade(); show(); }
 Music.host = true; Music.closeGame = () => { if (history.state?.game) history.back(); else shut(); };
+Music.frameHome = () => { if (history.state?.game) history.go(-2); else shut(); };   // the frame went to a page of its own (CAN GAMES), so step back past it too
 addEventListener('popstate', () => shut());
 addEventListener('message', e => { if ((e.origin === 'https://ktk.sarosi.wtf' || e.source === frame?.contentWindow) && e.data === 'cangames:back') Music.closeGame(); });   // Kick the Can's back button, from inside the frame
 const tune = () => Music.start(null, HUB);   // after the YES tap, or the first tap when the gate is skipped
@@ -167,6 +168,8 @@ const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeo
 $('yes').onclick = () => { tune(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 bend(); show();
+// a game's back link loaded CAN GAMES inside CAN GAMES' own game frame (Kick the Can's can): close the frame instead
+try { if (window.parent !== window && parent.Music?.host) { parent.Music.frameHome(); throw 0; } } catch (e) { if (e === 0) throw 'closed'; }
 // the 21+ gate on every visit to the site. Coming back from a game (?back) skips it once you've said yes in this tab
 try { if (/[?&]back\b/.test(location.search) && sessionStorage.getItem('gg-21')) { open(); tune(); } } catch {}   // back from a game: try the music now. If the phone holds it, the first tap starts it
 if (location.search) history.replaceState(null, '', location.pathname);
