@@ -46,7 +46,7 @@ print('screen', SW, SH, 'coeffs', [round(x, 6) for x in c])
 
 # front doors drawn taller than 941x1672 (raw/<id>.png): fit to the phone screen's width like the CAN GAMES screen,
 # button centred at y 892, lockup kept. Written at 2x as <id>.png; the hub shows it with fit: 'screen'
-for n in ('seat-upgrade',):
+for n in ():   # none now: Seat Sneak's door is built to size by tools/seat_door.py
     p = os.path.join(A, 'raw', n + '.png')
     if not os.path.exists(p): continue
     im = Image.open(p).convert('RGB'); k = np.asarray(im).astype(int)
