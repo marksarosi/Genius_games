@@ -95,9 +95,10 @@ Paste the style line at the start of every prompt.
 
 **Checks before you send them**
 - Pixels the same size across all of them (zoom in and compare)
-- Pieces fill their image edge to edge at the exact shape asked: can, dip 1x1, ice 1x1, brats 2x1, buns 3x1
+- Pieces fill their image edge to edge at the exact shape asked: can and dip 1x1, ice 2x2, brats 2x1, buns 3x1
 - Cooler floor empty
 - Transparent where it says transparent
+
 ---
 
 ## Seat Upgrade
