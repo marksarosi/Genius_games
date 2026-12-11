@@ -51,7 +51,8 @@ for n in ('seat-upgrade',):
     if not os.path.exists(p): continue
     im = Image.open(p).convert('RGB'); k = np.asarray(im).astype(int)
     rows = np.where((((k[..., 0] > 220) & (k[..., 1] > 170) & (k[..., 2] < 90)).sum(1)) > im.width * .6)[0]
-    rows = rows[rows > im.height * .8]; s = 2 * SW / im.width
-    im = im.resize((2 * SW, round(im.height * s)), Image.LANCZOS); top = max(0, round(2 * 892 - (rows.min() + rows.max()) / 2 * s))
+    rows = rows[rows > im.height * .8]; mid = (rows.min() + rows.max()) / 2
+    s = (2 * 892 - 2 * 34) / mid   # tall enough to clear the phone's notch at the top (34 down), with the button still at y 892
+    im = im.resize((2 * SW, round(im.height * s)), Image.LANCZOS); top = round(2 * 892 - mid * s)   # a few percent wider than tall: too little to see
     out = Image.new('RGB', (2 * SW, 2 * SH), tuple(int(v) for v in np.asarray(im)[-2, SW])); out.paste(im, (0, top))
     out.save(os.path.join(A, n + '.png'), optimize=True); print(n, 'front door, top', top, 'button rows', rows.min(), rows.max())

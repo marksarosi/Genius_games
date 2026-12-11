@@ -249,7 +249,9 @@ function hudClock() {
 }
 function words(y) { if (!G.word || G.wordT <= 0) return; const [a, b] = G.word; text(a, W / 2, y, 14, { font: 'slab' }); if (b) text(b, W / 2, y + 16 * u, 6.5, { col: YEL }); }
 function title() {
-  night(); text('SEAT', W / 2, LH * .22 * u, 26, { font: 'slab' }); text('SNEAK', W / 2, LH * .22 * u + 28 * u, 26, { font: 'slab' });
+  night();
+  if (P.logo) { const w = 150 * u, h = P.logo.height * w / P.logo.width; draw(P.logo, W / 2 - w / 2, LH * .22 * u - 20 * u, w, h); }   // the SEAT SNEAK lockup
+  else { text('SEAT', W / 2, LH * .22 * u, 26, { font: 'slab' }); text('SNEAK', W / 2, LH * .22 * u + 28 * u, 26, { font: 'slab' }); }
   const ty = P.binoculars ? H * .62 : H * .5;
   if (P.binoculars) { const im = P.binoculars, top = LH * .22 * u + 44 * u, h = ty - 12 * u - top, w = im.width * h / im.height; draw(im, W / 2 - w / 2, top, w, h); }   // him, top row, glasses up
   ['BUY THE CHEAP SEATS.', 'FIND AN EMPTY ONE ON THE 50.', 'SNEAK DOWN BY HALFTIME.', 'FREEZE WHEN THE USHER LOOKS.'].forEach((s, i) => text(s, W / 2, ty + i * 12 * u, 6, { col: i < 3 ? WHITE : YEL }));
