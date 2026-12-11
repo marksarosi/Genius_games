@@ -1,14 +1,15 @@
 """Writes the CAN GAMES music: original 8-bit loops, made here from notes. Square wave lead, a thin square arpeggio,
 triangle bass, noise drums. Each loops clean.
   assets/cooler-tetris/music.mp3  Cooler Tetris. C major, 132 bpm, bouncy. Not the Tetris theme.
-  assets/hub/music.mp3            the CAN GAMES landing. G major, 116 bpm, a stadium march with HEY hits.
+  assets/hub/music.mp3            the CAN GAMES landing. A college fight song: B flat, 120 bpm, brass in thirds,
+                                  tuba oom-pah, horn stabs, snare cadence, HEY hits.
 Run: python3 tools/chiptunes.py (needs ffmpeg)"""
 import os, subprocess, numpy as np
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SR = 44100
-N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
+N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}; N.update(Bb=10, Eb=3, Ab=8)
 def hz(n): return 440 * 2 ** ((N[n[:-1]] + 12 * (int(n[-1]) + 1) - 69) / 12)
-CH = {'C': ['C', 'E', 'G'], 'Am': ['A', 'C', 'E'], 'F': ['F', 'A', 'C'], 'G': ['G', 'B', 'D'], 'Em': ['E', 'G', 'B'], 'D': ['D', 'F#', 'A']}
+CH = {'C': ['C', 'E', 'G'], 'Am': ['A', 'C', 'E'], 'F': ['F', 'A', 'C'], 'G': ['G', 'B', 'D'], 'Em': ['E', 'G', 'B'], 'D': ['D', 'F#', 'A'], 'Bb': ['Bb', 'D', 'F'], 'Eb': ['Eb', 'G', 'Bb'], 'Gm': ['G', 'Bb', 'D']}
 # the tune: (note, eighths) per bar, eight eighths a bar. R is a rest
 CA = [('C', [('E5', 2), ('G5', 1), ('E5', 1), ('C5', 2), ('D5', 1), ('E5', 1)]),
      ('Am', [('C5', 2), ('A4', 2), ('C5', 1), ('E5', 2), ('D5', 1)]),
@@ -26,42 +27,24 @@ CB = [('F', [('A5', 1), ('A5', 1), ('G5', 1), ('A5', 1), ('C6', 2), ('A5', 2)]),
      ('G', [('G5', 1), ('A5', 1), ('B5', 1), ('D6', 1), ('B5', 2), ('G5', 2)]),
      ('C', [('C6', 2), ('G5', 1), ('E5', 1), ('G5', 2), ('C6', 2)]),
      ('G', [('D6', 2), ('B5', 1), ('G5', 1), ('D5', 2), ('G5', 1), ('B5', 1)])]
-# the CAN GAMES landing: a march. Brassy lead, snare rolls into each part, the crowd's HEY on the last bar
-HA = [('G', [('G4', 1), ('B4', 1), ('D5', 2), ('B4', 1), ('D5', 1), ('G5', 2)]),
-      ('D', [('F#5', 2), ('E5', 1), ('D5', 1), ('A4', 2), ('D5', 2)]),
-      ('Em', [('E5', 1), ('G5', 1), ('B5', 2), ('A5', 1), ('G5', 1), ('E5', 2)]),
-      ('C', [('G5', 3), ('E5', 1), ('C5', 4)]),
-      ('G', [('G4', 1), ('B4', 1), ('D5', 2), ('G5', 1), ('A5', 1), ('B5', 2)]),
-      ('D', [('A5', 2), ('F#5', 1), ('D5', 1), ('A5', 2), ('D6', 2)]),
-      ('C', [('C6', 1), ('B5', 1), ('A5', 1), ('G5', 1), ('E5', 2), ('C6', 2)]),
-      ('D', [('B5', 1), ('A5', 1), ('F#5', 1), ('A5', 1), ('D6', 4)])]
-HB = [('C', [('E5', 2), ('E5', 1), ('G5', 1), ('C6', 2), ('G5', 2)]),
-      ('D', [('F#5', 2), ('F#5', 1), ('A5', 1), ('D6', 2), ('A5', 2)]),
-      ('G', [('G5', 1), ('B5', 1), ('D6', 1), ('B5', 1), ('G5', 2), ('D5', 2)]),
-      ('Em', [('E5', 2), ('G5', 1), ('B5', 1), ('E6', 2), ('B5', 2)]),
-      ('C', [('C6', 2), ('B5', 1), ('A5', 1), ('G5', 2), ('E5', 2)]),
-      ('D', [('D5', 1), ('E5', 1), ('F#5', 1), ('A5', 1), ('D6', 2), ('C6', 2)]),
-      ('G', [('B5', 3), ('A5', 1), ('G5', 4)]),
-      ('G', [('G5', 1), ('R', 1), ('G5', 1), ('R', 1), ('G5', 2), ('R', 2)])]
+t_ = lambda n: np.arange(n) / SR
+def env(n, a=.004, r=.04):
+    e = np.ones(n); k = int(a * SR); e[:k] = np.linspace(0, 1, k) if k else e[:k]; k = min(int(r * SR), n); e[-k:] *= np.linspace(1, 0, k); return e
+def add(at, sig):
+    i = int(at * SR); sig = sig[:L - i]; out[i:i + len(sig)] += sig
+def square(f, d, duty=.25, v=.12):
+    n = int(d * SR); ph = (t_(n) * f) % 1; return np.where(ph < duty, 1., -1.) * v * env(n)
+def tri(f, d, v=.22):
+    n = int(d * SR); ph = (t_(n) * f) % 1; return (4 * np.abs(ph - .5) - 1) * v * env(n, r=.02)
+rng = np.random.default_rng(7)
+def noise(d, v, decay):
+    n = int(d * SR); return rng.uniform(-1, 1, n) * v * np.exp(-t_(n) / decay)
+def kick():
+    n = int(.12 * SR); f = 150 * np.exp(-t_(n) * 30) + 45; return np.sin(2 * np.pi * np.cumsum(f) / SR) * .45 * np.exp(-t_(n) * 18)
 def render(SONG, BPM, duty, march, name):
     global L, out
     E8 = 60 / BPM / 2   # one eighth note, in seconds
     L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
-    L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
-    t_ = lambda n: np.arange(n) / SR
-    def env(n, a=.004, r=.04):
-        e = np.ones(n); k = int(a * SR); e[:k] = np.linspace(0, 1, k) if k else e[:k]; k = min(int(r * SR), n); e[-k:] *= np.linspace(1, 0, k); return e
-    def add(at, sig):
-        i = int(at * SR); sig = sig[:L - i]; out[i:i + len(sig)] += sig
-    def square(f, d, duty=.25, v=.12):
-        n = int(d * SR); ph = (t_(n) * f) % 1; return np.where(ph < duty, 1., -1.) * v * env(n)
-    def tri(f, d, v=.22):
-        n = int(d * SR); ph = (t_(n) * f) % 1; return (4 * np.abs(ph - .5) - 1) * v * env(n, r=.02)
-    rng = np.random.default_rng(7)
-    def noise(d, v, decay):
-        n = int(d * SR); return rng.uniform(-1, 1, n) * v * np.exp(-t_(n) / decay)
-    def kick():
-        n = int(.12 * SR); f = 150 * np.exp(-t_(n) * 30) + 45; return np.sin(2 * np.pi * np.cumsum(f) / SR) * .45 * np.exp(-t_(n) * 18)
     for b, (ch, mel) in enumerate(SONG):
         t0 = b * 8 * E8; pass2 = b >= 16
         at = t0
@@ -99,4 +82,64 @@ def render(SONG, BPM, duty, march, name):
     print(dst, round(L / SR, 1), 's')
 
 render(CA + CB + CA + CB, 132, .25, False, ('assets', 'cooler-tetris', 'music.mp3'))
-render(HA + HB + HA + HB, 116, .5, True, ('assets', 'hub', 'music.mp3'))
+
+# ---- the CAN GAMES landing: a marching band fight song ----
+FA = [('Bb', [('F4', 1), ('Bb4', 1), ('D5', 2), ('F5', 2), ('D5', 2)]),
+      ('F', [('C5', 2), ('A4', 1), ('C5', 1), ('F5', 4)]),
+      ('Eb', [('G5', 2), ('F5', 1), ('Eb5', 1), ('D5', 2), ('C5', 2)]),
+      ('Bb', [('D5', 3), ('C5', 1), ('Bb4', 4)]),
+      ('Bb', [('F4', 1), ('Bb4', 1), ('D5', 2), ('F5', 2), ('Bb5', 2)]),
+      ('Gm', [('Bb5', 2), ('G5', 1), ('D5', 1), ('G5', 4)]),
+      ('F', [('C5', 1), ('D5', 1), ('Eb5', 1), ('F5', 1), ('G5', 2), ('A5', 2)]),
+      ('Bb', [('Bb5', 6), ('R', 2)])]
+FB = [('Eb', [('G5', 2), ('G5', 1), ('G5', 1), ('Bb5', 2), ('G5', 2)]),
+      ('Bb', [('F5', 2), ('F5', 1), ('F5', 1), ('D5', 4)]),
+      ('F', [('C5', 1), ('D5', 1), ('Eb5', 1), ('F5', 1), ('A5', 2), ('F5', 2)]),
+      ('Bb', [('D5', 2), ('F5', 2), ('Bb5', 4)]),
+      ('Eb', [('G5', 2), ('Bb5', 1), ('G5', 1), ('Eb5', 2), ('G5', 2)]),
+      ('Bb', [('F5', 2), ('D5', 1), ('F5', 1), ('Bb5', 2), ('D5', 2)]),
+      ('F', [('C5', 1), ('C5', 1), ('D5', 1), ('Eb5', 1), ('F5', 2), ('A5', 2)]),
+      ('Bb', [('Bb5', 2), ('R', 1), ('Bb5', 1), ('Bb5', 2), ('R', 2)])]
+def midi(n): return N[n[:-1]] + 12 * (int(n[-1]) + 1)
+def mhz(m): return 440 * 2 ** ((m - 69) / 12)
+def below(n, ch):   # the chord tone just under the tune: the second trumpet, a third or so down
+    m = midi(n); pcs = [N[c] for c in CH[ch]]
+    for k in range(1, 12):
+        if (m - k) % 12 in pcs and k >= 3: return m - k
+    return m - 12
+def brass(f, d, v):   # a square with a quick swell and a little bite: closer to a horn than a beep
+    n = int(d * SR); t = t_(n); ph = (t * f * (1 + .004 * np.sin(2 * np.pi * 5.5 * t))) % 1
+    duty = .5 - .25 * np.exp(-t * 25); sig = np.where(ph < duty, 1., -1.)
+    e = np.minimum(1, t / .012) * (1 - .25 * np.minimum(1, t / .25)); k = min(int(.03 * SR), n); e[-k:] *= np.linspace(1, 0, k)
+    return sig * v * e
+def snare(v): s = noise(.09, v, .03); s[:int(.03 * SR)] += square(190, .03, .5, v * .3)[:int(.03 * SR)]; return s
+def render_band(SONG, BPM, name):
+    global L, out
+    E8 = 60 / BPM / 2; S16 = E8 / 2
+    L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
+    for b, (ch, mel) in enumerate(SONG):
+        t0 = b * 8 * E8; at = t0
+        for nt, d in mel:   # trumpets: the tune, and a second part under it
+            if nt != 'R':
+                add(at, brass(hz(nt), d * E8 * .9, .1)); add(at, brass(mhz(below(nt, ch)), d * E8 * .9, .06))
+            at += d * E8
+        root, third, fifth = CH[ch]
+        for i in range(0, 8, 2):   # tuba: oom on the beat (root), pah-ish on the next beat (fifth)
+            add(t0 + i * E8, tri(hz((root if i % 4 == 0 else fifth) + '2'), E8 * 1.3, .3))
+        for i in (1, 3, 5, 7):   # horns: short chord stabs on the off beats
+            for c in (third, fifth): add(t0 + i * E8, square(hz(c + '4'), E8 * .45, .5, .025))
+        for i in (0, 4): add(t0 + i * E8, kick())   # bass drum on 1 and 3
+        cad = [1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1] if b % 2 else [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1]
+        for i, hit in enumerate(cad):   # the snare cadence, accents on the beats
+            if hit: add(t0 + i * S16, snare(.16 if i % 4 == 0 else .07))
+        if b % 8 == 0: add(t0, noise(.9, .16, .35))   # a crash at the top of each part
+        if b % 8 == 7:   # a roll into the next part
+            for i in range(8): add(t0 + 4 * E8 + i * S16, snare(.05 + i * .015))
+        if b % 16 == 15:   # HEY: the band stomps with the crowd
+            for i in (0, 3, 4): add(t0 + i * E8, noise(.3, .3, .1)); add(t0 + i * E8, kick())
+    out /= np.max(np.abs(out)) * 1.12
+    pcm = (out * 32767).astype('<i2').tobytes()
+    dst = os.path.join(H, *name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
+    print(dst, round(L / SR, 1), 's')
+render_band(FA + FB + FA + FB, 120, ('assets', 'hub', 'music.mp3'))
