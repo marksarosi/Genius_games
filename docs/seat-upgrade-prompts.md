@@ -43,6 +43,14 @@ Fan 3: skinny dad in a blue puffer vest, a white foam hat shaped like a wedge, b
 Chunky pixels, same scale for all fans, front view, full body head to toe.
 ```
 
+### fans-side.png (the crowd on the stairs screen, in profile)
+The stairs screen is a side view, so the crowd there has to face the field too. Attach fans.png and fans2.png for the look. Make it twice if you like, as fans-side.png and fans-side2.png.
+```
+8-bit pixel art video game sprite, chunky visible pixels, hard edges, no anti-aliasing, limited palette of royal blue, navy, white, silver, grass green, skin tones. No text, no letters. Single object centered, isolated on a flat solid magenta background (#FF00FF), no shadow on the background.
+
+Sprite sheet of the same rowdy NFL fans as the attached images, now seen from the side, all facing right. One fan per row, 4 rows. Each fan shown 2 ways side by side, evenly spaced, same size: 1. sitting (no chair, no seat, nothing under them: the game draws the stadium seat), leaning forward watching the game, 2. standing up cheering, arms in the air, mouth open. Keep each fan's look from the attachments: the painted shirtless guy with the beanie, the curly blue and silver wig with the foam finger, the gray beard with the horned helmet, the football hat with sunglasses. Same scale for all, full body head to toe, all facing right.
+```
+
 ## stands-bg.png (behind the title, the binoculars and the win screen)
 ```
 8-bit pixel art video game background, chunky visible pixels, limited palette of royal blue, navy, white, silver, grass green. Vertical phone screen, 9:19.5 portrait. No text, no letters, no people unless described.

@@ -16,7 +16,7 @@ const USHER = { back: [1.4, 3.2], look: .7, face: [1.3, 2.2], grace: .15 };   //
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/seat-upgrade/', SHARED = '../../assets/shared/', P = {};
 const img = (n, dir) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = i; r(); }; i.onerror = r; i.src = dir + n + '.png'; });
-const FANS = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => ['sit', 'stand', 'away'].map(k => `fan-${i}-${k}`));
+const FANS = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => ['sit', 'stand', 'away', 'side-sit', 'side-stand'].map(k => `fan-${i}-${k}`));
 const fans = () => { let n = 0; while (P[`fan-${n}-sit`]) n++; return n || 4; };   // however many fans the art has
 const load = () => Promise.all([...[...FANS, ...[0, 1, 2, 3, 4, 5].map(i => 'player-' + i), 'usher-0', 'usher-1', 'usher-2', 'stands-bg', 'aisle-bg', 'binoculars', 'caught', 'win-50', 'logo'].map(n => img(n, ART)),
   ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED))]).then(() => document.fonts.ready);
@@ -156,6 +156,13 @@ function scout() {
 }
 const STEP = { run: 8, rise: 4.6 };   // the stairs, in units: each step is this deep and this tall
 function aisleY(s) { return s / STEP.run * STEP.rise; }
+const SIL = {};
+function sil(n, col) {   // a sprite as a flat shape: crowd in the dark, facing no one
+  const im = P[n]; if (!im) return null; const key = n + col; if (SIL[key]) return SIL[key];
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+  x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return SIL[key] = c;
+}
+function crowd(f, pose) { let n = 0; while (P[`fan-${n}-side-sit`]) n++; return (n && P[`fan-${f % n}-side-${pose}`]) || sil(`fan-${f}-${pose}`, pose === 'stand' ? '#26315f' : '#1c2550'); }   // side-view art if it comes, else silhouettes
 function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return (h ^ (h >>> 16)) >>> 0; }
 function crowdRow(toX, toY, s0, s1, dy, k) {   // one row of seats below the aisle, every other step a fan: who, and whether they're up cheering
   const nf = fans();
@@ -166,7 +173,7 @@ function crowdRow(toX, toY, s0, s1, dy, k) {   // one row of seats below the ais
     const h = hash(n, k), fx = x + STEP.run * u, up = (h % 5 === 1) && ((G.t + h % 7) % 5 < 1.4);
     chair(fx - 8 * u, y - 15 * u, 16 * u, 15 * u);
     if (h % 3 === 0) continue;   // plenty of empty seats
-    const f = (h >>> 8) % nf, im = P[`fan-${f}-${up ? 'stand' : 'sit'}`];
+    const f = (h >>> 8) % nf, im = crowd(f, up ? 'stand' : 'sit');
     if (im) byH(im, fx, y + (up ? 0 : u), up ? 30 * u : 24 * u, h % 2); else stand(fx, y, 22 * u, f, !up);
   }
 }
@@ -189,7 +196,7 @@ function sneakView() {
   for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the far side of the aisle: a row of seats, some taken
     const x = toX(s), y = toY(s), n = Math.round(s / STEP.run), h = hash(n, 9);
     chair(x - 2 * u, y - 17 * u, 12 * u, 15 * u, '#0e2fc0');
-    if (h % 3 === 0) { const im = P[`fan-${(h >>> 8) % fans()}-sit`]; if (im) { g.globalAlpha = .55; byH(im, x + 4 * u, y - 3 * u, 20 * u); g.globalAlpha = 1; } }
+    if (h % 3 === 0) { const im = crowd((h >>> 8) % fans(), 'sit'); if (im) byH(im, x + 4 * u, y - 3 * u, 20 * u); }
   }
   for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the aisle steps: concrete, a lit edge, a yellow safety stripe
     const x = toX(s), y = toY(s);
