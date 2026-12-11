@@ -163,6 +163,10 @@ function sil(n, col) {   // a sprite as a flat shape: crowd in the dark, facing 
   x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return SIL[key] = c;
 }
 function crowd(f, pose) { let n = 0; while (P[`fan-${n}-side-sit`]) n++; return (n && P[`fan-${f % n}-side-${pose}`]) || sil(`fan-${f}-${pose}`, pose === 'stand' ? '#26315f' : '#1c2550'); }   // side-view art if it comes, else silhouettes
+function seatSide(cx, by, col = BLUE) {   // a stadium seat from the side, facing the field: back, seat, post
+  R(cx - 2.4 * u, by - 7 * u, 1.6 * u, 7 * u, '#3a4058'); R(cx - 8 * u, by - 9.5 * u, 10 * u, 2.6 * u, '#0b2aa8'); R(cx - 8 * u, by - 9.5 * u, 10 * u, .7 * u, '#5a7bff');
+  R(cx - 9 * u, by - 21 * u, 2.6 * u, 14 * u, col); R(cx - 9 * u, by - 21 * u, .8 * u, 14 * u, '#5a7bff');
+}
 function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return (h ^ (h >>> 16)) >>> 0; }
 function crowdRow(toX, toY, s0, s1, dy, k) {   // one row of seats below the aisle, every other step a fan: who, and whether they're up cheering
   const nf = fans();
@@ -171,10 +175,10 @@ function crowdRow(toX, toY, s0, s1, dy, k) {   // one row of seats below the ais
     R(x, y, STEP.run * u + 1, 30 * u, k % 2 ? '#3c4566' : '#434d70'); R(x, y, STEP.run * u + 1, u, '#6f7a9c');   // the step
     if ((n + k) % 2) continue;
     const h = hash(n, k), fx = x + STEP.run * u, up = (h % 5 === 1) && ((G.t + h % 7) % 5 < 1.4);
-    chair(fx - 8 * u, y - 15 * u, 16 * u, 15 * u);
+    if (P['fan-0-side-sit']) seatSide(fx + 3 * u, y); else chair(fx - 8 * u, y - 15 * u, 16 * u, 15 * u);
     if (h % 3 === 0) continue;   // plenty of empty seats
-    const f = (h >>> 8) % nf, im = crowd(f, up ? 'stand' : 'sit');
-    if (im) byH(im, fx, y + (up ? 0 : u), up ? 30 * u : 24 * u, h % 2); else stand(fx, y, 22 * u, f, !up);
+    const f = hash(n * 7 + k, 31) % nf, im = crowd(f, up ? 'stand' : 'sit');
+    if (im) byH(im, fx, y + (up ? 0 : u), up ? 30 * u : 24 * u, !P['fan-0-side-sit'] && h % 2);   // profile art all faces the field; silhouettes can flip else stand(fx, y, 22 * u, f, !up);
   }
 }
 function beam(x, y, a, len, spread, alpha) {   // a flashlight cone, warm and soft at the far end
@@ -195,7 +199,7 @@ function sneakView() {
   const fieldS = 3 * SECTION + 34, s0 = cx - (px / u) - 24, s1 = Math.min(fieldS, cx + (W - px) / u + 16);
   for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the far side of the aisle: a row of seats, some taken
     const x = toX(s), y = toY(s), n = Math.round(s / STEP.run), h = hash(n, 9);
-    chair(x - 2 * u, y - 17 * u, 12 * u, 15 * u, '#0e2fc0');
+    if (P['fan-0-side-sit']) seatSide(x + 4 * u, y - 2 * u, '#0e2fc0'); else chair(x - 2 * u, y - 17 * u, 12 * u, 15 * u, '#0e2fc0');
     if (h % 3 === 0) { const im = crowd((h >>> 8) % fans(), 'sit'); if (im) byH(im, x + 4 * u, y - 3 * u, 20 * u); }
   }
   for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the aisle steps: concrete, a lit edge, a yellow safety stripe
@@ -215,7 +219,7 @@ function sneakView() {
   const rs1 = Math.min(s1, fieldS - 6);
   for (let k = 1; k <= 3; k++) crowdRow(toX, toY, Math.floor(s0 / STEP.run) * STEP.run - 8 * k, rs1, k * 26 * u, k);   // the rows below, between him and you
   for (let s = Math.floor(s0 / STEP.run) * STEP.run - 32; s < rs1; s += STEP.run) R(toX(s), toY(s) + 4 * 26 * u, STEP.run * u + 1, H, '#2e3654');   // and the wall under them
-  g.fillStyle = 'rgba(0,8,63,.38)'; g.beginPath(); g.moveTo(toX(s0 - 40), toY(s0 - 40) + 4 * u); g.lineTo(toX(s1 + 40), toY(s1 + 40) + 4 * u); g.lineTo(W, H); g.lineTo(0, H); g.fill();   // the crowd sits back in the dark
+  g.fillStyle = P['fan-0-side-sit'] ? 'rgba(0,8,63,.3)' : 'rgba(0,8,63,.38)'; g.beginPath(); g.moveTo(toX(s0 - 40), toY(s0 - 40) + 4 * u); g.lineTo(toX(s1 + 40), toY(s1 + 40) + 4 * u); g.lineTo(W, H); g.lineTo(0, H); g.fill();   // the crowd sits back in the dark
   const fx0 = toX(fieldS) - 2 * u, fy0 = toY(fieldS); if (fx0 < W) { R(fx0, fy0, W, H, GRASS); R(fx0, fy0, W, 2 * u, WHITE); for (let x = fx0 + 18 * u; x < W; x += 30 * u) R(x, fy0 + 2 * u, u, H, 'rgba(255,255,255,.5)'); }   // the field down there, yard lines and all
   for (const h of G.ushers) if (h.st === 'face') { const watch = G.s < h.at && G.s > h.at - SECTION, hh = 38 * u; beam(toX(h.at) - 9 * u, toY(h.at) - hh * .66, Math.PI + Math.atan(STEP.rise / STEP.run) + .08, 120 * u, .2, watch ? .5 : .22); }
   u = u0;
