@@ -37,7 +37,7 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [x] raw/usher.png (3 poses, cut to usher-0..2)
 - [x] raw/binoculars.png (him in the top row, glasses up: title screen)
 - [x] raw/caught.png
-- [ ] raw/win-50.png
+- [x] raw/win-50.png
 - [x] stands-bg.png
 - [x] aisle-bg.png
 
@@ -54,7 +54,7 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
 - [x] kick-the-can.png (Kick the Can's title screen)
-- [x] seat-upgrade.png (raw/seat-upgrade.png, fitted by tools/landing_art.py)
+- [x] seat-upgrade.png
 - [ ] beat-the-rush.png
 - [ ] kickoff-burgers.png
 - [ ] the-exit-spot.png
