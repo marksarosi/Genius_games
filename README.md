@@ -12,7 +12,7 @@
 
 - The scene and its pieces come from `assets/hub/raw/landing.png` via `python3 tools/landing_art.py`: the scene, the fingers that sit over the screen, and the CAN GAMES screen straightened as the first slide. If the scene changes, set the screen's four corners at the top of that script and in `LAND` in `index.html`.
 - Each game's home screen shows on the phone. They live in `assets/hub/` (Cooler Tetris's is `assets/cooler-tetris/home.png`). A game with no home screen yet shows its name in type. Games not out yet show their week and COMING SOON.
-- Kick the Can lives on its own site (ktk.sarosi.wtf). `games/kick-the-can/` plays it inside CAN GAMES with the back button on top.
+- Kick the Can lives on its own site (ktk.sarosi.wtf). CAN GAMES opens it with `?from=cangames`, which skips its 21+ gate and shows its back button.
 - The list of games is at the top of the script in `index.html`.
 
 ## Games
