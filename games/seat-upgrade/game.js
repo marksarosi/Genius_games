@@ -156,26 +156,63 @@ function scout() {
 }
 const STEP = { run: 8, rise: 4.6 };   // the stairs, in units: each step is this deep and this tall
 function aisleY(s) { return s / STEP.run * STEP.rise; }
+function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return (h ^ (h >>> 16)) >>> 0; }
+function crowdRow(toX, toY, s0, s1, dy, k) {   // one row of seats below the aisle, every other step a fan: who, and whether they're up cheering
+  const nf = fans();
+  for (let s = s0; s < s1; s += STEP.run) {
+    const x = toX(s), y = toY(s) + dy, n = Math.round(s / STEP.run); if (x > W + 20 * u || x < -24 * u) continue;
+    R(x, y, STEP.run * u + 1, 30 * u, k % 2 ? '#3c4566' : '#434d70'); R(x, y, STEP.run * u + 1, u, '#6f7a9c');   // the step
+    if ((n + k) % 2) continue;
+    const h = hash(n, k), fx = x + STEP.run * u, up = (h % 5 === 1) && ((G.t + h % 7) % 5 < 1.4);
+    chair(fx - 8 * u, y - 15 * u, 16 * u, 15 * u);
+    if (h % 3 === 0) continue;   // plenty of empty seats
+    const f = (h >>> 8) % nf, im = P[`fan-${f}-${up ? 'stand' : 'sit'}`];
+    if (im) byH(im, fx, y + (up ? 0 : u), up ? 30 * u : 24 * u, h % 2); else stand(fx, y, 22 * u, f, !up);
+  }
+}
+function beam(x, y, a, len, spread, alpha) {   // a flashlight cone, warm and soft at the far end
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const gr = g.createRadialGradient(x, y, 0, x, y, len); gr.addColorStop(0, `rgba(255,235,140,${alpha})`); gr.addColorStop(.6, `rgba(255,220,110,${alpha * .45})`); gr.addColorStop(1, 'rgba(255,210,90,0)');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(x, y); g.arc(x, y, len, a - spread, a + spread); g.closePath(); g.fill();
+  g.fillStyle = `rgba(255,250,210,${alpha * 1.4})`; g.beginPath(); g.arc(x, y, 2.4 * u, 0, 6.283); g.fill(); g.restore();
+}
+const ZOOM = 1.45;   // the sneak is drawn closer in than the rest
 function sneakView() {
-  const px = 58 * u, py = H * .5, cx = G.s;   // the player stays put on screen, the stands slide past
+  const u0 = u, px = 56 * u0, py = H * .38, cx = G.s;   // the player stays put on screen, the stands slide past
   if (P['aisle-bg']) {   // lights and crowd only, the art's own stairs would fight ours: the top band, then its crowd rows repeated down the screen
     const im = P['aisle-bg'], k = W / im.width, a = im.height * .18, b = im.height * .4, sh = (b - a) * k; g.imageSmoothingEnabled = true;
     g.drawImage(im, 0, 0, im.width, b, 0, 0, W, b * k); for (let y = b * k; y < H; y += sh) g.drawImage(im, 0, a, im.width, b - a, 0, y, W, sh); }
   else { const gl = g.createLinearGradient(0, 0, 0, H); gl.addColorStop(0, '#020a3c'); gl.addColorStop(1, '#0a1a6a'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+  u = u0 * ZOOM;   // everything in the scene is drawn bigger; the words after it are not
   const toX = s => px + (s - cx) * u, toY = s => py + (aisleY(s) - aisleY(cx)) * u;
-  const fieldS = 3 * SECTION + 34; R(toX(fieldS) - 2 * u, toY(fieldS), W, H, GRASS); R(toX(fieldS) - 2 * u, toY(fieldS), W, 2 * u, WHITE);   // the field down there
-  for (let s = -40; s < fieldS; s += STEP.run) {   // the steps, with a row of seats on each
-    const x = toX(s), y = toY(s); if (x > W + 20 * u || x < -20 * u) continue;
-    R(x, y, STEP.run * u + 1, H, '#56607e'); R(x, y, STEP.run * u + 1, 1.4 * u, '#a9b2c8');
-    chair(x + STEP.run * .1 * u, y - 13 * u, STEP.run * .8 * u, 12 * u);
+  const fieldS = 3 * SECTION + 34, s0 = cx - (px / u) - 24, s1 = Math.min(fieldS, cx + (W - px) / u + 16);
+  for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the far side of the aisle: a row of seats, some taken
+    const x = toX(s), y = toY(s), n = Math.round(s / STEP.run), h = hash(n, 9);
+    chair(x - 2 * u, y - 17 * u, 12 * u, 15 * u, '#0e2fc0');
+    if (h % 3 === 0) { const im = P[`fan-${(h >>> 8) % fans()}-sit`]; if (im) { g.globalAlpha = .55; byH(im, x + 4 * u, y - 3 * u, 20 * u); g.globalAlpha = 1; } }
+  }
+  for (let s = Math.floor(s0 / STEP.run) * STEP.run; s < s1; s += STEP.run) {   // the aisle steps: concrete, a lit edge, a yellow safety stripe
+    const x = toX(s), y = toY(s);
+    R(x, y, STEP.run * u + 1, 26 * u, '#56607e'); R(x, y, STEP.run * u + 1, 1.4 * u, '#b8c0d6'); R(x, y + 1.4 * u, STEP.run * u + 1, .8 * u, '#c9a800');
   }
   for (const [i, name] of ['300', '200', '100'].entries()) {   // section signs over the aisle
-    const s = i * SECTION + 6, x = toX(s), y = toY(s) - 46 * u; R(x + 7 * u, y + 10 * u, u, 30 * u, '#3a4058');
+    const s = i * SECTION + 6, x = toX(s), y = toY(s) - 50 * u; if (x < -30 * u || x > W) continue; R(x + 7 * u, y + 10 * u, u, 30 * u, '#3a4058');
     R(x - 2 * u, y - 2 * u, 22 * u, 14 * u, INK); R(x - u, y - u, 20 * u, 12 * u, BLUE); text(name, x + 8 * u, y + 5 * u, 7, { shadow: false });
   }
   for (const h of G.ushers) usher(toX(h.at), toY(h.at), h, G.s < h.at && G.s > h.at - SECTION);
   const f = G.hold ? 1 + ((G.walkT * 8 | 0) % 4) : 5, im = P['player-' + f], ph = 36 * u;   // walking, or frozen in a crouch
   if (im) byH(im, px, py, f === 5 ? ph * .93 : ph); else stand(px, py, ph, 0);
+  const rail = s => [toX(s) + 2 * u, toY(s) - 14 * u];   // the handrail, in front of him
+  g.strokeStyle = '#c9d2e0'; g.lineWidth = 1.6 * u; g.beginPath(); g.moveTo(...rail(s0)); g.lineTo(...rail(s1)); g.stroke();
+  for (let s = Math.ceil(s0 / 24) * 24; s < s1; s += 24) { const [x, y] = rail(s); R(x - .6 * u, y, 1.2 * u, 14 * u, '#8f9ab8'); }
+  const rs1 = Math.min(s1, fieldS - 6);
+  for (let k = 1; k <= 3; k++) crowdRow(toX, toY, Math.floor(s0 / STEP.run) * STEP.run - 8 * k, rs1, k * 26 * u, k);   // the rows below, between him and you
+  for (let s = Math.floor(s0 / STEP.run) * STEP.run - 32; s < rs1; s += STEP.run) R(toX(s), toY(s) + 4 * 26 * u, STEP.run * u + 1, H, '#2e3654');   // and the wall under them
+  g.fillStyle = 'rgba(0,8,63,.38)'; g.beginPath(); g.moveTo(toX(s0 - 40), toY(s0 - 40) + 4 * u); g.lineTo(toX(s1 + 40), toY(s1 + 40) + 4 * u); g.lineTo(W, H); g.lineTo(0, H); g.fill();   // the crowd sits back in the dark
+  const fx0 = toX(fieldS) - 2 * u, fy0 = toY(fieldS); if (fx0 < W) { R(fx0, fy0, W, H, GRASS); R(fx0, fy0, W, 2 * u, WHITE); for (let x = fx0 + 18 * u; x < W; x += 30 * u) R(x, fy0 + 2 * u, u, H, 'rgba(255,255,255,.5)'); }   // the field down there, yard lines and all
+  for (const h of G.ushers) if (h.st === 'face') { const watch = G.s < h.at && G.s > h.at - SECTION, hh = 38 * u; beam(toX(h.at) - 9 * u, toY(h.at) - hh * .66, Math.PI + Math.atan(STEP.rise / STEP.run) + .08, 120 * u, .2, watch ? .5 : .22); }
+  u = u0;
+  const gb = g.createLinearGradient(0, H - 60 * u, 0, H); gb.addColorStop(0, 'rgba(0,8,63,0)'); gb.addColorStop(.5, 'rgba(0,8,63,.85)'); gb.addColorStop(1, 'rgba(0,8,63,.95)'); g.fillStyle = gb; g.fillRect(0, H - 60 * u, W, 60 * u);
   hudClock(); text(G.hold ? 'SNEAKING.' : 'FROZEN.', W / 2, 46 * u, 6.5, { col: G.hold ? WHITE : '#a9b8ff' });
   const near = G.ushers.find(h => G.s < h.at && G.s > h.at - SECTION);
   if (near && near.st !== 'back') text(near.st === 'look' ? 'HE\'S TURNING.' : 'DON\'T MOVE.', W / 2, H - 30 * u, 9, { col: near.st === 'look' ? YEL : RED });
@@ -183,7 +220,6 @@ function sneakView() {
 }
 function usher(x, y, h, watching) {   // yellow vest, cap, flashlight. Back to you, turning, or looking right at you
   const im = P['usher-' + { back: 0, look: 1, face: 2 }[h.st]], hh = 38 * u;
-  if (h.st === 'face') { g.fillStyle = watching ? 'rgba(255,240,150,.28)' : 'rgba(255,240,150,.12)'; g.beginPath(); g.moveTo(x - 4 * u, y - hh * .6); g.lineTo(x - 70 * u, y - hh * 2.2); g.lineTo(x - 70 * u, y + hh * .2); g.fill(); }   // the flashlight beam, up the stairs
   if (im) { byH(im, x, y, hh); }
   else {
     const facing = h.st === 'face', w = hh * .4;
