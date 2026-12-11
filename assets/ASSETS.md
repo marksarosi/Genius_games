@@ -13,7 +13,8 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 - [ ] bl-nfl-lockup.png (from Kick the Can)
 
 ## cooler-tetris/
-- [ ] logo.png (COOLER TETRIS lockup)
+- [x] logo.png (COOLER TETRIS lockup)
+- [ ] home.png (home screen, the front door)
 - [ ] words.png (call-outs, cut into word-*.png)
 - [x] cooler-open.png
 - [x] cooler-lid.png
@@ -42,3 +43,11 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 - [ ] concourse-bg.png
 - [ ] jumbotron.png
 - [ ] win-seat.png
+
+## hub/
+Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
+- [x] kick-the-can.png (Kick the Can's title screen)
+- [ ] seat-upgrade.png
+- [ ] beat-the-rush.png
+- [ ] kickoff-burgers.png
+- [ ] the-exit-spot.png

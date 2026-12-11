@@ -173,3 +173,31 @@ Save them as `assets/cooler-tetris/raw/logo.png` and `raw/words.png`, then run `
 ```
 [sprite style] The football fan dropping into his stadium seat just in time, holding a Bud Light can, other fans around him leaning forward watching the field.
 ```
+
+---
+
+## Front doors
+
+Every game gets a home screen. The front doors page (`games/`) lets you swipe through them and tap one to play. Kick the Can's title screen and the Cooler Tetris home screen set the pattern: the Bud Light + NFL presents lockup at the top, the game's title lockup, one hero scene that shows the act of genius about to happen, and a big yellow button with the verb.
+
+**How to run these**
+- One chat per game is fine. Attach the **Cooler Tetris home screen** and the **Kick the Can title screen** every time, as the pattern.
+- Save as `assets/hub/<name>.png` with the names below. Portrait 941x1672, the same size as the Cooler Tetris home screen.
+- Cooler Tetris's own goes in `assets/cooler-tetris/home.png`.
+
+**Pattern (paste first in each chat)**
+
+> Make a mobile game home screen in the exact style and layout of the two attached images: high-detail 16-bit pixel art, chunky visible pixels, night stadium palette of deep navy, royal blue, white, silver and stadium light glow. Portrait 941x1672. Top: the Bud Light + NFL lockup and the word PRESENTS, exactly as in the attachments. Below it: the game title in the same chunky italic slab lettering with the deep blue 3D extrusion. Middle and bottom: one hero scene. At the very bottom: a big yellow pixel button with dark navy text, like TAP TO PACK. Spell every word exactly as I write it.
+
+**seat-upgrade.png**
+> Title: SEAT UPGRADE. Hero scene: looking down a steep stadium aisle from the cheap seats at night, the field glowing far below, an usher in a yellow vest with his back turned halfway down, and two empty seats right on the 50 lit up like a target. Button: TAP TO SNEAK.
+
+**beat-the-rush.png**
+> Title: BEAT THE RUSH. Hero scene: the stadium concourse, an empty concession line with the counter wide open, a big scoreboard behind showing a blank clock, crowd still in their seats through the tunnel. Button: TAP TO GO.
+
+**kickoff-burgers.png**
+> Title: KICKOFF BURGERS. Hero scene: a tailgate grill seen from above at an angle, burgers, dogs and corn on the grates with smoke rising, a blank scoreboard clock glowing in the distance over the stadium. Button: TAP TO GRILL.
+
+**the-exit-spot.png**
+> Title: THE EXIT SPOT. Hero scene: a pickup truck backed in nose out at the very front of a stadium parking lot, right by the exit gate, a long line of brake lights and traffic jammed behind it. Button: TAP TO PARK.
+

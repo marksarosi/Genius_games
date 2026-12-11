@@ -332,7 +332,8 @@ home.onload = () => { HOME = true; $('front').style.setProperty('--home', 'url('
 if (home.complete && home.naturalWidth) home.onload();
 function open() {   // with the home screen: tap it to start packing. Without it: the drawn title
   $('gate').hidden = true;
-  load().then(() => { size(); if (HOME) { G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Cooler Tetris. Tap to pack.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Cooler Tetris. Tap to pack.'); cv.focus(); } });
+  load().then(() => { size(); if (new URLSearchParams(location.search).has('play')) { $('front').classList.add('gone'); fresh(); cv.focus(); } else if (HOME) {   // ?play: came from the front doors, straight in
+ G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Cooler Tetris. Tap to pack.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Cooler Tetris. Tap to pack.'); cv.focus(); } });
 }
 $('start').onclick = () => { wake(); $('start').hidden = true; $('front').classList.add('gone'); fresh(); cv.focus(); };
 $('yes').onclick = () => { wake(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
