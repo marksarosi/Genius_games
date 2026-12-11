@@ -201,3 +201,19 @@ Every game gets a home screen. The front doors page (`games/`) lets you swipe th
 **the-exit-spot.png**
 > Title: THE EXIT SPOT. Hero scene: a pickup truck backed in nose out at the very front of a stadium parking lot, right by the exit gate, a long line of brake lights and traffic jammed behind it. Button: TAP TO PARK.
 
+
+## CAN GAMES screen
+
+The first screen on the phone in the landing page. Right now it is cut from the bathroom picture and looks almost the same as Kick the Can's front door. This one is the cover for the whole series, so it shows one prop from every game.
+
+**How to run it**
+- New chat. Attach the **Kick the Can title screen**, the **Cooler Tetris home screen** and the **bathroom landing picture**.
+- Save as `assets/hub/raw/can-games-screen.png`. I fit it to the phone and line the button up with the other front doors.
+
+**Prompt**
+> Make a phone game home screen in the exact style of the attached Kick the Can and Cooler Tetris screens: high-detail 16-bit pixel art, chunky visible pixels, night stadium palette of deep navy, royal blue, white, silver and stadium light glow. Tall phone screen, 9 by 20, portrait. Keep the top 6 percent plain dark navy sky, for the phone's camera notch. Then the Bud Light + NFL lockup and the word PRESENTS, exactly as in the attachments. Below it: CAN GAMES in the same chunky italic slab lettering with the deep blue 3D extrusion, as in the attached bathroom picture. Hero scene: the 50 yard line at night, stadium lights blazing, a full crowd behind. Lined up across the grass like a team photo, one prop from each game: a blue Bud Light can front and center, a blue Bud Light cooler with the lid up, a single folding stadium seat, a small round charcoal grill with a little smoke, and the open tailgate of a pickup truck at the edge. Everything sits on the grass and casts a shadow. Below the scene, small white text SELECT GAME between two thin lines. At the very bottom: a big yellow pixel button with dark navy text TAP TO START, the same shape and size as the Kick the Can button. Spell every word exactly as I write it. No other text.
+
+**Checks**
+- All five props read at phone size. If it's crowded, drop the truck first.
+- The button is the same yellow, the same height and as wide as the Kick the Can button.
+- No extra words or made-up logos.
