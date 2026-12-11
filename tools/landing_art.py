@@ -15,9 +15,19 @@ sc = Image.open(os.path.join(A, 'raw', 'landing.png')).convert('RGB'); sc.save(o
 c = homography(SW, SH, Q); sc.transform((SW, SH), Image.PERSPECTIVE, tuple(c), Image.BICUBIC)
 # the CAN GAMES screen: Mark's own art if it is in raw/, else the one in the picture. Fit to the screen's width,
 # with its yellow button centred at y 892, where every front door has its button (see .door in games/index.html)
+def relabel(im, words='SWIPE TO PLAY'):   # the art's button says TAP TO START, but you swipe: paint over the words, chunky like the rest
+    from PIL import ImageDraw, ImageFont
+    k = np.asarray(im).astype(int); y = np.where((((k[..., 0] > 200) & (k[..., 1] > 170) & (k[..., 2] < 110)).sum(1)) > im.width * .5)[0]
+    y0, y1 = y.min() + 26, y.max() - 14; x0, x1 = round(im.width * .1), round(im.width * .913)
+    a = np.asarray(im).copy()
+    for r in range(y0, y1): a[r, x0:x1] = a[r, round(im.width * .93)]
+    im = Image.fromarray(a); q = 4; f = ImageFont.truetype(os.path.join(H, 'games', 'shared', 'display.ttf'), 72 // q)
+    lay = Image.new('L', (im.width // q, im.height // q)); d = ImageDraw.Draw(lay); bb = d.textbbox((0, 0), words, font=f)
+    d.text(((lay.width - bb[2] + bb[0]) / 2 - bb[0], (y0 + y1) / 2 / q - (bb[3] - bb[1]) / 2 - bb[1]), words, font=f, fill=255)
+    lay = lay.resize(im.size, Image.NEAREST); im.paste((16, 20, 60), (0, 0), lay); return im
 art = os.path.join(A, 'raw', 'can-games-screen.png')
 if os.path.exists(art):
-    im = Image.open(art).convert('RGB'); k = np.asarray(im).astype(int)
+    im = relabel(Image.open(art).convert('RGB')); k = np.asarray(im).astype(int)
     y = np.where((((k[..., 0] > 200) & (k[..., 1] > 170) & (k[..., 2] < 110)).sum(1)) > im.width * .5)[0]
     s = SW / im.width; im = im.resize((SW, round(im.height * s)), Image.LANCZOS)
     top = round(892 - (y.min() + y.max()) / 2 * s)

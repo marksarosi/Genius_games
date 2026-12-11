@@ -301,7 +301,7 @@ cv.addEventListener('pointermove', e => {
 const up = e => { if (touch && !touch.moved && G.phase === 'scout') { const r = cv.getBoundingClientRect(); tapSeat(e.clientX - r.left, e.clientY - r.top); } touch = null; G.hold = false; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { touch = null; G.hold = false; });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { window.Music?.fade(); location.href = '../../?back'; return; }
+  if (e.key === 'Escape') { if (window.Music) Music.leave('../../?back'); else location.href = '../../?back'; return; }
   if (G.phase === 'gate') return; wake();
   if ((e.key === 'Enter' || e.key === ' ') && (G.phase === 'title' || retry())) { fresh(); e.preventDefault(); return; }
   if (G.phase === 'sneak' && (e.key === ' ' || e.key === 'ArrowDown')) { G.hold = true; e.preventDefault(); }
@@ -319,7 +319,7 @@ function open() {
   load().then(() => { size(); if (new URLSearchParams(location.search).has('play')) { $('front').classList.add('gone'); G.phase = 'title'; cv.focus(); say('Seat Upgrade. Tap to sneak.'); }
     else if (HOME) { G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Seat Upgrade. Tap to sneak.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Seat Upgrade. Tap to sneak.'); cv.focus(); } });
 }
-$('start').onclick = () => { wake(); $('start').hidden = true; $('front').classList.add('gone'); fresh(); cv.focus(); };
+$('start').onclick = () => { wake(); $('start').hidden = true; $('front').classList.add('gone'); G.phase = 'title'; G.pt = 0; cv.focus(); };   // the rules card next: one more tap to sneak
 $('yes').onclick = () => { wake(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 try { if (sessionStorage.getItem('gg-21')) open(); } catch {}

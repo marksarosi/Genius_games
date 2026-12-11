@@ -87,8 +87,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 /* every game, in season order. art: its home screen. href: where it plays. No href: not out yet */
 const GAMES = [
   { id: 'kick-the-can', name: 'KICK THE CAN', week: 'THE DEMO', art: 'assets/hub/kick-the-can.png', href: 'https://ktk.sarosi.wtf/?from=cangames', verb: 'TAP TO KICK' },
-  { id: 'cooler-tetris', name: 'COOLER TETRIS', week: 'WEEK 1', art: 'assets/cooler-tetris/home.png', logo: 'assets/cooler-tetris/logo.png', href: 'games/cooler-tetris/?play', verb: 'TAP TO PACK' },
-  { id: 'seat-upgrade', name: 'SEAT UPGRADE', week: 'WEEK 2', art: 'assets/hub/seat-upgrade.png', verb: 'TAP TO SNEAK', href: 'games/seat-upgrade/?play' },
+  { id: 'cooler-tetris', name: 'COOLER TETRIS', week: 'WEEK 1', art: 'assets/cooler-tetris/home.png', logo: 'assets/cooler-tetris/logo.png', href: 'games/cooler-tetris/', verb: 'TAP TO PACK' },
+  { id: 'seat-upgrade', name: 'SEAT UPGRADE', week: 'WEEK 2', art: 'assets/hub/seat-upgrade.png', verb: 'TAP TO SNEAK', href: 'games/seat-upgrade/' },
   { id: 'beat-the-rush', name: 'BEAT THE RUSH', week: 'WEEK 3', art: 'assets/hub/beat-the-rush.png', verb: 'COMING SOON' },
   { id: 'kickoff-burgers', name: 'KICKOFF BURGERS', week: 'WEEK 4', art: 'assets/hub/kickoff-burgers.png', verb: 'COMING SOON' },
   { id: 'the-exit-spot', name: 'THE EXIT SPOT', week: 'WEEK 5', art: 'assets/hub/the-exit-spot.png', verb: 'COMING SOON' },
@@ -128,7 +128,7 @@ function show() {
 function pick() {
   if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
   const gm = GAMES[at - 1]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; }
-  const go = () => { location.href = gm.href; }; Music.fade();
+  const go = () => Music.leave(gm.href); Music.fade();
   if (reduce) return go();
   const r = screen.getBoundingClientRect(), c = $('col').getBoundingClientRect(), z = document.createElement('div'); z.id = 'zoom';   // the screen comes up to full size
   z.innerHTML = gm.hasArt ? `<img src="${gm.art}" alt="">` : ''; Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '14px' }); document.body.append(z);
