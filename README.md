@@ -7,8 +7,12 @@
 - Art prompts: `docs/art-prompts.md`
 - Asset checklist: `assets/ASSETS.md`
 
-## Front doors
-`games/` is the front doors page: one 21+ gate, then swipe through every game's home screen and tap one to play. The repo root sends you there. Home screens are in `assets/hub/` (Cooler Tetris's is `assets/cooler-tetris/home.png`). A game with no home screen yet shows its name in type. Games not out yet show their week and COMING SOON. The list of games is at the top of the script in `games/index.html`.
+## CAN GAMES landing
+`games/` is the landing page: Mark's bathroom stall scene, with the games playing on the phone's screen. One 21+ gate, then swipe (or tap the arrows) to change game on the phone, and tap to pick: the screen comes up to full size and the game starts. The repo root sends you there.
+
+- The scene and its pieces come from `assets/hub/raw/landing.png` via `python3 tools/landing_art.py`: the scene, the fingers that sit over the screen, and the CAN GAMES screen straightened as the first slide. If the scene changes, set the screen's four corners at the top of that script and in `LAND` in `games/index.html`.
+- Each game's home screen shows on the phone. They live in `assets/hub/` (Cooler Tetris's is `assets/cooler-tetris/home.png`). A game with no home screen yet shows its name in type. Games not out yet show their week and COMING SOON.
+- The list of games is at the top of the script in `games/index.html`.
 
 ## Games
 - **Cooler Tetris**: `games/cooler-tetris/`. Playable with drawn stand-ins. Drop the art into `assets/cooler-tetris/` with the names in `assets/ASSETS.md` and it swaps in. Once `cooler-open.png` lands, measure where its floor sits and set `FLOOR` at the top of `game.js`.

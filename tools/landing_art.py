@@ -1,0 +1,23 @@
+"""Builds the CAN GAMES landing art from Mark's bathroom scene (assets/hub/raw/landing.png).
+Writes assets/hub/landing.png (the scene), landing-front.png (the fingers that sit over the phone screen)
+and screen0.png (the CAN GAMES screen, straightened, the first slide on the phone). Run: python3 tools/landing_art.py"""
+import os, json
+import numpy as np
+from PIL import Image, ImageFilter
+H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); A = os.path.join(H, 'assets', 'hub')
+# the phone screen's corners in landing.png: top left, top right, bottom left, bottom right. The phone leans, so the right edge slants
+Q = [(250, 256), (683, 256), (254, 1224), (725, 1224)]; SW, SH = 433, 968
+def homography(w, h, q):   # the rectangle w x h onto the four corners q. The same numbers drive PIL here and CSS matrix3d in the page
+    src = [(0, 0), (w, 0), (0, h), (w, h)]; M = []; v = []
+    for (x, y), (X, Y) in zip(src, q): M += [[x, y, 1, 0, 0, 0, -x * X, -y * X], [0, 0, 0, x, y, 1, -x * Y, -y * Y]]; v += [X, Y]
+    return np.linalg.solve(np.array(M, float), np.array(v, float))
+sc = Image.open(os.path.join(A, 'raw', 'landing.png')).convert('RGB'); sc.save(os.path.join(A, 'landing.png'), optimize=True)
+c = homography(SW, SH, Q); sc.transform((SW, SH), Image.PERSPECTIVE, tuple(c), Image.BICUBIC).save(os.path.join(A, 'screen0.png'), optimize=True)
+# the fingers and thumb over the screen's edges: skin, near the phone's sides
+a = np.asarray(sc).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+skin = (r > 150) & (r - g > 35) & (g - b > 10) & (g < 205) & (b > 70)
+yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; near = (yy > 230) & (yy < 1250) & (((xx > 150) & (xx < 300)) | ((xx > 640) & (xx < 800)))
+m = Image.fromarray(((skin & near) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(3))
+front = sc.convert('RGBA'); front.putalpha(m); front.save(os.path.join(A, 'landing-front.png'), optimize=True)
+json.dump({'quad': Q, 'screen': [SW, SH], 'size': list(sc.size)}, open(os.path.join(A, 'landing.json'), 'w'))
+print('screen', SW, SH, 'coeffs', [round(x, 6) for x in c])

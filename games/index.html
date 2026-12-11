@@ -2,51 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Genius Games</title>
+<title>Can Games</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#00083f">
 <style>
-/* The front doors. One gate, then swipe through every game's home screen and tap one to play.
-   Same look as Kick the Can: navy, royal blue, goalpost yellow, slab italic and pixel type. */
+/* CAN GAMES. The landing page is the dead time itself: a phone in a stall. The games play on that phone's screen.
+   Swipe to change game, tap to pick, the screen comes up to full size and the game starts. */
 @font-face{font-family:slab;src:url(shared/display.ttf)}@font-face{font-family:pix;src:url(shared/pixel.ttf)}
 html,body{margin:0;height:100%;background:#00083f;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#fcf7ed}
-body::before{content:'';position:fixed;inset:-40px;background:var(--blur) center/cover;filter:blur(18px) brightness(.4);transition:background .3s}
-#col{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,56.25vh);overflow:hidden;box-shadow:0 0 0 2px #020a3c,0 0 60px 10px rgba(0,0,0,.55)}
-#track{position:absolute;inset:0;display:flex;transition:transform .32s steps(8)}
-.door{position:relative;flex:0 0 100%;height:100%;background:#00083f;cursor:pointer;border:0;padding:0;color:inherit;font:inherit}
-.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
-.door.locked img{filter:brightness(.4) saturate(.6)}
-/* a door with no art yet: drawn in type */
-.plate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;background:radial-gradient(ellipse at 50% 38%,#1238e8 0,#0620b4 22%,#00083f 62%)}
-.plate img{position:static;width:70%;height:auto;object-fit:contain}
-.plate h2{margin:0;font:italic 400 min(13vw,7vh)/1 slab,monospace;text-align:center;color:#fcf7ed;text-shadow:2px 2px 0 #1238e8,4px 4px 0 #1238e8,6px 6px 0 #0620b4,7px 7px 0 #020a3c;padding:0 17%}
-.week{position:absolute;top:4.2%;left:0;right:0;text-align:center;font:min(3.4vw,1.9vh) pix,monospace;letter-spacing:.06em}
-.week b{background:#020a3c;padding:6px 10px;font-weight:400}
-.bar{position:absolute;left:7%;right:7%;bottom:4.5%;font:italic min(7.6vw,4.2vh)/1 slab,monospace;color:#020a3c;background:#fde102;padding:2.2vh 0 2.6vh;text-align:center;box-shadow:inset 0 -6px 0 #b86c00,0 0 0 4px #020a3c}
-.locked .bar{background:#1238e8;color:#fcf7ed;box-shadow:inset 0 -6px 0 #04127a,0 0 0 4px #020a3c}
-.arrow{position:absolute;top:50%;width:13%;aspect-ratio:1;transform:translateY(-50%);border:0;background:#020a3c;color:#fde102;font:min(6vw,3.4vh) pix,monospace;cursor:pointer;box-shadow:0 0 0 3px #fcf7ed;z-index:1}
-#prev{left:2.5%}#next{right:2.5%}
-#dots{position:absolute;top:1.4%;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:1}
-#dots i{width:9px;height:9px;background:#fcf7ed55;box-shadow:0 0 0 2px #020a3c}#dots i.on{background:#fde102}
-#gate{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,8,63,.8);z-index:3}
+body::before{content:'';position:fixed;inset:-40px;background:url(../assets/hub/landing.png) center/cover;filter:blur(18px) brightness(.4)}
+#col{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,56.25vh);overflow:hidden;background:#0a1240;box-shadow:0 0 0 2px #020a3c,0 0 60px 10px rgba(0,0,0,.55)}
+#stage{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:941/1672;transform:translateX(-50%)}   /* fills the height, trims the sides on tall phones */
+#scene,#hand{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:none}   /* a mouse swipe on the screen must not start an image drag */
+#hand{z-index:2}
+/* the phone screen: drawn flat at its own size, then bent onto the phone in the picture */
+#screen{position:absolute;left:0;top:0;width:433px;height:968px;transform-origin:0 0;overflow:hidden;border-radius:42px;background:#00083f;z-index:1;cursor:pointer}
+#track{position:absolute;inset:0;display:flex;transition:transform .3s steps(7)}
+#track.nudge{animation:nudge 1.4s steps(6) 2}
+@keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}60%{transform:translateX(0)}}
+.slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
+.slide>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+.slide.first>img{object-fit:cover}
+.slide.locked>img{filter:brightness(.4) saturate(.6)}
+.plate{position:absolute;left:0;right:0;bottom:0;height:770px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#1238e8 0,#0620b4 24%,#00083f 66%)}
+.plate img{width:78%}
+.plate h2{margin:0;padding:0 40px;font:italic 400 62px/1 slab,monospace;text-align:center;text-shadow:3px 3px 0 #1238e8,6px 6px 0 #1238e8,8px 8px 0 #0620b4,10px 10px 0 #020a3c}
+.bar{position:absolute;left:30px;right:30px;bottom:26px;font:italic 38px/1 slab,monospace;color:#020a3c;background:#fde102;padding:20px 0 24px;text-align:center;box-shadow:inset 0 -7px 0 #b86c00,0 0 0 5px #020a3c}
+.locked .bar{background:#1238e8;color:#fcf7ed;box-shadow:inset 0 -7px 0 #04127a,0 0 0 5px #020a3c}
+/* the top of the screen, over every game: SELECT GAME, the arrows, the week, the dots */
+#hud{position:absolute;left:0;right:0;top:0;height:198px;z-index:1;text-align:center;transition:opacity .2s steps(3);pointer-events:none}
+#hud.off{opacity:0}
+#hud p{margin:0;position:absolute;left:0;right:0;font:18px pix,monospace;letter-spacing:.06em}
+#sel{top:70px;color:#a9b8ff}#wk{top:104px}#wk b{background:#020a3c;padding:6px 12px;font-weight:400}
+#dots{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#dots i{width:12px;height:12px;background:#fcf7ed55;box-shadow:0 0 0 3px #020a3c}#dots i.on{background:#fde102}
+.arrow{position:absolute;top:84px;width:64px;height:64px;border:0;background:#020a3c;color:#fde102;font:28px pix,monospace;cursor:pointer;box-shadow:0 0 0 4px #fcf7ed;pointer-events:auto}
+#prev{left:22px}#next{right:22px}
+#notch{position:absolute;left:157px;top:17px;width:122px;height:36px;border-radius:18px;background:#05070f;z-index:2;pointer-events:none}
+/* the pick: the screen comes up to full size */
+#zoom{position:fixed;z-index:5;background:#00083f;overflow:hidden;transition:all .38s steps(8)}
+#zoom img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+#gate{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,8,63,.78);z-index:6}
 [hidden]{display:none!important}
 .box{width:min(300px,84vw);background:#0620b4;border:4px solid #fcf7ed;box-shadow:0 0 0 4px #020a3c,0 10px 0 4px #020a3c;padding:24px 18px 18px;text-align:center;color:#fcf7ed;font:14px/1.5 pix,monospace}
 .box h1{font-size:20px;margin:0 0 18px;font-weight:400}.box p{margin:16px 0 0;font-size:10px;line-height:1.7}
 .box button,.box a{font:14px/1 pix,monospace;min-height:48px;padding:16px 14px;margin:4px;border:0;cursor:pointer;background:#fde102;color:#020a3c;box-shadow:inset 0 -5px 0 #b86c00,0 0 0 3px #020a3c;text-decoration:none;display:inline-block}
 .box #no{background:#1238e8;color:#fff;box-shadow:inset 0 -5px 0 #04127a,0 0 0 3px #020a3c}.box a{font-size:10px}
-button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(prefers-reduced-motion:reduce){#track{transition:none}}
+@media(prefers-reduced-motion:reduce){#track,#zoom,#hud{transition:none}#track.nudge{animation:none}}
 </style>
 </head>
 <body>
-<div id="col">
-  <div id="dots" aria-hidden="true"></div>
-  <div id="track"></div>
-  <button class="arrow" id="prev" aria-label="Previous game">&lt;</button>
-  <button class="arrow" id="next" aria-label="Next game">&gt;</button>
-</div>
+<div id="col"><div id="stage">
+  <img id="scene" src="../assets/hub/landing.png" alt="A phone in a stadium bathroom stall, showing Bud Light and NFL present Can Games.">
+  <div id="screen" role="group" aria-roledescription="carousel" aria-label="Can Games. Swipe to pick a game.">
+    <div id="track"></div>
+    <div id="hud" class="off"><p id="sel">SELECT GAME</p><p id="wk"><b></b></p><div id="dots" aria-hidden="true"></div>
+      <button class="arrow" id="prev" aria-label="Previous game">&lt;</button><button class="arrow" id="next" aria-label="Next game">&gt;</button></div>
+    <div id="notch"></div>
+  </div>
+  <img id="hand" src="../assets/hub/landing-front.png" alt="">
+</div></div>
 <p id="say" aria-live="polite"></p>
 <div id="gate"><div class="box">
   <div id="ask"><h1>21 OR OVER?</h1><button id="yes">YES</button><button id="no">NOT YET</button><p>ENJOY RESPONSIBLY.<br>CONCEPT. NOT FINAL.</p></div>
@@ -64,37 +83,64 @@ const GAMES = [
   { id: 'kickoff-burgers', name: 'KICKOFF BURGERS', week: 'WEEK 4', art: '../assets/hub/kickoff-burgers.png', verb: 'COMING SOON' },
   { id: 'the-exit-spot', name: 'THE EXIT SPOT', week: 'WEEK 5', art: '../assets/hub/the-exit-spot.png', verb: 'COMING SOON' },
 ];
-const $ = id => document.getElementById(id), track = $('track'), dots = $('dots');
-let at = 1; try { const s = sessionStorage.getItem('gg-door'); if (s !== null) at = +s; } catch {}   // open on the newest game, or the last one you looked at
-const say = t => { $('say').textContent = t; };
+/* where the phone's screen is in landing.png: tools/landing_art.py writes the same corners to landing.json */
+const LAND = { size: [941, 1672], screen: [433, 968], quad: [[250, 256], [683, 256], [254, 1224], [725, 1224]] };
+const $ = id => document.getElementById(id), track = $('track'), dots = $('dots'), screen = $('screen'), stage = $('stage');
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, say = t => { $('say').textContent = t; };
+let at = 0; try { const s = sessionStorage.getItem('gg-door'); if (s !== null) at = +s; } catch {}   // slide 0 is the CAN GAMES screen, then one per game
+
+/* bend the flat screen onto the four corners: a homography, as CSS matrix3d */
+function bend() {
+  const k = stage.clientWidth / LAND.size[0], [w, h] = LAND.screen, src = [[0, 0], [w, 0], [0, h], [w, h]], M = [], v = [];
+  LAND.quad.forEach(([X, Y], i) => { X *= k; Y *= k; const [x, y] = src[i]; M.push([x, y, 1, 0, 0, 0, -x * X, -y * X]); v.push(X); M.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]); v.push(Y); });
+  for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]]; [v[c], v[p]] = [v[p], v[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let j = c; j < 8; j++) M[r][j] -= f * M[c][j]; v[r] -= f * v[c]; } }
+  const [a, b, cc, d, e, f, g, hh] = v.map((x, i) => x / M[i][i]);
+  screen.style.transform = `matrix3d(${a},${d},0,${g},${b},${e},0,${hh},0,0,1,0,${cc},${f},0,1)`;
+}
+addEventListener('resize', bend); new ResizeObserver(bend).observe(stage);
+
+/* the slides */
+const first = document.createElement('div'); first.className = 'slide first'; first.innerHTML = '<img src="../assets/hub/screen0.png" alt="">'; track.append(first);
 GAMES.forEach((gm, i) => {
-  const d = document.createElement('button'); d.className = 'door' + (gm.href ? '' : ' locked'); d.setAttribute('aria-label', gm.name + '. ' + gm.week + '. ' + gm.verb + '.'); d.tabIndex = -1;
-  const plate = () => {   // no home screen yet: the lockup if there is one, else the name in type, and a button bar
-    d.innerHTML = `<div class="plate">${gm.logo ? `<img src="${gm.logo}" alt="">` : `<h2>${gm.name}</h2>`}</div><div class="week"><b>${gm.week}</b></div><div class="bar">${gm.verb}</div>`;
-    const l = d.querySelector('.plate img'); if (l) l.onerror = () => { l.outerHTML = `<h2>${gm.name}</h2>`; };
-  };
-  const im = new Image(); im.alt = ''; im.onload = () => { d.innerHTML = ''; d.append(im); gm.hasArt = true; if (!gm.href) d.insertAdjacentHTML('beforeend', `<div class="week"><b>${gm.week}</b></div><div class="bar">${gm.verb}</div>`); if (i === at) show(); };
-  im.onerror = plate; plate(); im.src = gm.art;
-  d.onclick = () => go(i); track.append(d); dots.append(document.createElement('i'));
+  const d = document.createElement('div'); d.className = 'slide' + (gm.href ? '' : ' locked');
+  const bar = gm.href ? '' : `<div class="bar">${gm.verb}</div>`;
+  const plate = () => { d.innerHTML = `<div class="plate">${gm.logo ? `<img src="${gm.logo}" alt="">` : `<h2>${gm.name}</h2>`}</div><div class="bar">${gm.verb}</div>`; const l = d.querySelector('.plate img'); if (l) l.onerror = () => { l.outerHTML = `<h2>${gm.name}</h2>`; }; };
+  const im = new Image(); im.alt = ''; im.onload = () => { gm.hasArt = true; d.innerHTML = ''; d.append(im); d.insertAdjacentHTML('beforeend', bar); }; im.onerror = plate; plate(); im.src = gm.art;
+  track.append(d); dots.append(document.createElement('i'));
 });
+const N = GAMES.length + 1;
 function show() {
-  at = (at + GAMES.length) % GAMES.length; track.style.transform = `translateX(${-at * 100}%)`;
-  [...dots.children].forEach((e, i) => e.className = i === at ? 'on' : ''); [...track.children].forEach((e, i) => e.tabIndex = i === at ? 0 : -1);
-  const gm = GAMES[at]; document.body.style.setProperty('--blur', gm.hasArt ? `url(${gm.art})` : 'none'); say(gm.name + '. ' + gm.week + '. ' + gm.verb + '.');
+  at = (at + N) % N; track.classList.remove('nudge'); track.style.transform = `translateX(${-at * 100}%)`; const gm = GAMES[at - 1];
+  $('hud').classList.toggle('off', !gm); [...dots.children].forEach((e, i) => e.className = i === at - 1 ? 'on' : '');
+  if (gm) { $('wk').firstChild.textContent = gm.week; say(gm.name + '. ' + gm.week + '. ' + (gm.href ? 'Tap to play.' : 'Coming soon.')); } else say('Can Games. Swipe to pick a game.');
   try { sessionStorage.setItem('gg-door', at); } catch {}
 }
-function go(i) { if (i !== at) { at = i; return show(); } const gm = GAMES[at]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; } location.href = gm.href; }
-$('prev').onclick = () => { at--; show(); }; $('next').onclick = () => { at++; show(); };
-addEventListener('keydown', e => { if (!$('gate').hidden) return; if (e.key === 'ArrowLeft') { at--; show(); } else if (e.key === 'ArrowRight') { at++; show(); } else if (e.key === 'Enter' && document.activeElement === document.body) go(at); });
-let sx = null, moved = false;   // swipe sideways to cycle
-track.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; });
-track.addEventListener('pointermove', e => { if (sx !== null && Math.abs(e.clientX - sx) > 12) moved = true; });
-track.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { at += dx < 0 ? 1 : -1; show(); } });
-track.addEventListener('click', e => { if (moved) { e.stopPropagation(); moved = false; } }, true);
-const open = () => { $('gate').hidden = true; show(); track.children[at].focus(); };
+function pick() {
+  if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
+  const gm = GAMES[at - 1]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; }
+  const go = () => { location.href = gm.href; };
+  if (reduce) return go();
+  const r = screen.getBoundingClientRect(), c = $('col').getBoundingClientRect(), z = document.createElement('div'); z.id = 'zoom';   // the screen comes up to full size
+  z.innerHTML = gm.hasArt ? `<img src="${gm.art}" alt="">` : ''; Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '14px' }); document.body.append(z);
+  requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(z.style, { left: c.left + 'px', top: c.top + 'px', width: c.width + 'px', height: c.height + 'px', borderRadius: '0' })));
+  setTimeout(go, 430);
+}
+$('prev').onclick = e => { e.stopPropagation(); at--; show(); }; $('next').onclick = e => { e.stopPropagation(); at++; show(); };
+addEventListener('keydown', e => { if (!$('gate').hidden) return; if (e.key === 'ArrowLeft') { at--; show(); } else if (e.key === 'ArrowRight') { at++; show(); } else if (e.key === 'Enter' && !e.target.closest?.('button')) pick(); });
+/* swipe anywhere on the picture; a tap on the screen picks */
+let sx = null, sy = 0;
+stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; }); stage.addEventListener('dragstart', e => e.preventDefault());
+stage.addEventListener('pointerup', e => {
+  if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { at += dx < 0 ? 1 : -1; show(); return; }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest('button')) { const r = screen.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) pick(); }
+});
+let nudged = false; const nudge = () => { if (nudged || reduce || at !== 0) return; nudged = true; track.classList.add('nudge'); };   // a hint: the screen slides a little, then back
+const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
 $('yes').onclick = () => { try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
-show(); try { if (sessionStorage.getItem('gg-21')) open(); } catch {}
+bend(); show(); try { if (sessionStorage.getItem('gg-21')) open(); } catch {}
 }
 </script>
 </body>
