@@ -42,6 +42,9 @@ W, Hh = hand.size; bx0, by0, bx1, by1 = round(box[0] * W), round(box[1] * Hh), r
 out = Image.new('RGBA', hand.size, (0, 0, 0, 0)); out.alpha_composite(fit(can, bx1 - bx0, by1 - by0), (bx0, by0)); out.alpha_composite(hand)
 save(out, 'kickoff-cold.png')
 
+# the home screen, the front door: as is
+if os.path.exists(os.path.join(RAW, 'home.png')): save(load('home.png').convert('RGB'), 'home.png')
+
 # the COOLER TETRIS lockup, trimmed
 if os.path.exists(os.path.join(RAW, 'logo.png')):
     lg = trim(load('logo.png')); save(fit(lg, 1000, round(lg.height * 1000 / lg.width)), 'logo.png')

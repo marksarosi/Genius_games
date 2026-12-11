@@ -14,7 +14,7 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 
 ## cooler-tetris/
 - [x] logo.png (COOLER TETRIS lockup)
-- [ ] home.png (home screen, the front door)
+- [x] home.png (home screen, the front door)
 - [ ] words.png (call-outs, cut into word-*.png)
 - [x] cooler-open.png
 - [x] cooler-lid.png
