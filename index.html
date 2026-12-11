@@ -146,13 +146,13 @@ stage.addEventListener('pointerup', e => {
 let touched = false; const nudge = () => { if (touched || reduce || at !== 0 || !$('gate').hidden) return; track.classList.remove('nudge'); void track.offsetWidth; track.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
 setInterval(nudge, 5000); stage.addEventListener('pointerdown', () => { touched = true; }); addEventListener('keydown', () => { touched = true; });
 const tune = () => Music.start(null, 'assets/hub/music.mp3');   // after the YES tap, or the first tap when the gate is skipped
-addEventListener('pointerdown', () => { if ($('gate').hidden) tune(); });
+for (const ev of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) addEventListener(ev, () => { if ($('gate').hidden) tune(); });   // phones count some of these as a tap and not others
 const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
 $('yes').onclick = () => { tune(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 bend(); show();
 // the 21+ gate on every visit to the site. Coming back from a game (?back) skips it once you've said yes in this tab
-try { if (/[?&]back\b/.test(location.search) && sessionStorage.getItem('gg-21')) open(); } catch {}
+try { if (/[?&]back\b/.test(location.search) && sessionStorage.getItem('gg-21')) { open(); tune(); } } catch {}   // back from a game: try the music now. If the phone holds it, the first tap starts it
 if (location.search) history.replaceState(null, '', location.pathname);
 }
 </script>

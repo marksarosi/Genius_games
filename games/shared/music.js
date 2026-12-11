@@ -7,7 +7,7 @@
   const M = { on, x: null, gain: null, url: null, started: false };
   const paint = () => document.querySelectorAll('.mute').forEach(b => { b.innerHTML = SVG(M.on); b.setAttribute('aria-label', M.on ? 'Sound off' : 'Sound on'); b.setAttribute('aria-pressed', String(!M.on)); });
   M.start = (x, url) => {
-    if (M.started) return; M.started = true;
+    if (M.started) { M.x?.resume?.(); return; } M.started = true;   // again later: wake it, in case the phone held it back until a tap
     try { M.x = x || new (window.AudioContext || window.webkitAudioContext); } catch { return; } M.x.resume?.();
     M.gain = M.x.createGain(); M.gain.gain.value = 0; M.gain.connect(M.x.destination);
     fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(d => new Promise((ok, no) => M.x.decodeAudioData(d, ok, no))).then(buf => {
