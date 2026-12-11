@@ -88,7 +88,7 @@ const GAMES = [
 const LAND = { size: [941, 1672], screen: [433, 968], quad: [[250, 256], [683, 256], [254, 1223], [690, 1223]] };
 const $ = id => document.getElementById(id), track = $('track'), dots = $('dots'), screen = $('screen'), stage = $('stage');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, say = t => { $('say').textContent = t; };
-let at = 0; try { const s = sessionStorage.getItem('gg-door'); if (s !== null) at = +s; } catch {}   // slide 0 is the CAN GAMES screen, then one per game
+let at = 0;   // always open on slide 0, the CAN GAMES screen, then one per game
 
 /* bend the flat screen onto the four corners: a homography, as CSS matrix3d */
 function bend() {
@@ -115,7 +115,6 @@ function show() {
   at = (at + N) % N; track.classList.remove('nudge'); track.style.transform = `translateX(${-at * 100}%)`; const gm = GAMES[at - 1];
   [...dots.children].forEach((e, i) => e.className = i === at ? 'on' : '');
   if (gm) { say(gm.name + '. ' + gm.week + '. ' + (gm.href ? 'Tap to play.' : 'Coming soon.')); } else say('Can Games. Swipe to choose a game.');
-  try { sessionStorage.setItem('gg-door', at); } catch {}
 }
 function pick() {
   if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
