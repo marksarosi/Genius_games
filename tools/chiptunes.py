@@ -1,8 +1,8 @@
 """Writes the CAN GAMES music: original 8-bit loops, made here from notes. Square wave lead, a thin square arpeggio,
 triangle bass, noise drums. Each loops clean.
   assets/cooler-tetris/music.mp3  Cooler Tetris. C major, 132 bpm, bouncy. Not the Tetris theme.
-  assets/hub/music.mp3            the CAN GAMES landing. A college fight song: B flat, 120 bpm, brass in thirds,
-                                  tuba oom-pah, horn stabs, snare cadence, HEY hits.
+  assets/hub/music.mp3            the CAN GAMES landing. Pep: G major, 150 bpm, a bright lead that leaps up with a
+                                  second voice in thirds, bouncing octave bass, sparkly arpeggios, handclaps on 2 and 4.
   assets/seat-upgrade/music.mp3   Seat Upgrade. Sneaky: E minor, 108 bpm, swung. Staccato tiptoe lead, chromatic
                                   slides, a walking bass that creeps into each chord. Spy-caper mood, its own tune.
 Run: python3 tools/chiptunes.py (needs ffmpeg)"""
@@ -144,7 +144,7 @@ def render_band(SONG, BPM, name):
     dst = os.path.join(H, *name)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
     print(dst, round(L / SR, 1), 's')
-render_band(FA + FB + FA + FB, 120, ('assets', 'hub', 'music.mp3'))
+# render_band(FA + FB + FA + FB, 120, ('assets', 'hub', 'music.mp3'))   # the first landing tune, retired: too stately
 
 # ---- Seat Upgrade: tiptoeing down to the 50 ----
 SA = [('Em', [('B4', 1), ('R', 1), ('B4', 1), ('A#4', 1), ('A4', 1), ('R', 1), ('G4', 2)]),
@@ -190,3 +190,51 @@ def render_sneak(SONG, BPM, name):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
     print(dst, round(L / SR, 1), 's')
 render_sneak(SA + SA + SB + SA, 108, ('assets', 'seat-upgrade', 'music.mp3'))
+
+# ---- the CAN GAMES landing, take 2: pep ----
+PA = [('G', [('D5', 1), ('G5', 1), ('B5', 1), ('G5', 1), ('D6', 2), ('B5', 1), ('G5', 1)]),
+      ('D', [('A5', 1), ('F#5', 1), ('D5', 1), ('F#5', 1), ('A5', 2), ('R', 1), ('A5', 1)]),
+      ('Em', [('B5', 1), ('G5', 1), ('E5', 1), ('G5', 1), ('B5', 1), ('C6', 1), ('D6', 2)]),
+      ('C', [('E6', 2), ('D6', 1), ('C6', 1), ('B5', 1), ('A5', 1), ('G5', 2)]),
+      ('G', [('D5', 1), ('G5', 1), ('B5', 1), ('D6', 1), ('G6', 2), ('F#6', 1), ('E6', 1)]),
+      ('C', [('E6', 1), ('C6', 1), ('G5', 1), ('C6', 1), ('E6', 2), ('D6', 1), ('C6', 1)]),
+      ('D', [('B5', 1), ('C6', 1), ('D6', 1), ('E6', 1), ('F#6', 1), ('E6', 1), ('D6', 1), ('A5', 1)]),
+      ('G', [('G6', 2), ('D6', 1), ('B5', 1), ('G5', 2), ('R', 2)])]
+PB = [('C', [('E6', 1), ('R', 1), ('E6', 1), ('D6', 1), ('C6', 1), ('R', 1), ('G5', 2)]),
+      ('G', [('D6', 1), ('R', 1), ('D6', 1), ('C6', 1), ('B5', 1), ('R', 1), ('G5', 2)]),
+      ('Am', [('C6', 1), ('B5', 1), ('A5', 1), ('B5', 1), ('C6', 1), ('D6', 1), ('E6', 2)]),
+      ('D', [('F#6', 2), ('E6', 1), ('D6', 1), ('A5', 2), ('D6', 2)]),
+      ('C', [('E6', 1), ('R', 1), ('E6', 1), ('F#6', 1), ('G6', 2), ('E6', 2)]),
+      ('G', [('D6', 1), ('R', 1), ('B5', 1), ('D6', 1), ('G6', 2), ('D6', 2)]),
+      ('Am', [('C6', 1), ('D6', 1), ('E6', 1), ('C6', 1), ('A5', 2), ('B5', 1), ('C6', 1)]),
+      ('D', [('D6', 1), ('E6', 1), ('F#6', 1), ('A6', 1), ('F#6', 1), ('E6', 1), ('D6', 1), ('A5', 1)])]
+def clap(v): a = noise(.07, v, .02); b = np.concatenate([np.zeros(int(.012 * SR)), noise(.07, v * .7, .02)])[:len(a)]; return a + b   # two quick hands
+def render_pep(SONG, BPM, name):
+    global L, out
+    E8 = 60 / BPM / 2; S16 = E8 / 2
+    L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
+    for b, (ch, mel) in enumerate(SONG):
+        t0 = b * 8 * E8; at = t0
+        for nt, d in mel:   # the lead, bright and short, and a second voice a third or so under it
+            if nt != 'R':
+                add(at, square(hz(nt), d * E8 * (.8 if d < 2 else .9), .25, .1))
+                add(at, square(mhz(below(nt, ch)), d * E8 * .7, .125, .035))
+            at += d * E8
+        notes = CH[ch]
+        for i in range(16):   # sparkle: the chord in sixteenths, up high
+            add(t0 + i * S16, square(hz(notes[[0, 1, 2, 1][i % 4]] + ('5' if i % 8 < 4 else '6')), S16 * .6, .125, .022))
+        root = notes[0]
+        for i, o in enumerate(['2', '3', '2', '3', '2', '3', '3', '2']):   # bass: bouncing octaves
+            add(t0 + i * E8, tri(hz(root + o), E8 * .8, .26))
+        for i in (0, 3, 4): add(t0 + i * E8, kick())   # kick on 1, the and of 2, and 3
+        for i in (2, 6): add(t0 + i * E8, clap(.2))   # claps on 2 and 4
+        for i in range(8): add(t0 + i * E8, noise(.03 if i % 2 == 0 else .06, .05 if i % 2 else .035, .01 if i % 2 == 0 else .03))   # hats, open on the and
+        if b % 8 == 0: add(t0, noise(.8, .13, .3))   # a crash at the top of each part
+        if b % 8 == 7:   # a clap fill into the next part
+            for i in range(4): add(t0 + 6 * E8 + i * S16, clap(.1 + i * .03))
+    out /= np.max(np.abs(out)) * 1.12
+    pcm = (out * 32767).astype('<i2').tobytes()
+    dst = os.path.join(H, *name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
+    print(dst, round(L / SR, 1), 's')
+render_pep(PA + PA + PB + PA, 150, ('assets', 'hub', 'music.mp3'))
