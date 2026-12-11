@@ -3,13 +3,15 @@ triangle bass, noise drums. Each loops clean.
   assets/cooler-tetris/music.mp3  Cooler Tetris. C major, 132 bpm, bouncy. Not the Tetris theme.
   assets/hub/music.mp3            the CAN GAMES landing. A college fight song: B flat, 120 bpm, brass in thirds,
                                   tuba oom-pah, horn stabs, snare cadence, HEY hits.
+  assets/seat-upgrade/music.mp3   Seat Upgrade. Sneaky: E minor, 108 bpm, swung. Staccato tiptoe lead, chromatic
+                                  slides, a walking bass that creeps into each chord. Spy-caper mood, its own tune.
 Run: python3 tools/chiptunes.py (needs ffmpeg)"""
 import os, subprocess, numpy as np
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SR = 44100
 N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}; N.update(Bb=10, Eb=3, Ab=8)
 def hz(n): return 440 * 2 ** ((N[n[:-1]] + 12 * (int(n[-1]) + 1) - 69) / 12)
-CH = {'C': ['C', 'E', 'G'], 'Am': ['A', 'C', 'E'], 'F': ['F', 'A', 'C'], 'G': ['G', 'B', 'D'], 'Em': ['E', 'G', 'B'], 'D': ['D', 'F#', 'A'], 'Bb': ['Bb', 'D', 'F'], 'Eb': ['Eb', 'G', 'Bb'], 'Gm': ['G', 'Bb', 'D']}
+CH = {'C': ['C', 'E', 'G'], 'Am': ['A', 'C', 'E'], 'F': ['F', 'A', 'C'], 'G': ['G', 'B', 'D'], 'Em': ['E', 'G', 'B'], 'D': ['D', 'F#', 'A'], 'Bb': ['Bb', 'D', 'F'], 'Eb': ['Eb', 'G', 'Bb'], 'Gm': ['G', 'Bb', 'D'], 'B7': ['B', 'D#', 'F#'], 'E': ['E', 'G#', 'B']}
 # the tune: (note, eighths) per bar, eight eighths a bar. R is a rest
 CA = [('C', [('E5', 2), ('G5', 1), ('E5', 1), ('C5', 2), ('D5', 1), ('E5', 1)]),
      ('Am', [('C5', 2), ('A4', 2), ('C5', 1), ('E5', 2), ('D5', 1)]),
@@ -143,3 +145,48 @@ def render_band(SONG, BPM, name):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
     print(dst, round(L / SR, 1), 's')
 render_band(FA + FB + FA + FB, 120, ('assets', 'hub', 'music.mp3'))
+
+# ---- Seat Upgrade: tiptoeing down to the 50 ----
+SA = [('Em', [('B4', 1), ('R', 1), ('B4', 1), ('A#4', 1), ('A4', 1), ('R', 1), ('G4', 2)]),
+      ('Em', [('E4', 1), ('R', 1), ('G4', 1), ('R', 1), ('A4', 1), ('A#4', 1), ('B4', 2)]),
+      ('Am', [('C5', 1), ('R', 1), ('C5', 1), ('B4', 1), ('A#4', 1), ('R', 1), ('A4', 2)]),
+      ('B7', [('F#4', 1), ('A4', 1), ('D#5', 2), ('R', 1), ('C5', 1), ('B4', 2)]),
+      ('Em', [('E5', 1), ('R', 1), ('E5', 1), ('D#5', 1), ('D5', 1), ('R', 1), ('B4', 2)]),
+      ('C', [('C5', 1), ('R', 1), ('E5', 1), ('R', 1), ('G5', 3), ('F#5', 1)]),
+      ('B7', [('E5', 1), ('R', 1), ('C5', 1), ('A4', 1), ('B4', 1), ('R', 1), ('F#4', 2)]),
+      ('Em', [('G4', 1), ('F#4', 1), ('E4', 3), ('R', 2), ('B3', 1)])]
+SB = [('Am', [('A4', 1), ('R', 3), ('A4', 1), ('R', 1), ('C5', 2)]),          # the usher looks: hold still
+      ('Em', [('B4', 1), ('R', 3), ('B4', 1), ('R', 1), ('G4', 2)]),
+      ('F', [('F4', 1), ('R', 1), ('A4', 1), ('C5', 1), ('F5', 3), ('E5', 1)]),
+      ('B7', [('D#5', 5), ('R', 1), ('F#4', 1), ('A4', 1)]),
+      ('Am', [('C5', 1), ('B4', 1), ('C5', 1), ('E5', 1), ('A5', 3), ('R', 1)]),  # he turns back: go
+      ('Em', [('G5', 1), ('F#5', 1), ('G5', 1), ('B5', 1), ('E5', 3), ('R', 1)]),
+      ('C', [('E5', 1), ('D#5', 1), ('D5', 1), ('C#5', 1), ('C5', 1), ('B4', 1), ('A#4', 1), ('A4', 1)]),
+      ('B7', [('B4', 2), ('R', 2), ('B3', 1), ('R', 1), ('D#4', 1), ('F#4', 1)])]
+def render_sneak(SONG, BPM, name):
+    global L, out
+    Q = 60 / BPM
+    sw = lambda k: (k // 2) * Q + (k % 2) * Q * 2 / 3   # swung eighths: long, short
+    L = int(len(SONG) * 4 * Q * SR); out = np.zeros(L)
+    for b, (ch, mel) in enumerate(SONG):
+        t0 = b * 4 * Q; k = 0; nxt = SONG[(b + 1) % len(SONG)][0]
+        for nt, d in mel:   # the lead: short and plucked unless it is held
+            if nt != 'R':
+                dur = sw(k + d) - sw(k); hold = d >= 3
+                s = square(hz(nt), dur * (.9 if hold else .5), .5 if hold else .25, .1)
+                if hold: n = len(s); s = np.where(((t_(n) * hz(nt) * (1 + .008 * np.sin(2 * np.pi * 5 * t_(n)))) % 1) < .5, 1., -1.) * .08 * env(n, r=.12)
+                add(t0 + sw(k), s); add(t0 + sw(k) + Q * .5, square(hz(nt), dur * .4, .25, .025))   # a faint echo
+            k += d
+        root, third, fifth = CH[ch]; r2 = hz(root + '2'); nr = hz(CH[nxt][0] + '2')
+        walk = [r2, hz(fifth + '2') if N[fifth] > N[root] else hz(fifth + '3') / 2, r2 * 2, nr * 2 ** (1 / 12)]   # root, fifth, octave, then a half step into the next chord
+        for i, f in enumerate(walk): add(t0 + i * Q, tri(f, Q * .45, .28))
+        for i in (1, 3): add(t0 + i * Q, noise(.03, .14, .006))   # a rim click on 2 and 4
+        for i in range(8): add(t0 + sw(i), noise(.05, .035 if i % 2 else .05, .015))   # brushes, swung
+        add(t0, kick() * .5)
+        if ch in ('B7', 'F') and b % 2: add(t0 + sw(7), square(hz(third + '4'), Q * .25, .125, .04)); add(t0 + sw(7), square(hz(fifth + '4'), Q * .25, .125, .03))   # a sly stab
+    out /= np.max(np.abs(out)) * 1.12
+    pcm = (out * 32767).astype('<i2').tobytes()
+    dst = os.path.join(H, *name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
+    print(dst, round(L / SR, 1), 's')
+render_sneak(SA + SA + SB + SA, 108, ('assets', 'seat-upgrade', 'music.mp3'))

@@ -240,10 +240,13 @@ The first screen on the phone in the landing page. Right now it is cut from the 
 
 ## Music
 
-Two loops. Made in the same tool as the Kick the Can track. Instrumental, no vocals, 30 to 60 seconds, so they loop clean. Save as mp3. Each page plays its own loop after the first tap, with a sound button that every page remembers.
+Three loops, all written in tools/chiptunes.py. Or made in the same tool as the Kick the Can track. Instrumental, no vocals, 30 to 60 seconds, so they loop clean. Save as mp3. Each page plays its own loop after the first tap, with a sound button that every page remembers.
 
 **assets/hub/music.mp3** (the CAN GAMES landing)
 > Upbeat 16-bit video game menu music, chiptune with a stadium marching band feel. Punchy drums, bright brass-like square wave lead, a big crowd-chant rhythm. Gameday energy, not frantic. Instrumental, seamless loop, 45 seconds.
 
 **assets/cooler-tetris/music.mp3** (Cooler Tetris)
 > Driving 16-bit puzzle game music, chiptune, steady tempo around 130 bpm, a catchy bouncing bass line and a playful lead that repeats, with a tailgate party feel. Builds focus, not stress. Instrumental, seamless loop, 45 seconds.
+
+**assets/seat-upgrade/music.mp3** (Seat Upgrade)
+> Sneaky 16-bit caper music, chiptune, swung, around 108 bpm, minor key. Staccato tiptoe lead with sly chromatic slides, a walking bass that creeps, soft brushes and rim clicks, one held note when it's time to freeze. Mischievous, not scary. Instrumental, seamless loop, 60 seconds.
