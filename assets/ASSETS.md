@@ -33,13 +33,13 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 ## seat-upgrade/
 Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [x] raw/player.png (walk strip, cut to player-0..5)
-- [x] raw/fans.png (4 fans x sit, stand, away)
-- [ ] raw/usher.png (3 poses, cut to usher-0..2)
-- [ ] raw/binoculars.png (him in the top row, glasses up: title screen)
-- [ ] raw/caught.png
+- [x] raw/fans.png, raw/fans2.png (3 rowdy fans each: sit, stand, away)
+- [x] raw/usher.png (3 poses, cut to usher-0..2)
+- [x] raw/binoculars.png (him in the top row, glasses up: title screen)
+- [x] raw/caught.png
 - [ ] raw/win-50.png
-- [ ] stands-bg.png
-- [ ] aisle-bg.png
+- [x] stands-bg.png
+- [x] aisle-bg.png
 
 ## shared/
 - [x] raw/endcard-bg.png (the blue brick wall behind GENIUS on every end card)
@@ -54,7 +54,7 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
 - [x] kick-the-can.png (Kick the Can's title screen)
-- [ ] seat-upgrade.png
+- [x] seat-upgrade.png (raw/seat-upgrade.png, fitted by tools/landing_art.py)
 - [ ] beat-the-rush.png
 - [ ] kickoff-burgers.png
 - [ ] the-exit-spot.png

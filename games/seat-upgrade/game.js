@@ -158,12 +158,15 @@ const STEP = { run: 8, rise: 4.6 };   // the stairs, in units: each step is this
 function aisleY(s) { return s / STEP.run * STEP.rise; }
 function sneakView() {
   const px = 58 * u, py = H * .5, cx = G.s;   // the player stays put on screen, the stands slide past
-  if (P['aisle-bg']) cover(P['aisle-bg']); else { const gl = g.createLinearGradient(0, 0, 0, H); gl.addColorStop(0, '#020a3c'); gl.addColorStop(1, '#0a1a6a'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+  if (P['aisle-bg']) {   // lights and crowd only, the art's own stairs would fight ours: the top band, then its crowd rows repeated down the screen
+    const im = P['aisle-bg'], k = W / im.width, a = im.height * .18, b = im.height * .4, sh = (b - a) * k; g.imageSmoothingEnabled = true;
+    g.drawImage(im, 0, 0, im.width, b, 0, 0, W, b * k); for (let y = b * k; y < H; y += sh) g.drawImage(im, 0, a, im.width, b - a, 0, y, W, sh); }
+  else { const gl = g.createLinearGradient(0, 0, 0, H); gl.addColorStop(0, '#020a3c'); gl.addColorStop(1, '#0a1a6a'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
   const toX = s => px + (s - cx) * u, toY = s => py + (aisleY(s) - aisleY(cx)) * u;
   const fieldS = 3 * SECTION + 34; R(toX(fieldS) - 2 * u, toY(fieldS), W, H, GRASS); R(toX(fieldS) - 2 * u, toY(fieldS), W, 2 * u, WHITE);   // the field down there
   for (let s = -40; s < fieldS; s += STEP.run) {   // the steps, with a row of seats on each
     const x = toX(s), y = toY(s); if (x > W + 20 * u || x < -20 * u) continue;
-    R(x, y, STEP.run * u + 1, H, '#4a5272'); R(x, y, STEP.run * u + 1, u, '#9aa3c0');
+    R(x, y, STEP.run * u + 1, H, '#56607e'); R(x, y, STEP.run * u + 1, 1.4 * u, '#a9b2c8');
     chair(x + STEP.run * .1 * u, y - 13 * u, STEP.run * .8 * u, 12 * u);
   }
   for (const [i, name] of ['300', '200', '100'].entries()) {   // section signs over the aisle
@@ -199,13 +202,14 @@ function hudClock() {
 function words(y) { if (!G.word || G.wordT <= 0) return; const [a, b] = G.word; text(a, W / 2, y, 14, { font: 'slab' }); if (b) text(b, W / 2, y + 16 * u, 6.5, { col: YEL }); }
 function title() {
   night(); text('SEAT', W / 2, LH * .22 * u, 26, { font: 'slab' }); text('UPGRADE', W / 2, LH * .22 * u + 28 * u, 26, { font: 'slab' });
-  if (P.binoculars) { const im = P.binoculars, h = H * .2, w = im.width * h / im.height; draw(im, W / 2 - w / 2, H * .5 - h - 6 * u, w, h); }   // him, top row, glasses up
-  ['BUY THE CHEAP SEATS.', 'FIND AN EMPTY ONE ON THE 50.', 'SNEAK DOWN BY HALFTIME.', 'FREEZE WHEN THE USHER LOOKS.'].forEach((s, i) => text(s, W / 2, H * .5 + i * 12 * u, 6, { col: i < 3 ? WHITE : YEL }));
+  const ty = P.binoculars ? H * .62 : H * .5;
+  if (P.binoculars) { const im = P.binoculars, top = LH * .22 * u + 44 * u, h = ty - 12 * u - top, w = im.width * h / im.height; draw(im, W / 2 - w / 2, top, w, h); }   // him, top row, glasses up
+  ['BUY THE CHEAP SEATS.', 'FIND AN EMPTY ONE ON THE 50.', 'SNEAK DOWN BY HALFTIME.', 'FREEZE WHEN THE USHER LOOKS.'].forEach((s, i) => text(s, W / 2, ty + i * 12 * u, 6, { col: i < 3 ? WHITE : YEL }));
   if (reduce || G.t % 1.2 < .8) text('TAP TO SNEAK', W / 2, H - 50 * u, 9, { col: YEL });
 }
 function caught() {
   sneakView(); g.fillStyle = 'rgba(0,8,63,.6)'; g.fillRect(0, 0, W, H);
-  if (P.caught) { const im = P.caught, w = 120 * u, h = im.height * w / im.width; draw(im, W / 2 - w / 2 - G.pt * 10 * u, H * .45 - h / 2, w, h); }
+  if (P.caught) { const im = P.caught, w = 120 * u, h = im.height * w / im.width; draw(im, W / 2 - w / 2 - G.pt * 10 * u, H * .62 - h / 2, w, h); }
   text(G.phase === 'caught' ? 'CAUGHT.' : 'HALFTIME.', W / 2, H * .3, 20, { font: 'slab' }); text(G.phase === 'caught' ? 'BACK TO THE 300s.' : 'STILL IN THE 300s.', W / 2, H * .3 + 20 * u, 7, { col: YEL });
   if (G.pt > 1 && (reduce || G.t % 1.2 < .8)) text('TAP TO TRY AGAIN', W / 2, H - 40 * u, 8, { col: YEL });
 }

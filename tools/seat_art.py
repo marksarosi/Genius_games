@@ -33,8 +33,10 @@ n = 0
 for sheet in sorted(glob.glob(os.path.join(RAW, 'fans*.png'))):   # fans.png, fans2.png: one fan per row, sit / stand / away
     im, fg = keyed(sheet)
     rows = [r for r in runs(fg.sum(1) > 2, 12) if r[1] - r[0] > 40]
+    if len(rows) != 3: rows = [(im.height * i // 3, im.height * (i + 1) // 3) for i in range(3)]   # raised arms bridge the gaps: cut a plain 3x3 grid
     for (y0, y1) in rows:
         cs = [c for c in runs(fg[y0:y1].sum(0) > 2, 12) if c[1] - c[0] > 40]
+        if len(cs) != 3: cs = [(im.width * i // 3, im.width * (i + 1) // 3) for i in range(3)]
         for ci, (x0, x1) in enumerate(cs[:3]): k = f'fan-{n}-{["sit", "stand", "away"][ci]}'; meta[k] = cut(im, fg, (x0, y0, x1, y1), k)
         n += 1
 if os.path.exists(os.path.join(RAW, 'usher.png')):
@@ -44,6 +46,8 @@ if os.path.exists(os.path.join(RAW, 'usher.png')):
 for n in ('binoculars', 'caught', 'win-50'):   # single sprites: key and trim
     if os.path.exists(os.path.join(RAW, n + '.png')):
         im, fg = keyed(os.path.join(RAW, n + '.png')); meta[n] = cut(im, fg, (0, 0, im.width, im.height), n)
+for n in ('stands-bg', 'aisle-bg'):   # backgrounds: no keying, straight across
+    if os.path.exists(os.path.join(RAW, n + '.png')): Image.open(os.path.join(RAW, n + '.png')).convert('RGB').save(os.path.join(A, n + '.png'), optimize=True)
 json.dump(meta, open(os.path.join(A, 'meta.json'), 'w'))
 e = os.path.join(H, 'assets', 'shared', 'raw', 'endcard-bg.png')
 if os.path.exists(e): Image.open(e).convert('RGB').save(os.path.join(H, 'assets', 'shared', 'endcard-bg.png'), optimize=True)
