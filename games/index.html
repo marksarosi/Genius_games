@@ -31,15 +31,9 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 .plate h2{margin:0;padding:0 40px;font:italic 400 62px/1 slab,monospace;text-align:center;text-shadow:3px 3px 0 #1238e8,6px 6px 0 #1238e8,8px 8px 0 #0620b4,10px 10px 0 #020a3c}
 .bar{position:absolute;left:30px;right:30px;bottom:26px;font:italic 38px/1 slab,monospace;color:#020a3c;background:#fde102;padding:20px 0 24px;text-align:center;box-shadow:inset 0 -7px 0 #b86c00,0 0 0 5px #020a3c}
 .locked .bar{background:#1238e8;color:#fcf7ed;box-shadow:inset 0 -7px 0 #04127a,0 0 0 5px #020a3c}
-/* the top of the screen, over every game: SELECT GAME, the arrows, the week, the dots */
-#hud{position:absolute;left:0;right:0;top:0;height:198px;z-index:1;text-align:center;transition:opacity .2s steps(3);pointer-events:none}
-#hud.off{opacity:0}
-#hud p{margin:0;position:absolute;left:0;right:0;font:18px pix,monospace;letter-spacing:.06em}
-#sel{top:70px;color:#a9b8ff}#wk{top:104px}#wk b{background:#020a3c;padding:6px 12px;font-weight:400}
-#dots{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:10px}
-#dots i{width:12px;height:12px;background:#fcf7ed55;box-shadow:0 0 0 3px #020a3c}#dots i.on{background:#fde102}
-.arrow{position:absolute;top:84px;width:64px;height:64px;border:0;background:#020a3c;color:#fde102;font:28px pix,monospace;cursor:pointer;box-shadow:0 0 0 4px #fcf7ed;pointer-events:auto}
-#prev{left:22px}#next{right:22px}
+/* under the label, on the wall: which slide you're on */
+#dots{position:absolute;left:50%;top:12.2%;transform:translateX(-50%);z-index:3;display:flex;gap:min(1.2vh,2.2vw);pointer-events:none}
+#dots i{width:min(1.1vh,2vw);height:min(1.1vh,2vw);background:#fcf7ed66;box-shadow:0 0 0 min(.35vh,.6vw) #020a3c}#dots i.on{background:#fde102}
 /* over the phone, on the stall wall: how to use the thing */
 #hint{position:absolute;left:50%;top:7.6%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:.5em;font:italic 400 min(3.6vh,6.6vw)/1 slab,monospace;color:#fcf7ed;white-space:nowrap;pointer-events:none;text-shadow:.06em .06em 0 #1238e8,.12em .12em 0 #020a3c}
 #hint button{pointer-events:auto;border:0;background:none;color:#fcf7ed;font:min(2.8vh,5.2vw) pix,monospace;padding:.3em .2em;cursor:pointer;text-shadow:.12em .12em 0 #020a3c;animation:tick 1.1s steps(1) infinite}
@@ -57,7 +51,7 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 .box #no{background:#1238e8;color:#fff;box-shadow:inset 0 -5px 0 #04127a,0 0 0 3px #020a3c}.box a{font-size:10px}
 button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(prefers-reduced-motion:reduce){#track,#zoom,#hud{transition:none}#track.nudge,#hint button{animation:none}}
+@media(prefers-reduced-motion:reduce){#track,#zoom{transition:none}#track.nudge,#hint button{animation:none}}
 </style>
 </head>
 <body>
@@ -65,12 +59,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
   <img id="scene" src="../assets/hub/landing.png" alt="A phone in a stadium bathroom stall, showing Bud Light and NFL present Can Games.">
   <div id="screen" role="group" aria-roledescription="carousel" aria-label="Can Games. Swipe to choose a game.">
     <div id="track"></div>
-    <div id="hud" class="off"><p id="sel">SELECT GAME</p><p id="wk"><b></b></p><div id="dots" aria-hidden="true"></div>
-      <button class="arrow" id="prev" aria-label="Previous game">&lt;</button><button class="arrow" id="next" aria-label="Next game">&gt;</button></div>
     <div id="notch"></div>
   </div>
   <img id="hand" src="../assets/hub/landing-front.png" alt="">
   <div id="hint"><button id="lt" aria-label="Previous game">&lt;</button><span>SWIPE TO CHOOSE</span><button id="rt" aria-label="Next game">&gt;</button></div>
+  <div id="dots" aria-hidden="true"><i></i></div>
 </div></div>
 <p id="say" aria-live="polite"></p>
 <div id="gate"><div class="box">
@@ -118,8 +111,8 @@ GAMES.forEach((gm, i) => {
 const N = GAMES.length + 1;
 function show() {
   at = (at + N) % N; track.classList.remove('nudge'); track.style.transform = `translateX(${-at * 100}%)`; const gm = GAMES[at - 1];
-  $('hud').classList.toggle('off', !gm); [...dots.children].forEach((e, i) => e.className = i === at - 1 ? 'on' : '');
-  if (gm) { $('wk').firstChild.textContent = gm.week; say(gm.name + '. ' + gm.week + '. ' + (gm.href ? 'Tap to play.' : 'Coming soon.')); } else say('Can Games. Swipe to choose a game.');
+  [...dots.children].forEach((e, i) => e.className = i === at ? 'on' : '');
+  if (gm) { say(gm.name + '. ' + gm.week + '. ' + (gm.href ? 'Tap to play.' : 'Coming soon.')); } else say('Can Games. Swipe to choose a game.');
   try { sessionStorage.setItem('gg-door', at); } catch {}
 }
 function pick() {
@@ -132,7 +125,7 @@ function pick() {
   requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(z.style, { left: c.left + 'px', top: c.top + 'px', width: c.width + 'px', height: c.height + 'px', borderRadius: '0' })));
   setTimeout(go, 430);
 }
-$('prev').onclick = $('lt').onclick = e => { e.stopPropagation(); at--; show(); }; $('next').onclick = $('rt').onclick = e => { e.stopPropagation(); at++; show(); };
+$('lt').onclick = e => { e.stopPropagation(); at--; show(); }; $('rt').onclick = e => { e.stopPropagation(); at++; show(); };
 addEventListener('keydown', e => { if (!$('gate').hidden) return; if (e.key === 'ArrowLeft') { at--; show(); } else if (e.key === 'ArrowRight') { at++; show(); } else if (e.key === 'Enter' && !e.target.closest?.('button')) pick(); });
 /* swipe anywhere on the picture; a tap on the screen picks */
 let sx = null, sy = 0;
