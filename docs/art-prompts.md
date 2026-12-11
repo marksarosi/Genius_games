@@ -46,51 +46,58 @@ Paste the style line at the start of every prompt.
 
 ## Cooler Tetris
 
-**cooler-open.png**
-```
-[sprite style] A large white and blue picnic cooler seen from directly above, lid fully open and off to the side, inside is empty with a flat floor. Perfect top-down view, straight edges, rectangular.
-```
+**How to run these**
+- Do all of them in **one ChatGPT chat**, so the style stays the same.
+- Attach the Kick the Can **title screen** and **stadium.png** to the first message as the style reference. Attach them again if it starts to drift.
+- Paste **Style** once at the top of the chat. Then send each prompt on its own.
+- "Transparent" means a PNG with a see-through background. If it comes back on black, white or a checkerboard, reply: *"Same image, transparent background PNG."* Flat magenta (#FF00FF) also works. The code keys it out.
+- Save with the file names below into `assets/cooler-tetris/`.
 
-**cooler-states.png**
-```
-[sprite style] The same cooler seen from the side, drawn twice side by side: on the left, lid shut tight. On the right, lid propped open by food and cans sticking out of the top.
-```
+**Style (paste first)**
 
-**piece-can.png**
-```
-[sprite style] A single Bud Light can seen from directly above, round silver top with pull tab. Perfect top-down view.
-```
+> We're making art for a mobile game in the exact style of the attached images: high-detail 16-bit pixel art, like a premium modern retro sports game. Chunky, visible square pixels, crisp edges, no blur, no smooth gradients. Night palette: deep navy (#00083f), royal blue (#1238e8), cyan-blue highlights, white, silver, warm floodlight glow, grass green. The game is a top-down packing puzzle: a cooler seen from directly above, and things packed into it. Unless I say otherwise, the camera looks straight down, perfectly top-down, no perspective, no tilt. Every image must match this camera, light and pixel size so the pieces layer together. Never add text, logos, UI or watermarks unless I ask.
 
-**piece-ice.png**
-```
-[sprite style] A clear bag of ice seen from directly above, square shape, fills a 2 by 2 square. Perfect top-down view.
-```
+**cooler-open.png** (the board, the most important one)
+> Portrait 1024x1536. A big white and royal blue picnic cooler seen from directly above, lid off, sitting on dark asphalt in a stadium parking lot at night. The cooler fills most of the image. Its inside is an empty rectangle with a flat pale blue plastic floor, exactly 3 wide by 4 tall, perfectly straight walls, no perspective. Thick white rim, blue outer shell, side handles. Leave the floor completely empty and evenly lit. I will place items on it in a grid.
 
-**piece-brats.png**
-```
-[sprite style] A foil tray of grilled bratwurst seen from directly above, rectangle shape, twice as long as it is wide. Perfect top-down view.
-```
+**piece-can.png** (transparent)
+> Square 512x512, transparent background. One Bud Light can seen from directly above: the round silver top with the pull tab, a thin ring of royal blue showing at the edge. Fills the square with a little space around it. No shadow.
 
-**piece-dip.png**
-```
-[sprite style] A round plastic tub of dip seen from directly above, lid on. Perfect top-down view.
-```
+**piece-can-warm.png** (transparent)
+> Same image as piece-can.png, same size and position, but warm: dull, sweaty, beads of water on the top, a faint orange glow at the rim. No text.
 
-**piece-buns.png**
-```
-[sprite style] A long plastic bag of hot dog buns seen from directly above, three times as long as it is wide. Perfect top-down view.
-```
+**piece-can-cold.png** (transparent)
+> Same image as piece-can.png, same size and position, but ice cold: frost on the rim, small white sparkle pixels. No text.
 
-**can-temp.png**
-```
-[sprite style] Two Bud Light cans side by side. Left: ice cold, frost on the can, small white sparkles. Right: warm, sweating, droplets running down, faint red heat lines.
-```
+**piece-ice.png** (transparent)
+> Square 1024x1024, transparent background. A clear plastic bag of ice cubes seen from directly above, square, filling the whole square edge to edge. Knot tied at one corner. Cubes catch cyan and white highlights. No text on the bag.
+
+**piece-brats.png** (transparent)
+> Landscape 1024x512, exactly twice as wide as tall, transparent background. A rectangular foil tray of grilled bratwurst seen from directly above, filling the image edge to edge. Six brats in a row, grill marks. Silver foil rim.
+
+**piece-dip.png** (transparent)
+> Square 512x512, transparent background. A round plastic tub of dip seen from directly above, clear lid on, orange queso visible through it. Fills the square with a little space around it.
+
+**piece-buns.png** (transparent)
+> Landscape 1536x512, exactly three times as wide as tall, transparent background. A long plastic bag of hot dog buns seen from directly above, filling the image edge to edge. Twist tie at one end. No text on the bag.
+
+**cooler-states.png** (transparent)
+> Landscape 1536x768, transparent background. The same cooler, now seen from the side, low camera, floodlight from above. Drawn twice side by side, same size, same position in each half. Left: lid shut tight and flush, latched. Right: lid propped open on a crooked angle, a bag of buns and a can sticking out under it.
+
+**kickoff-cold.png** (transparent)
+> Portrait 1024x1536, transparent background. A hand reaching up out of a cooler full of ice, holding a frosted Bud Light can, ice chips falling off it, cold mist. Arm in a navy jersey sleeve. Low camera, can in the top half.
+
+**kickoff-warm.png** (transparent)
+> Same image as kickoff-cold.png, same size, same arm and position, but the can is warm and sweating, no ice, the hand holding it limp and tilted. No mist.
 
 **lot-bg.png**
-```
-[background style] Top-down view of a stadium parking lot, dark asphalt with faded white lines, the edge of a pickup truck tailgate along the bottom.
-```
+> Portrait 1024x1536. Top-down view of a stadium parking lot at night: dark asphalt, faded white parking lines, the edge of a pickup truck tailgate along the bottom, stadium glow from the top edge. The middle of the image is plain asphalt, nothing on it. No people, no text.
 
+**Checks before you send them**
+- Pixels the same size across all of them (zoom in and compare)
+- Pieces fill their image edge to edge at the exact shape asked: can, dip 1x1, ice 1x1, brats 2x1, buns 3x1
+- Cooler floor empty
+- Transparent where it says transparent
 ---
 
 ## Seat Upgrade

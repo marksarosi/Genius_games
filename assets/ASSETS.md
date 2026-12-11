@@ -12,13 +12,16 @@ Missing files get a placeholder in code.
 
 ## cooler-tetris/
 - [ ] cooler-open.png
-- [ ] cooler-states.png
 - [ ] piece-can.png
+- [ ] piece-can-warm.png
+- [ ] piece-can-cold.png
 - [ ] piece-ice.png
 - [ ] piece-brats.png
 - [ ] piece-dip.png
 - [ ] piece-buns.png
-- [ ] can-temp.png
+- [ ] cooler-states.png
+- [ ] kickoff-cold.png
+- [ ] kickoff-warm.png
 - [ ] lot-bg.png
 
 ## seat-upgrade/
