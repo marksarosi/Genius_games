@@ -24,6 +24,8 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 @keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}60%{transform:translateX(0)}}
 .slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
 .slide>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+/* a front door (941x1672) is taller than wide next to the phone screen: fill the screen, trim the sides a little, and put its yellow button where the CAN GAMES screen has its own */
+.slide>img.door{left:-37.5px;top:49px;bottom:auto;width:508px;height:903px;object-fit:fill}
 .slide.first>img{object-fit:cover}
 .slide.locked>img{filter:brightness(.4) saturate(.6)}
 .plate{position:absolute;left:0;right:0;bottom:0;height:770px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#1238e8 0,#0620b4 24%,#00083f 66%)}
@@ -32,7 +34,7 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 .bar{position:absolute;left:30px;right:30px;bottom:26px;font:italic 38px/1 slab,monospace;color:#020a3c;background:#fde102;padding:20px 0 24px;text-align:center;box-shadow:inset 0 -7px 0 #b86c00,0 0 0 5px #020a3c}
 .locked .bar{background:#1238e8;color:#fcf7ed;box-shadow:inset 0 -7px 0 #04127a,0 0 0 5px #020a3c}
 /* under the label, on the wall: which slide you're on */
-#dots{position:absolute;left:50%;top:12.2%;transform:translateX(-50%);z-index:3;display:flex;gap:min(1.2vh,2.2vw);pointer-events:none}
+#dots{position:absolute;left:50%;top:11.6%;transform:translate(-50%,-50%);z-index:3;display:flex;gap:min(1.2vh,2.2vw);pointer-events:none}
 #dots i{width:min(1.1vh,2vw);height:min(1.1vh,2vw);background:#fcf7ed66;box-shadow:0 0 0 min(.35vh,.6vw) #020a3c}#dots i.on{background:#fde102}
 /* over the phone, on the stall wall: how to use the thing */
 #hint{position:absolute;left:50%;top:7.6%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:.5em;font:italic 400 min(3.6vh,6.6vw)/1 slab,monospace;color:#fcf7ed;white-space:nowrap;pointer-events:none;text-shadow:.06em .06em 0 #1238e8,.12em .12em 0 #020a3c}
@@ -105,7 +107,7 @@ GAMES.forEach((gm, i) => {
   const d = document.createElement('div'); d.className = 'slide' + (gm.href ? '' : ' locked');
   const bar = gm.href ? '' : `<div class="bar">${gm.verb}</div>`;
   const plate = () => { d.innerHTML = `<div class="plate">${gm.logo ? `<img src="${gm.logo}" alt="">` : `<h2>${gm.name}</h2>`}</div><div class="bar">${gm.verb}</div>`; const l = d.querySelector('.plate img'); if (l) l.onerror = () => { l.outerHTML = `<h2>${gm.name}</h2>`; }; };
-  const im = new Image(); im.alt = ''; im.onload = () => { gm.hasArt = true; d.innerHTML = ''; d.append(im); d.insertAdjacentHTML('beforeend', bar); }; im.onerror = plate; plate(); im.src = gm.art;
+  const im = new Image(); im.alt = ''; im.className = 'door'; im.onload = () => { gm.hasArt = true; d.innerHTML = ''; d.append(im); d.insertAdjacentHTML('beforeend', bar); }; im.onerror = plate; plate(); im.src = gm.art;
   track.append(d); dots.append(document.createElement('i'));
 });
 const N = GAMES.length + 1;
