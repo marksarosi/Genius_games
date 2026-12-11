@@ -43,7 +43,7 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [x] aisle-bg.png
 
 ## shared/
-- [x] raw/endcard-bg.png (the blue brick wall behind GENIUS on every end card)
+- [x] raw/endcard-bg.png (the stadium at night behind GENIUS on every end card)
 - [x] raw/cans.png
 
 ## beat-the-rush/

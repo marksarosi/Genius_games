@@ -49,6 +49,8 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 #notch{position:absolute;left:157px;top:17px;width:122px;height:36px;border-radius:18px;background:#05070f;z-index:2;pointer-events:none}
 /* the pick: the screen comes up to full size */
 #zoom{position:fixed;z-index:5;background:#00083f;overflow:hidden;transition:all .38s steps(8)}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:6;background:#00083f;opacity:0}
+#game.on{opacity:1}
 #zoom img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
 #gate{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,8,63,.78);z-index:6}
 [hidden]{display:none!important}
@@ -87,8 +89,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 /* every game, in season order. art: its home screen. href: where it plays. No href: not out yet */
 const GAMES = [
   { id: 'kick-the-can', name: 'KICK THE CAN', week: 'THE DEMO', art: 'assets/hub/kick-the-can.png', href: 'https://ktk.sarosi.wtf/?from=cangames', verb: 'TAP TO KICK' },
-  { id: 'cooler-tetris', name: 'COOLER TETRIS', week: 'WEEK 1', art: 'assets/cooler-tetris/home.png', logo: 'assets/cooler-tetris/logo.png', href: 'games/cooler-tetris/', verb: 'TAP TO PACK' },
-  { id: 'seat-upgrade', name: 'SEAT UPGRADE', week: 'WEEK 2', art: 'assets/hub/seat-upgrade.png', verb: 'TAP TO SNEAK', href: 'games/seat-upgrade/' },
+  { id: 'cooler-tetris', name: 'COOLER TETRIS', week: 'WEEK 1', art: 'assets/cooler-tetris/home.png', logo: 'assets/cooler-tetris/logo.png', href: 'games/cooler-tetris/', music: 'assets/cooler-tetris/music.mp3', verb: 'TAP TO PACK' },
+  { id: 'seat-upgrade', name: 'SEAT SNEAK', week: 'WEEK 2', art: 'assets/hub/seat-upgrade.png', verb: 'TAP TO SNEAK', href: 'games/seat-upgrade/', music: 'assets/seat-upgrade/music.mp3' },
   { id: 'beat-the-rush', name: 'BEAT THE RUSH', week: 'WEEK 3', art: 'assets/hub/beat-the-rush.png', verb: 'COMING SOON' },
   { id: 'kickoff-burgers', name: 'KICKOFF BURGERS', week: 'WEEK 4', art: 'assets/hub/kickoff-burgers.png', verb: 'COMING SOON' },
   { id: 'the-exit-spot', name: 'THE EXIT SPOT', week: 'WEEK 5', art: 'assets/hub/the-exit-spot.png', verb: 'COMING SOON' },
@@ -128,7 +130,9 @@ function show() {
 function pick() {
   if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
   const gm = GAMES[at - 1]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; }
-  const go = () => Music.leave(gm.href); Music.fade();
+  const inside = !/^https?:/.test(gm.href);   // our own games open right here, so the music carries on; Kick the Can is another site
+  const go = inside ? () => play(gm) : () => Music.leave(gm.href);
+  if (inside) Music.play(gm.music || HUB); else Music.fade();
   if (reduce) return go();
   const r = screen.getBoundingClientRect(), c = $('col').getBoundingClientRect(), z = document.createElement('div'); z.id = 'zoom';   // the screen comes up to full size
   z.innerHTML = gm.hasArt ? `<img src="${gm.art}" alt="">` : ''; Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '14px' }); document.body.append(z);
@@ -136,7 +140,7 @@ function pick() {
   setTimeout(go, 430);
 }
 $('lt').onclick = e => { e.stopPropagation(); at--; show(); }; $('rt').onclick = e => { e.stopPropagation(); at++; show(); };
-addEventListener('keydown', e => { if (!$('gate').hidden) return; if (e.key === 'ArrowLeft') { at--; show(); } else if (e.key === 'ArrowRight') { at++; show(); } else if (e.key === 'Enter' && !e.target.closest?.('button')) pick(); });
+addEventListener('keydown', e => { if (!$('gate').hidden || frame) return; if (e.key === 'ArrowLeft') { at--; show(); } else if (e.key === 'ArrowRight') { at++; show(); } else if (e.key === 'Enter' && !e.target.closest?.('button')) pick(); });
 /* swipe anywhere on the picture; a tap on the screen picks */
 let sx = null, sy = 0;
 stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; }); stage.addEventListener('dragstart', e => e.preventDefault());
@@ -145,9 +149,19 @@ stage.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { at += dx < 0 ? 1 : -1; show(); return; }
   if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest('button')) { const r = screen.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) pick(); }
 });
-let touched = false; const nudge = () => { if (touched || reduce || at !== 0 || !$('gate').hidden) return; const s = $('slides'); s.classList.remove('nudge'); void s.offsetWidth; s.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
+let touched = false; const nudge = () => { if (frame || touched || reduce || at !== 0 || !$('gate').hidden) return; const s = $('slides'); s.classList.remove('nudge'); void s.offsetWidth; s.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
 setInterval(nudge, 5000); stage.addEventListener('pointerdown', () => { touched = true; }); addEventListener('keydown', () => { touched = true; });
-const tune = () => Music.start(null, 'assets/hub/music.mp3');   // after the YES tap, or the first tap when the gate is skipped
+const HUB = 'assets/hub/music.mp3';
+let frame = null;
+function play(gm) {   // the game, full screen, inside this page. Its back button and the phone's back both close it
+  frame = document.createElement('iframe'); frame.id = 'game'; frame.title = gm.name; frame.allow = 'autoplay'; frame.src = gm.href;
+  frame.onload = () => { frame.classList.add('on'); frame.focus(); setTimeout(() => $('zoom')?.remove(), 80); };
+  document.body.append(frame); history.pushState({ game: gm.id }, '');
+}
+function shut() { if (!frame) return; frame.remove(); frame = null; $('zoom')?.remove(); Music.play(HUB); show(); }
+Music.host = true; Music.closeGame = () => { if (history.state?.game) history.back(); else shut(); };
+addEventListener('popstate', () => shut());
+const tune = () => Music.start(null, HUB);   // after the YES tap, or the first tap when the gate is skipped
 for (const ev of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) addEventListener(ev, () => { if ($('gate').hidden) tune(); });   // phones count some of these as a tap and not others
 const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
 $('yes').onclick = () => { tune(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
