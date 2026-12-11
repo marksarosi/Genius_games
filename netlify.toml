@@ -1,0 +1,16 @@
+# cangames.sarosi.wtf, when it's ready. Publishes the repo as is: / sends you to the front doors at /games/
+[build]
+  publish = "."
+
+# concept, hidden from search engines, like Kick the Can
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# the originals stay in the repo, not on the site
+[[redirects]]
+  from = "/assets/*/raw/*"
+  to = "/404"
+  status = 404
+  force = true
