@@ -11,7 +11,7 @@
   let M, host = null; try { if (window.parent !== window && window.parent.Music?.host) host = window.parent.Music; } catch {}
 
   if (host) {   // inside the CAN GAMES page: the host plays the music, this page just asks
-    M = window.Music = { guest: true, start: (x, url) => host.play(abs(url)), play: url => host.play(abs(url)), fade() {}, toggle() { host.toggle(); paint(); } };
+    M = window.Music = { guest: true, start: (x, url) => host.play(abs(url)), play: url => host.play(abs(url)), fade() {}, unfade() {}, toggle() { host.toggle(); paint(); } };
     Object.defineProperty(M, 'on', { get: () => host.on });
     M.leave = url => { const u = new URL(url, location.href); if (/[?&]back\b/.test(u.search) && host.closeGame) host.closeGame(); else top.location.href = u.href; };
     addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || e.defaultPrevented) return; e.preventDefault(); M.leave(a.href); });
@@ -41,6 +41,7 @@
     if (M.gain) M.gain.gain.setTargetAtTime(level(), M.x.currentTime, .1); paint();
   };
   M.fade = () => { if (M.gain) M.gain.gain.setTargetAtTime(0, M.x.currentTime, .12); };   // on the way out to another site
+  M.unfade = () => { if (M.gain) M.gain.gain.setTargetAtTime(level(), M.x.currentTime, .3); };   // back from it
   document.addEventListener('visibilitychange', () => { if (M.x) document.hidden ? M.x.suspend() : M.x.resume(); });
   /* phones: sound only starts from a real tap (touchend or click, not pointerdown or a swipe), and only if something plays in that moment.
      So on every tap, if the sound is held back, wake it and play a blank blip. And let it play with the ringer off: the mute button is right there */

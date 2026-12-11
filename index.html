@@ -130,9 +130,8 @@ function show() {
 function pick() {
   if (at === 0) { at = 1; return show(); }   // the CAN GAMES screen: a tap moves on to the first game
   const gm = GAMES[at - 1]; if (!gm.href) { say(gm.name + '. ' + gm.week + '. Coming soon.'); return; }
-  const inside = !/^https?:/.test(gm.href);   // our own games open right here, so the music carries on; Kick the Can is another site
-  const go = inside ? () => play(gm) : () => Music.leave(gm.href);
-  if (inside) Music.play(gm.music || HUB); else Music.fade();
+  const go = () => play(gm);   // every game opens right here, full screen. Ours share the music; Kick the Can brings its own, so ours hushes
+  if (/^https?:/.test(gm.href)) Music.fade(); else Music.play(gm.music || HUB);
   if (reduce) return go();
   const r = screen.getBoundingClientRect(), c = $('col').getBoundingClientRect(), z = document.createElement('div'); z.id = 'zoom';   // the screen comes up to full size
   z.innerHTML = gm.hasArt ? `<img src="${gm.art}" alt="">` : ''; Object.assign(z.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '14px' }); document.body.append(z);
@@ -158,9 +157,10 @@ function play(gm) {   // the game, full screen, inside this page. Its back butto
   frame.onload = () => { frame.classList.add('on'); frame.focus(); setTimeout(() => $('zoom')?.remove(), 80); };
   document.body.append(frame); history.pushState({ game: gm.id }, '');
 }
-function shut() { if (!frame) return; frame.remove(); frame = null; $('zoom')?.remove(); Music.play(HUB); show(); }
+function shut() { if (!frame) return; frame.remove(); frame = null; $('zoom')?.remove(); Music.play(HUB); Music.unfade(); show(); }
 Music.host = true; Music.closeGame = () => { if (history.state?.game) history.back(); else shut(); };
 addEventListener('popstate', () => shut());
+addEventListener('message', e => { if ((e.origin === 'https://ktk.sarosi.wtf' || e.source === frame?.contentWindow) && e.data === 'cangames:back') Music.closeGame(); });   // Kick the Can's back button, from inside the frame
 const tune = () => Music.start(null, HUB);   // after the YES tap, or the first tap when the gate is skipped
 for (const ev of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) addEventListener(ev, () => { if ($('gate').hidden) tune(); });   // phones count some of these as a tap and not others
 const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
