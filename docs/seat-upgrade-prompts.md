@@ -2,18 +2,20 @@
 
 Each block is the whole prompt. Attach `assets/seat-upgrade/raw/player.png` whenever he's in it.
 
-## Front door: seat-upgrade.png (take 2)
-Attach the Cooler Tetris home screen, the Kick the Can title screen and player.png.
+## Front door: seat-upgrade.png (SEAT SNEAK, matched to the other games)
+Attach, in this order: 1. the Cooler Tetris home screen (assets/cooler-tetris/home.png), 2. the Kick the Can home screen (assets/hub/kick-the-can.png), 3. the SEAT SNEAK lockup (assets/seat-upgrade/raw/logo.png), 4. the current Seat Sneak front door (assets/hub/raw/seat-upgrade.png) for the scene.
 ```
-Make a mobile game home screen in the exact style and layout of the first two attached images: high-detail 16-bit pixel art, chunky visible pixels, night stadium palette of deep navy, royal blue, white, silver and stadium light glow. Tall portrait, 9:16.
+Remake the fourth attached image as a mobile game home screen that matches the first two attached images exactly in size, framing and layout: portrait, exactly 941x1672 pixels, the same proportions as image 1.
 
-Top: leave a strip of plain night sky first (a phone notch sits there). Then the Bud Light + NFL lockup and the word PRESENTS, smaller than the title, exactly as in the attachments. Below it: SEAT UPGRADE in the same chunky italic slab lettering with the deep blue 3D extrusion as the attachments.
+Copy image 1's layout element for element, top to bottom, at the same positions and sizes:
+- The Bud Light + NFL lockup and PRESENTS, the same size and the same distance from the top edge as in image 1.
+- The title: use the SEAT SNEAK lockup from image 3 exactly as drawn, the same width and position as the COOLER TETRIS title in image 1.
+- The hero scene in the middle, filling the same area as the cooler scene in image 1.
+- The yellow button at the bottom, the same size, shape and position as TAP TO PACK in image 1, but it says TAP TO SNEAK.
 
-Hero scene, one clear idea, lots of breathing room: we are standing behind the guy from the third attachment at the very top of a steep stadium aisle in the cheap seats. We see his back and the back of his head, small in the lower third, crouched low, one hand on the rail, peeking down. The stairs drop away from him straight down the middle of the picture. Far below, tiny, an usher in a yellow vest stands halfway down with his back to us. At the bottom of the stairs, right on the 50 yard line at the front row, two empty blue seats glow under a single beam of light. Beyond them, the bright green field and the stadium lights. The crowd on both sides is dark, simple and out of the way.
+Hero scene, taken from image 4: looking down a steep stadium aisle at night toward the field, an usher in a yellow vest halfway down with his back to us, two empty blue seats glowing right on the 50 at the front row, and the guy in the navy striped tee crouched at the top of the stairs, sneaking. Nothing written on the vest. No logos on the field.
 
-Keep it simple and readable at phone size: one guy, one usher, two glowing seats. No text anywhere in the scene, no logos on the field, nothing written on the vest.
-
-At the very bottom: a big yellow pixel button with dark navy text: TAP TO SNEAK. Spell every word exactly as I write it.
+High-detail 16-bit pixel art, chunky visible pixels, night stadium palette of deep navy, royal blue, white, silver and stadium light glow, matching images 1 and 2. Spell every word exactly as written.
 ```
 
 ## The crowd: fans.png and fans2.png
