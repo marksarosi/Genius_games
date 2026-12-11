@@ -238,9 +238,12 @@ function hud() {
     text('NEXT', W / 2, y, 5.5, { col: '#a9b8ff', shadow: false }); const [w, h] = SIZE[nx], s = 12 * u; draw(pic(nx), W / 2 - w * s / 2, y + 6 * u, w * s, h * s);
   }
 }
+function rules(y, a = 1) {
+  g.globalAlpha = a; ['CANS ON THE BOTTOM.', 'ICE ON TOP.', 'EVERY CAN TOUCHES ICE.', 'THE LID HAS TO SHUT.'].forEach((s, i) => text(s, W / 2, y + i * 11 * u, 6, { col: i < 3 ? INK : BLUE, shadow: false })); g.globalAlpha = 1;
+}
 function title() {
   lot(); cooler();
-  const y = B.y + B.h / 2; if (P.logo) logo(y - 30 * u, 160); else panel(y - 30 * u, ['COOLER', 'TETRIS']);
+  let y = B.y + B.h / 2; if (P.logo) { logo(B.y / 2 + 4 * u, 166); y -= 40 * u; } else panel(y - 30 * u, ['COOLER', 'TETRIS']);   // the lockup sits on the lot, above the cooler
   const tips = ['CANS ON THE BOTTOM.', 'ICE ON TOP.', 'EVERY CAN TOUCHES ICE.', 'THE LID HAS TO SHUT.'];
   tips.forEach((s, i) => text(s, W / 2, y + (18 + i * 11) * u, 6, { col: i < 3 ? INK : BLUE, shadow: false }));
   if (reduce || G.t % 1.2 < .8) text('TAP TO PACK', W / 2, B.y + B.h + 34 * u, 9, { col: YEL });
@@ -282,6 +285,7 @@ function frame() {
     lot(); cooler();
     for (const p of G.placed) piece(p);
     if (G.cur) { const p = G.cur, gh = { ...p }; while (fits(gh.c, gh.r + 1, gh.w, gh.h)) gh.r++; if (gh.r > p.r) piece(gh, true); piece(p); }
+    if (G.phase === 'play' && !G.placed.length && G.pt < 4) rules(B.y + B.h * .55, clamp((4 - G.pt) / .6, 0, 1));   // the rules, until the first thing lands
     if (G.phase === 'play') hud(); else if (G.phase !== 'warm') logo(22 * u, 74);
     if (G.phase === 'lid' || G.phase === 'won') lid(G.pt / .5);
     if (G.phase === 'nolid') lid(G.pt / .5, true);
@@ -294,7 +298,7 @@ function frame() {
   }
   g.restore();
 }
-let last = 0; function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (G.phase !== 'gate') { step(dt); frame(); } requestAnimationFrame(loop); }
+let last = 0; function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (G.phase !== 'gate' && G.phase !== 'home') { step(dt); frame(); } requestAnimationFrame(loop); }
 
 /* ---- hands ---- */
 let touch = null;
@@ -323,7 +327,14 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (e.key === 'ArrowDown') G.soft = false; });
 
 /* ---- front door: nothing loads until you're 21 ---- */
-function open() { $('gate').hidden = true; load().then(() => { size(); G.phase = 'title'; say('Cooler Tetris. Tap to pack.'); cv.focus(); }); }
+let HOME = false; const home = $('home');
+home.onload = () => { HOME = true; $('front').style.setProperty('--home', 'url(' + home.src + ')'); }; home.onerror = () => { home.hidden = true; };
+if (home.complete && home.naturalWidth) home.onload();
+function open() {   // with the home screen: tap it to start packing. Without it: the drawn title
+  $('gate').hidden = true;
+  load().then(() => { size(); if (HOME) { G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Cooler Tetris. Tap to pack.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Cooler Tetris. Tap to pack.'); cv.focus(); } });
+}
+$('start').onclick = () => { wake(); $('start').hidden = true; $('front').classList.add('gone'); fresh(); cv.focus(); };
 $('yes').onclick = () => { wake(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 try { if (sessionStorage.getItem('gg-21')) open(); } catch {}

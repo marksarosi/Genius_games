@@ -13,7 +13,15 @@
 @font-face{font-family:slab;src:url(../shared/display.ttf)}@font-face{font-family:pix;src:url(../shared/pixel.ttf)}
 html,body{margin:0;height:100%;background:#00083f;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:min(100vw,52vh);display:block;box-shadow:0 0 0 2px #020a3c,0 0 60px 10px rgba(0,0,0,.55);outline:none}
-#gate{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,8,63,.92);z-index:2}
+/* the front door: the home screen art, the 21+ gate over it, then tap anywhere. Same as Kick the Can */
+body::before{content:'';position:fixed;inset:-40px;background:url(../../assets/cooler-tetris/lot-bg.png) center/cover;filter:blur(16px) brightness(.45)}
+#front{position:fixed;inset:0;background:#00083f;z-index:2;transition:transform .4s steps(10)}
+#front::before{content:'';position:absolute;inset:-40px;background:var(--home) center/cover;filter:blur(18px) brightness(.45)}
+#front.gone{transform:translateY(-100%)}
+#front img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(100%,calc(100vw*1.777));display:block}
+#start{position:absolute;inset:0;background:none;border:0;width:100%;cursor:pointer}
+#gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,8,63,.74)}
+@media(prefers-reduced-motion:reduce){#front{transition:none}}
 [hidden]{display:none!important}
 .box{width:min(300px,84vw);background:#0620b4;border:4px solid #fcf7ed;box-shadow:0 0 0 4px #020a3c,0 10px 0 4px #020a3c;padding:24px 18px 18px;text-align:center;color:#fcf7ed;font:14px/1.5 pix,monospace}
 .box h1{font-size:20px;margin:0 0 18px;font-weight:400}.box p{margin:16px 0 0;font-size:10px;line-height:1.7}
@@ -26,10 +34,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <body>
 <canvas id="c" tabindex="0" aria-label="Cooler Tetris. Drag to move, tap to turn, swipe down to drop. Arrow keys and space on a keyboard."></canvas>
 <p id="say" aria-live="polite"></p>
-<div id="gate"><div class="box">
-  <div id="ask"><h1>21 OR OVER?</h1><button id="yes">YES</button><button id="no">NOT YET</button><p>ENJOY RESPONSIBLY.<br>CONCEPT. NOT FINAL.</p></div>
-  <div id="later" hidden><h1>SEE YOU THEN.</h1><p>THE COOLER WILL WAIT.</p><p><a href="https://www.responsibility.org" target="_blank" rel="noopener">RESPONSIBILITY.ORG</a></p></div>
-</div></div>
+<div id="front">
+  <img id="home" src="../../assets/cooler-tetris/home.png" alt="Bud Light and NFL present Cooler Tetris.">
+  <button id="start" aria-label="Tap to pack" hidden></button>
+  <div id="gate"><div class="box">
+    <div id="ask"><h1>21 OR OVER?</h1><button id="yes">YES</button><button id="no">NOT YET</button><p>ENJOY RESPONSIBLY.<br>CONCEPT. NOT FINAL.</p></div>
+    <div id="later" hidden><h1>SEE YOU THEN.</h1><p>THE COOLER WILL WAIT.</p><p><a href="https://www.responsibility.org" target="_blank" rel="noopener">RESPONSIBILITY.ORG</a></p></div>
+  </div></div>
+</div>
 <script src="game.js"></script>
 </body>
 </html>
