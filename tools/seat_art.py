@@ -27,11 +27,16 @@ meta = {}
 im, fg = keyed(os.path.join(RAW, 'player.png'))
 cols = [c for c in runs(fg.sum(0) > 2, 12) if c[1] - c[0] > 40]
 meta['player'] = [cut(im, fg, (a, 0, b, im.height), f'player-{i}') for i, (a, b) in enumerate(cols)]
-im, fg = keyed(os.path.join(RAW, 'fans.png'))
-rows = [r for r in runs(fg.sum(1) > 2, 12) if r[1] - r[0] > 40]
-for ri, (y0, y1) in enumerate(rows):
-    cs = [c for c in runs(fg[y0:y1].sum(0) > 2, 12) if c[1] - c[0] > 40]
-    for ci, (x0, x1) in enumerate(cs): meta[f'fan-{ri}-{["sit", "stand", "away"][ci]}'] = cut(im, fg, (x0, y0, x1, y1), f'fan-{ri}-{["sit", "stand", "away"][ci]}')
+import glob
+for f in glob.glob(os.path.join(A, 'fan-*.png')): os.remove(f)   # a new crowd replaces the old one
+n = 0
+for sheet in sorted(glob.glob(os.path.join(RAW, 'fans*.png'))):   # fans.png, fans2.png: one fan per row, sit / stand / away
+    im, fg = keyed(sheet)
+    rows = [r for r in runs(fg.sum(1) > 2, 12) if r[1] - r[0] > 40]
+    for (y0, y1) in rows:
+        cs = [c for c in runs(fg[y0:y1].sum(0) > 2, 12) if c[1] - c[0] > 40]
+        for ci, (x0, x1) in enumerate(cs[:3]): k = f'fan-{n}-{["sit", "stand", "away"][ci]}'; meta[k] = cut(im, fg, (x0, y0, x1, y1), k)
+        n += 1
 if os.path.exists(os.path.join(RAW, 'usher.png')):
     im, fg = keyed(os.path.join(RAW, 'usher.png'))
     cols = [c for c in runs(fg.sum(0) > 2, 12) if c[1] - c[0] > 40]

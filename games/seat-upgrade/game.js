@@ -16,7 +16,8 @@ const USHER = { back: [1.4, 3.2], look: .7, face: [1.3, 2.2], grace: .15 };   //
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/seat-upgrade/', SHARED = '../../assets/shared/', P = {};
 const img = (n, dir) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = i; r(); }; i.onerror = r; i.src = dir + n + '.png'; });
-const FANS = [0, 1, 2, 3].flatMap(i => ['sit', 'stand', 'away'].map(k => `fan-${i}-${k}`));
+const FANS = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => ['sit', 'stand', 'away'].map(k => `fan-${i}-${k}`));
+const fans = () => { let n = 0; while (P[`fan-${n}-sit`]) n++; return n || 4; };   // however many fans the art has
 const load = () => Promise.all([...[...FANS, ...[0, 1, 2, 3, 4, 5].map(i => 'player-' + i), 'usher-0', 'usher-1', 'usher-2', 'stands-bg', 'aisle-bg', 'binoculars', 'caught', 'win-50', 'logo'].map(n => img(n, ART)),
   ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED))]).then(() => document.fonts.ready);
 const draw = (im, x, y, w, h, flip) => { g.imageSmoothingEnabled = true; if (!flip) return g.drawImage(im, x, y, w, h); g.save(); g.translate(x + w, y); g.scale(-1, 1); g.drawImage(im, 0, 0, w, h); g.restore(); };
@@ -49,7 +50,7 @@ const say = t => { $('say').textContent = t; };
 const yard = c => { const y = Math.round(c * 2.5); return y > 50 ? 100 - y : y; };
 const yardName = c => { const y = yard(c); return y === 0 ? 'GOAL LINE' : 'THE ' + y; };
 function fresh() {
-  G.seats = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) G.seats.push({ r, c, fan: Math.random() * 4 | 0, st: 'in', t: 0, back: 0 });
+  G.seats = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) G.seats.push({ r, c, fan: Math.random() * fans() | 0, st: 'in', t: 0, back: 0 });
   G.clock = CLOCK.start; G.cam = { x: 8 * CELL, y: 0 }; G.phase = 'scout'; G.pt = 0; G.word = null; G.target = null; G.nextOut = .3; G.nextFifty = 3.5;
   say('Second quarter. Find an empty seat on the 50 and tap it.');
 }

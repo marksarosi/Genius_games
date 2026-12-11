@@ -10,6 +10,34 @@ Make a mobile game home screen in the exact style and layout of the two attached
 Title: SEAT UPGRADE. Hero scene: looking down a steep stadium aisle from the cheap seats at night, the field glowing far below, an usher in a yellow vest with his back turned halfway down, and two empty seats right on the 50 lit up like a target. Button: TAP TO SNEAK.
 ```
 
+
+## The crowd: fans.png and fans2.png
+Two sheets, 3 fans each, so the crowd has 6. The game draws the seats, so the fans come with no chair.
+
+### fans.png (rowdy, sheet 1)
+Attach the old fans.png (for scale and style only) and player.png.
+```
+8-bit pixel art video game sprite, chunky visible pixels, hard edges, no anti-aliasing, limited palette of royal blue, navy, white, silver, grass green, skin tones. No text, no letters. Single object centered, isolated on a flat solid magenta background (#FF00FF), no shadow on the background.
+
+Sprite sheet of 3 rowdy NFL superfans in blue, white and silver, no team logos, no letters. One fan per row, 3 rows. Each fan shown 3 ways side by side, evenly spaced, same size: 1. sitting (no chair, no seat, nothing under them: the game draws the stadium seat), 2. standing up and cheering, arms in the air, mouth open yelling, 3. walking away from the viewer, back view.
+Fan 1: big guy, shirtless, chest and belly painted royal blue, blue and silver face paint, blue knit beanie.
+Fan 2: woman with a huge curly blue and silver wig, face paint stripes under her eyes, holding a giant blue foam finger.
+Fan 3: older guy with a big gray beard, silver helmet with horns, blue jersey, swinging a white rally towel over his head.
+Chunky pixels, same scale for all fans, front view, full body head to toe.
+```
+
+### fans2.png (rowdy, sheet 2)
+Attach the old fans.png (for scale and style only) and player.png.
+```
+8-bit pixel art video game sprite, chunky visible pixels, hard edges, no anti-aliasing, limited palette of royal blue, navy, white, silver, grass green, skin tones. No text, no letters. Single object centered, isolated on a flat solid magenta background (#FF00FF), no shadow on the background.
+
+Sprite sheet of 3 rowdy NFL superfans in blue, white and silver, no team logos, no letters. One fan per row, 3 rows. Each fan shown 3 ways side by side, evenly spaced, same size: 1. sitting (no chair, no seat, nothing under them: the game draws the stadium seat), 2. standing up and cheering, arms in the air, mouth open yelling, 3. walking away from the viewer, back view.
+Fan 1: young guy in a blue jersey and a fuzzy blue and white hat shaped like a football, sunglasses at night.
+Fan 2: woman in an oversized silver jersey, blue cowboy hat, blue lipstick, blowing a white plastic horn.
+Fan 3: skinny dad in a blue puffer vest, a white foam hat shaped like a wedge, binoculars around his neck, clapping a pair of blue thundersticks.
+Chunky pixels, same scale for all fans, front view, full body head to toe.
+```
+
 ## stands-bg.png (behind the title, the binoculars and the win screen)
 ```
 8-bit pixel art video game background, chunky visible pixels, limited palette of royal blue, navy, white, silver, grass green. Vertical phone screen, 9:19.5 portrait. No text, no letters, no people unless described.

@@ -27,10 +27,28 @@ Paste the style line at the start of every prompt.
 [sprite style] A generic football fan, early 30s, navy and white football jersey with no logo, jeans, sneakers, holding nothing. Full body, standing, facing forward. Side by side on the same sheet: standing pose, 4-frame walk cycle seen from the side, and a frozen mid-step pose with arms tight to the body like he's trying not to be seen.
 ```
 
-**fans.png**
+Two sheets, 3 fans each, so the crowd has 6. The game draws the seats, so the fans come with no chair.
+
+**fans.png (rowdy, sheet 1)**
+Attach the old fans.png (for scale and style only) and player.png.
 ```
-[sprite style] Sprite sheet of 4 different generic football fans, varied ages, body types and jerseys in blue, white and silver, no logos. Each fan shown 3 ways side by side: sitting in a stadium seat, standing up, walking away from the viewer.
+[sprite style] Sprite sheet of 3 rowdy NFL superfans in blue, white and silver, no team logos, no letters. One fan per row, 3 rows. Each fan shown 3 ways side by side, evenly spaced, same size: 1. sitting (no chair, no seat, nothing under them: the game draws the stadium seat), 2. standing up and cheering, arms in the air, mouth open yelling, 3. walking away from the viewer, back view.
+Fan 1: big guy, shirtless, chest and belly painted royal blue, blue and silver face paint, blue knit beanie.
+Fan 2: woman with a huge curly blue and silver wig, face paint stripes under her eyes, holding a giant blue foam finger.
+Fan 3: older guy with a big gray beard, silver helmet with horns, blue jersey, swinging a white rally towel over his head.
+Chunky pixels, same scale for all fans, front view, full body head to toe.
 ```
+
+**fans2.png (rowdy, sheet 2)**
+Attach the old fans.png (for scale and style only) and player.png.
+```
+[sprite style] Sprite sheet of 3 rowdy NFL superfans in blue, white and silver, no team logos, no letters. One fan per row, 3 rows. Each fan shown 3 ways side by side, evenly spaced, same size: 1. sitting (no chair, no seat, nothing under them: the game draws the stadium seat), 2. standing up and cheering, arms in the air, mouth open yelling, 3. walking away from the viewer, back view.
+Fan 1: young guy in a blue jersey and a fuzzy blue and white hat shaped like a football, sunglasses at night.
+Fan 2: woman in an oversized silver jersey, blue cowboy hat, blue lipstick, blowing a white plastic horn.
+Fan 3: skinny dad in a blue puffer vest, a white foam hat shaped like a wedge, binoculars around his neck, clapping a pair of blue thundersticks.
+Chunky pixels, same scale for all fans, front view, full body head to toe.
+```
+
 
 **can.png**
 ```
