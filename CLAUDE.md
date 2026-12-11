@@ -29,7 +29,7 @@ NFL and March Madness are separate briefs. This repo is NFL only. Don't mix them
 - Sprites come in as PNGs, often generated on a flat magenta (#FF00FF) background. Key out the magenta before using them.
 - Animation frames come as horizontal strips. If a strip is uneven, use the best frame and build the rest.
 - If an asset is missing, draw a simple placeholder so gameplay can be tested. Never block on art.
-- The code handles all text, scores, timers, scoreboard numbers, buttons, the binocular mask and screen shake. Art never contains text.
+- The code handles all text, scores, timers, scoreboard numbers, buttons, the binocular mask and screen shake. Art never contains text, except each game's title lockup and its big call-out words (LID SHUT!), made as lettering art like Kick the Can's.
 
 ## Copy voice
 Short. Plain. Physical. Declarative. Fragments are fine.

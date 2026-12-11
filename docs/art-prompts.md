@@ -96,6 +96,20 @@ Paste the style line at the start of every prompt.
 **lot-bg.png**
 > Portrait 1024x1536. Overhead view of a stadium parking lot at night: dark navy-grey asphalt with texture and a few cracks, faded white parking lines, a strip of grass and curb along the top with the glow of stadium lights spilling onto it, the tailgate of a navy pickup truck along the bottom edge. The middle of the image is plain asphalt, nothing on it. No people, no text.
 
+**logo.png** (the title lockup, transparent)
+> New chat is fine for this one. Attach the Kick the Can title screen. Landscape 1536x1024, **transparent background**. A game title lockup that reads **COOLER TETRIS**, in the exact lettering of "KICK THE CAN" on the attached title screen: chunky italic slab letters, white face, deep royal blue 3D extrusion going down and to the right, dark navy outline, same pixel size. COOLER on the top line, TETRIS on the bottom line, the same size. Make it cold: frost along the top edges of the letters, a few icicles hanging off the bottom of TETRIS, two or three ice cubes and a Bud Light can top tumbling around the words. Spell it exactly as written. Nothing else in the image.
+
+**words.png** (the call-outs, transparent)
+> Same chat as logo.png. Portrait 1024x1536, **transparent background**. Big game call-outs in the exact lettering of the COOLER TETRIS lockup: chunky italic slab letters, white face, deep royal blue 3D extrusion, dark navy outline. One per row, centered, lots of empty space between rows, in this order:
+> LID SHUT!
+> LID WON'T SHUT!
+> KICKOFF! (with frost on the letters, like the lockup)
+> WARM CAN! (orange face instead of white, with sweat drops)
+> WARM CANS! (orange face instead of white, with sweat drops)
+> Spell every word exactly as written.
+
+Save them as `assets/cooler-tetris/raw/logo.png` and `raw/words.png`, then run `python3 tools/cooler_art.py`. It cuts words.png into one file per call-out.
+
 **Checks before you send them**
 - Pixels the same size across all of them (zoom in and compare)
 - Pieces fill their image edge to edge at the exact shape asked: can and dip 1x1, ice 2x2, brats 2x1, buns 3x1

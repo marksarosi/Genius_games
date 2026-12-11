@@ -42,4 +42,22 @@ W, Hh = hand.size; bx0, by0, bx1, by1 = round(box[0] * W), round(box[1] * Hh), r
 out = Image.new('RGBA', hand.size, (0, 0, 0, 0)); out.alpha_composite(fit(can, bx1 - bx0, by1 - by0), (bx0, by0)); out.alpha_composite(hand)
 save(out, 'kickoff-cold.png')
 
+# the COOLER TETRIS lockup, trimmed
+if os.path.exists(os.path.join(RAW, 'logo.png')):
+    lg = trim(load('logo.png')); save(fit(lg, 1000, round(lg.height * 1000 / lg.width)), 'logo.png')
+
+# the call-outs: words.png has one per row, top to bottom in this order. Cut at the see-through gaps between rows
+WORDS = ['lidshut', 'nolid', 'kickoff', 'warmcan', 'warmcans']
+if os.path.exists(os.path.join(RAW, 'words.png')):
+    wd = load('words.png'); al = np.asarray(wd)[..., 3] > 16; on = al.sum(1) > 4; runs = []; y = 0
+    while y < len(on):
+        if on[y]:
+            y0 = y
+            while y < len(on) and on[y]: y += 1
+            if y - y0 > 20: runs.append((y0, y))
+        y += 1
+    if len(runs) != len(WORDS): print('words.png: found', len(runs), 'rows, expected', len(WORDS), '- check the image')
+    for k, (y0, y1) in zip(WORDS, runs):
+        im = trim(wd.crop((0, y0, wd.width, y1))); save(fit(im, 1000, round(im.height * 1000 / im.width)), 'word-' + k + '.png')
+
 json.dump({'floor': floor}, open(os.path.join(A, 'meta.json'), 'w')); print('floor', floor)

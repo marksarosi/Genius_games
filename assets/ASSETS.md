@@ -13,6 +13,8 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 - [ ] bl-nfl-lockup.png (from Kick the Can)
 
 ## cooler-tetris/
+- [ ] logo.png (COOLER TETRIS lockup)
+- [ ] words.png (call-outs, cut into word-*.png)
 - [x] cooler-open.png
 - [x] cooler-lid.png
 - [x] piece-can.png
