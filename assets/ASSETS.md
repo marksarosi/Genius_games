@@ -37,7 +37,7 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [x] raw/usher.png (3 poses, cut to usher-0..2)
 - [x] raw/binoculars.png (him in the top row, glasses up: title screen)
 - [x] raw/caught.png
-- [x] raw/fans-side.png (the stairs crowd in profile, sit and cheer, cut to fan-N-side-*)
+- [x] raw/fans-side.png, fans-side2.png, fans-side3.png (12 fans in profile for the stairs, sit and cheer, cut to fan-N-side-*)
 - [x] raw/win-50.png
 - [x] stands-bg.png
 - [x] aisle-bg.png

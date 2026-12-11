@@ -16,7 +16,7 @@ const USHER = { back: [1.4, 3.2], look: .7, face: [1.3, 2.2], grace: .15 };   //
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/seat-upgrade/', SHARED = '../../assets/shared/', P = {};
 const img = (n, dir) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = i; r(); }; i.onerror = r; i.src = dir + n + '.png'; });
-const FANS = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(i => ['sit', 'stand', 'away', 'side-sit', 'side-stand'].map(k => `fan-${i}-${k}`));
+const FANS = [...Array(16).keys()].flatMap(i => ['sit', 'stand', 'away', 'side-sit', 'side-stand'].map(k => `fan-${i}-${k}`));
 const fans = () => { let n = 0; while (P[`fan-${n}-sit`]) n++; return n || 4; };   // however many fans the art has
 const load = () => Promise.all([...[...FANS, ...[0, 1, 2, 3, 4, 5].map(i => 'player-' + i), 'usher-0', 'usher-1', 'usher-2', 'stands-bg', 'aisle-bg', 'binoculars', 'caught', 'win-50', 'logo'].map(n => img(n, ART)),
   ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED))]).then(() => document.fonts.ready);
