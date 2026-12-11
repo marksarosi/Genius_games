@@ -11,8 +11,8 @@ const T = { fall: .62, fallMin: .36, lock: .4 };   // seconds per row at the sta
 const LOAD = { can: 10, ice: 3, brats: 2, dip: 3, buns: 2 };   // the gameday load. 35 of 48 squares
 const SIZE = { can: [1, 1], ice: [2, 2], brats: [2, 1], dip: [1, 1], buns: [3, 1] };
 const ACT = 'PACKING THE COOLER SO EVERYTHING FITS AND EVERY CAN STAYS COLD.';
-/* where the empty floor sits inside cooler-open.png, as parts of its width and height. Measure when the real art lands */
-const FLOOR = { x: .17, y: .14, w: .66, h: .72 };
+/* where the empty floor sits inside cooler-open.png, as parts of its width and height. tools/cooler_art.py measures it into meta.json */
+let FLOOR = { x: .1475, y: .2129, w: .7021, h: .6185 };
 
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/cooler-tetris/', SHARED = '../../assets/shared/', P = {};
@@ -23,12 +23,12 @@ function key(im) {   // flat magenta (#FF00FF) becomes see-through
 }
 const img = (n, dir) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = key(i); r(); }; i.onerror = r; i.src = dir + n + '.png'; });
 const load = () => Promise.all([...['cooler-open', 'cooler-lid', 'piece-can', 'piece-can-warm', 'piece-can-cold', 'piece-ice', 'piece-brats', 'piece-dip', 'piece-buns', 'cooler-states', 'kickoff-cold', 'kickoff-warm', 'lot-bg'].map(n => img(n, ART)),
-  ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED))]).then(standins).then(() => document.fonts.ready);
+  ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED)), fetch(ART + 'meta.json').then(r => r.json()).then(m => { if (m.floor) FLOOR = m.floor; }).catch(() => {})]).then(standins).then(() => document.fonts.ready);
 
 /* stand-ins: drawn small, hard edges, then scaled up with no smoothing so they read as pixel art */
 const PX = 12;   // art pixels per square
 function sprite(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w * PX; c.height = h * PX; const x = c.getContext('2d'); draw(x, c.width, c.height);
+  const c = document.createElement('canvas'); c.sim = true; c.width = w * PX; c.height = h * PX; const x = c.getContext('2d'); draw(x, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 3; i < p.length; i += 4) p[i] = p[i] > 110 ? 255 : 0; x.putImageData(d, 0, 0); return c;
 }
 const disc = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, 6.283); x.fill(); };
@@ -61,13 +61,14 @@ function standins() {
   });
 }
 const pic = k => P['sim-' + k];
+const draw = (im, ...a) => { g.imageSmoothingEnabled = !im.sim; g.drawImage(im, ...a); };   // real art scales smooth, stand-ins stay blocky
 
 /* ---- the screen: a tall column, 180 units wide, everything snapped to whole units ---- */
 let W, H, u, LH, B;   // B = the cooler floor on screen
 function size() {
   const dpr = Math.min(devicePixelRatio || 1, 3); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false; u = W / 180; LH = H / u;
-  const cell = 24, bw = COLS * cell, bh = ROWS * cell, top = Math.round(clamp((LH - bh) / 2 + 6, 104, LH - bh - 70));
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingQuality = 'high'; u = W / 180; LH = H / u;
+  const cell = 20, bw = COLS * cell, bh = ROWS * cell, top = Math.round(clamp((LH - bh) / 2 + 6, 104, LH - bh - 70));
   B = { x: (180 - bw) / 2 * u, y: top * u, c: cell * u, w: bw * u, h: bh * u };
 }
 addEventListener('resize', size);
@@ -159,7 +160,7 @@ function wrap(s, max, px) {
   return out.concat(line);
 }
 function lot() {
-  if (P['lot-bg']) { const im = P['lot-bg'], s = Math.max(W / im.width, H / im.height); g.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); return; }
+  if (P['lot-bg']) { const im = P['lot-bg'], s = Math.max(W / im.width, H / im.height); draw(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); return; }
   R(0, 0, W, H, '#151a2e');
   for (let y = 0; y < LH; y += 6) for (let x = (y / 6 % 2) * 3; x < 180; x += 7) if ((x * 7 + y * 13) % 11 < 2) R(x * u, y * u, u, u, '#1d2340');
   for (const x of [8, 172]) R((x - 1) * u, 0, 2 * u, H, '#3a4058');
@@ -167,7 +168,7 @@ function lot() {
   R(0, H - 14 * u, W, 14 * u, '#0b0f20'); R(0, H - 14 * u, W, 2 * u, '#3a4058'); R(18 * u, H - 9 * u, 144 * u, 3 * u, '#262c46');   // the tailgate
 }
 function cooler() {
-  if (P['cooler-open']) { const im = P['cooler-open'], w = B.w / FLOOR.w, h = B.h / FLOOR.h; g.drawImage(im, B.x - FLOOR.x * w, B.y - FLOOR.y * h, w, h); return; }
+  if (P['cooler-open']) { const im = P['cooler-open'], w = B.w / FLOOR.w, h = B.h / FLOOR.h; draw(im, B.x - FLOOR.x * w, B.y - FLOOR.y * h, w, h); return; }
   const e = 10 * u; R(B.x - e - 2 * u, B.y - e + 2 * u, B.w + 2 * e + 4 * u, B.h + 2 * e + 4 * u, 'rgba(0,0,0,.45)');
   R(B.x - e, B.y - e, B.w + 2 * e, B.h + 2 * e, BLUE); R(B.x - e, B.y - e, B.w + 2 * e, 2 * u, '#5a7bff');
   R(B.x - 6 * u, B.y - 6 * u, B.w + 12 * u, B.h + 12 * u, WHITE); R(B.x - 6 * u, B.y + B.h + 4 * u, B.w + 12 * u, 2 * u, '#c4cbd8');
@@ -181,8 +182,8 @@ function piece(p, ghost) {
   else if (p.k === 'can' && !ghost && p !== G.cur && cold(p)) im = pic('can-cold');
   g.save();
   if (ghost) { g.globalAlpha = .28; }
-  if (p.w !== SIZE[p.k][0]) { g.translate(x + w / 2, y + h / 2); g.rotate(Math.PI / 2); g.drawImage(im, -h / 2, -w / 2, h, w); }
-  else g.drawImage(im, x, y, w, h);
+  if (p.w !== SIZE[p.k][0]) { g.translate(x + w / 2, y + h / 2); g.rotate(Math.PI / 2); draw(im, -h / 2, -w / 2, h, w); }
+  else draw(im, x, y, w, h);
   g.restore();
   if (p.k === 'can' && !ghost && p !== G.cur && G.phase === 'play') {   // a cold can sparkles, a warm one sweats
     if (cold(p)) { if (!reduce && (G.t * 3 + p.id) % 2 < .35) R(x + B.c * .7, y + B.c * .2, u * 1.5, u * 1.5, '#fff'); }
@@ -196,7 +197,7 @@ function lid(t, crooked) {
   let y = y0 - (1 - ease(clamp(t, 0, 1))) * (y0 + h);
   g.save();
   if (crooked) { const k = clamp((t - .9) / .3, 0, 1); y -= ease(k) * 26 * u; g.translate(x + w / 2, y + h / 2); g.rotate(-ease(k) * .09); g.translate(-(x + w / 2), -(y + h / 2)); }
-  if (!real) R(x + 3 * u, y + 4 * u, w, h, 'rgba(0,0,0,.4)'); g.drawImage(im, x, y, w, h); g.restore();
+  if (!real) R(x + 3 * u, y + 4 * u, w, h, 'rgba(0,0,0,.4)'); draw(im, x, y, w, h); g.restore();
 }
 function panel(y0, lines, sub) {   // a blue box over the cooler, like the gate
   const h = (lines.length * 16 + (sub ? 22 : 6) + 16) * u, w = 150 * u, x = (W - w) / 2, y = y0 - h / 2;
@@ -212,7 +213,7 @@ function hud() {
   text('ON ICE', 12 * u, y, 5.5, { align: 'left', col: '#a9b8ff', shadow: false }); text(`${c}/${LOAD.can}`, 12 * u, y + 12 * u, 10, { align: 'left', col: c === n.length ? ICE : WARM });
   text('LEFT', W - 12 * u, y, 5.5, { align: 'right', col: '#a9b8ff', shadow: false }); text(String(left), W - 12 * u, y + 12 * u, 10, { align: 'right' });
   const nx = G.q[0]; if (nx) {   // what's next
-    text('NEXT', W / 2, y, 5.5, { col: '#a9b8ff', shadow: false }); const [w, h] = SIZE[nx], s = 12 * u; g.drawImage(pic(nx), W / 2 - w * s / 2, y + 6 * u, w * s, h * s);
+    text('NEXT', W / 2, y, 5.5, { col: '#a9b8ff', shadow: false }); const [w, h] = SIZE[nx], s = 12 * u; draw(pic(nx), W / 2 - w * s / 2, y + 6 * u, w * s, h * s);
   }
 }
 function title() {
@@ -224,7 +225,7 @@ function title() {
   text('DRAG TO MOVE. TAP TO TURN. SWIPE DOWN TO DROP.', W / 2, B.y + B.h + 50 * u, 4.6, { col: '#a9b8ff', shadow: false, max: W - 16 * u });
 }
 function bricks() {
-  if (P['endcard-bg']) { const im = P['endcard-bg'], s = Math.max(W / im.width, H / im.height); g.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); return; }
+  if (P['endcard-bg']) { const im = P['endcard-bg'], s = Math.max(W / im.width, H / im.height); draw(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); return; }
   R(0, 0, W, H, '#060c2e');
   for (let r = 0, y = 0; y < LH; r++, y += 8) for (let x = r % 2 ? -8 : 0; x < 180; x += 16) { R((x + .5) * u, (y + .5) * u, 15 * u, 7 * u, (x * 3 + r * 5) % 7 < 1 ? '#121b4a' : '#0d1540'); }
   const gl = g.createRadialGradient(W / 2, H * .55, 0, W / 2, H * .55, W * .7); gl.addColorStop(0, 'rgba(40,110,255,.35)'); gl.addColorStop(1, 'rgba(40,110,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
@@ -240,10 +241,16 @@ function endcard() {
     else { g.fillStyle = '#1a2a6a'; g.fillText('GENIUS', W / 2, H * .58); }
     g.restore();
   }
-  if (P['bl-nfl-lockup']) { const im = P['bl-nfl-lockup'], w = 90 * u, h = im.height * w / im.width; g.drawImage(im, (W - w) / 2, H - h - 50 * u, w, h); }
+  if (P['bl-nfl-lockup']) { const im = P['bl-nfl-lockup'], w = 90 * u, h = im.height * w / im.width; draw(im, (W - w) / 2, H - h - 50 * u, w, h); }
   if (t > 2.6 && (reduce || t % 1.2 < .8)) text('TAP TO PLAY AGAIN', W / 2, H - 26 * u, 7, { col: YEL });
 }
-function art(k, cx, cy, w) { const im = P[k]; if (!im) return 0; const h = im.height * w / im.width; g.drawImage(im, cx - w / 2, cy - h / 2, w, h); return h; }
+function kickoff(mid) {   // the hand comes up with a cold one
+  const im = P['kickoff-cold']; panel(im ? B.y + 30 * u : mid, ['KICKOFF.', 'EVERY CAN COLD.']); if (!im) return;
+  const w = 74 * u, h = im.height * w / im.width, k = reduce ? 1 : ease(clamp(G.pt / .45, 0, 1)), x = W / 2 - w / 2 + 6 * u, y = H - h * .92 * k + 10 * u;
+  draw(im, x, y, w, h);
+  if (!reduce) for (let i = 0; i < 7; i++) { const a = G.t * 2 + i * .9, r = (24 + (i % 3) * 8) * u; if ((G.t * 3 + i) % 2 < 1) R(x + w * .52 + Math.cos(a) * r, y + h * .16 + Math.sin(a) * r * .8, 2 * u, 2 * u, i % 2 ? '#fff' : ICE); }   // frost sparkles
+}
+function art(k, cx, cy, w) { const im = P[k]; if (!im) return 0; const h = im.height * w / im.width; draw(im, cx - w / 2, cy - h / 2, w, h); return h; }
 function frame() {
   if (!B) return; g.save();
   if (G.slam > 0 && !reduce) g.translate(0, G.slam * 10 * u);
@@ -259,7 +266,7 @@ function frame() {
     if (G.phase === 'warm') lid(1 - G.pt / .4);
     const mid = B.y + B.h / 2;
     if (G.phase === 'lid' && G.pt > .6) panel(mid, ['LID SHUT.']);
-    if (G.phase === 'won') { art('kickoff-cold', W / 2, mid - 40 * u, 120 * u); panel(mid + 20 * u, ['KICKOFF.', 'EVERY CAN COLD.']); }
+    if (G.phase === 'won') kickoff(mid);
     if (G.phase === 'nolid' && G.pt > .9) panel(mid, ["LID WON'T", 'SHUT.'], 'TAP TO TRY AGAIN');
     if (G.phase === 'warm' && G.pt > .6) panel(B.y / 2, [G.warm.length > 1 ? 'WARM CANS' : 'WARM CAN', 'AT KICKOFF.'], 'TAP TO TRY AGAIN');   // above the cooler, so you see which cans
   }

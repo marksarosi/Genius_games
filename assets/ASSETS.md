@@ -3,6 +3,8 @@
 Drop files into the matching folder with these exact names. Prompts are in `docs/art-prompts.md`.
 Missing files get a placeholder in code.
 
+Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools/cooler_art.py` to trim, size and line them up for the game.
+
 ## shared/
 - [ ] player.png
 - [ ] fans.png
@@ -11,19 +13,19 @@ Missing files get a placeholder in code.
 - [ ] bl-nfl-lockup.png (from Kick the Can)
 
 ## cooler-tetris/
-- [ ] cooler-open.png
-- [ ] cooler-lid.png
-- [ ] piece-can.png
-- [ ] piece-can-warm.png
-- [ ] piece-can-cold.png
-- [ ] piece-ice.png
-- [ ] piece-brats.png
-- [ ] piece-dip.png
-- [ ] piece-buns.png
-- [ ] cooler-states.png
-- [ ] kickoff-cold.png
-- [ ] kickoff-warm.png
-- [ ] lot-bg.png
+- [x] cooler-open.png
+- [x] cooler-lid.png
+- [x] piece-can.png
+- [x] piece-can-warm.png
+- [x] piece-can-cold.png
+- [x] piece-ice.png
+- [x] piece-brats.png
+- [x] piece-dip.png
+- [x] piece-buns.png
+- [x] cooler-states.png
+- [x] kickoff-cold.png (built from the Kick the Can catch hand and can)
+- [ ] kickoff-warm.png (not needed: warm cans flash in the cooler)
+- [x] lot-bg.png
 
 ## seat-upgrade/
 - [ ] bowl-bg.png
