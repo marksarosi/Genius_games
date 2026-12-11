@@ -48,50 +48,53 @@ Paste the style line at the start of every prompt.
 
 **How to run these**
 - Do all of them in **one ChatGPT chat**, so the style stays the same.
-- Attach the Kick the Can **title screen** and **stadium.png** to the first message as the style reference. Attach them again if it starts to drift.
+- Attach these from Kick the Can to the first message: the **title screen** (`art/mock/title.png`) and the **can** (`public/art/can-0.png`). Attach them again if it starts to drift.
 - Paste **Style** once at the top of the chat. Then send each prompt on its own.
 - "Transparent" means a PNG with a see-through background. If it comes back on black, white or a checkerboard, reply: *"Same image, transparent background PNG."* Flat magenta (#FF00FF) also works. The code keys it out.
 - Save with the file names below into `assets/cooler-tetris/`.
 
 **Style (paste first)**
 
-> We're making art for a mobile game in the exact style of the attached images: high-detail 16-bit pixel art, like a premium modern retro sports game. Chunky, visible square pixels, crisp edges, no blur, no smooth gradients. Night palette: deep navy (#00083f), royal blue (#1238e8), cyan-blue highlights, white, silver, warm floodlight glow, grass green. The game is a top-down packing puzzle: a cooler seen from directly above, and things packed into it. Unless I say otherwise, the camera looks straight down, perfectly top-down, no perspective, no tilt. Every image must match this camera, light and pixel size so the pieces layer together. Never add text, logos, UI or watermarks unless I ask.
+> We're making art for a mobile game in the exact style of the attached images: high-detail 16-bit pixel art, like a premium modern retro sports game. Chunky, visible square pixels, crisp edges, dark outlines, rich shading with highlights, no blur, no smooth gradients. Night palette: deep navy (#00083f), royal blue (#1238e8), cyan-blue highlights, white, silver, warm floodlight glow from above. The game is a packing puzzle: a cooler seen from above, and things packed into it. Camera for every item: overhead, looking almost straight down, tilted just enough that you see a thin sliver of each object's side at the bottom edge. Light from the top left. Every image must match this camera, light and pixel size so the pieces sit together in one grid. Never add text, logos, UI or watermarks unless I ask.
 
 **cooler-open.png** (the board, the most important one)
-> Portrait 1024x1536. A big white and royal blue picnic cooler seen from directly above, lid off, sitting on dark asphalt in a stadium parking lot at night. The cooler fills most of the image. Its inside is an empty rectangle with a flat pale blue plastic floor, exactly 3 wide by 4 tall, perfectly straight walls, no perspective. Thick white rim, blue outer shell, side handles. Leave the floor completely empty and evenly lit. I will place items on it in a grid.
+> Portrait 1024x1536. A big white and royal blue picnic cooler, open, lid off, sitting on dark asphalt in a stadium parking lot at night. Overhead camera. The cooler fills most of the image. Thick white molded rim with highlights, royal blue outer shell, navy side handles, a thin band of the inner back wall visible at the top. The inside floor is one flat, empty, evenly lit rectangle of pale blue-white plastic, exactly 3 wide by 4 tall, perfectly straight edges. Nothing on the floor. I will place items on it in a grid.
+
+**cooler-lid.png** (transparent)
+> Portrait 1024x1536, transparent background. The lid of the same cooler, seen from directly above, same size and outline as the cooler in cooler-open.png. White molded top, royal blue trim band across the middle, four round cup holders in the corners, a latch at the front. No text.
 
 **piece-can.png** (transparent)
-> Square 512x512, transparent background. One Bud Light can seen from directly above: the round silver top with the pull tab, a thin ring of royal blue showing at the edge. Fills the square with a little space around it. No shadow.
-
-**piece-can-warm.png** (transparent)
-> Same image as piece-can.png, same size and position, but warm: dull, sweaty, beads of water on the top, a faint orange glow at the rim. No text.
+> Square 512x512, transparent background. The attached Bud Light can, standing up, seen from above with our overhead camera: the round silver top with the pull tab fills most of the image, and a thin sliver of the royal blue can shows below it. Fills the square with a little space around it. No shadow.
 
 **piece-can-cold.png** (transparent)
-> Same image as piece-can.png, same size and position, but ice cold: frost on the rim, small white sparkle pixels. No text.
+> Same image as piece-can.png, same size and position, but ice cold: frost on the rim and the blue sliver, small white sparkle pixels, a few ice chips on top.
+
+**piece-can-warm.png** (transparent)
+> Same image as piece-can.png, same size and position, but warm: dull, sweating, beads of water on the top, a faint orange glow on the rim. No frost.
 
 **piece-ice.png** (transparent)
-> Square 1024x1024, transparent background. A clear plastic bag of ice cubes seen from directly above, square, filling the whole square edge to edge. Knot tied at one corner. Cubes catch cyan and white highlights. No text on the bag.
+> Square 1024x1024, transparent background. A clear plastic bag of ice cubes, overhead camera, square, filling the image edge to edge. Cubes catch cyan and white highlights, a shine running across the plastic, the bag tied in a knot at the top right corner. No text on the bag.
 
 **piece-brats.png** (transparent)
-> Landscape 1024x512, exactly twice as wide as tall, transparent background. A rectangular foil tray of grilled bratwurst seen from directly above, filling the image edge to edge. Six brats in a row, grill marks. Silver foil rim.
+> Landscape 1024x512, exactly twice as wide as tall, transparent background. A rectangular foil tray of grilled bratwurst, overhead camera, filling the image edge to edge. Crimped silver foil rim, a row of glossy brats with dark grill marks.
 
 **piece-dip.png** (transparent)
-> Square 512x512, transparent background. A round plastic tub of dip seen from directly above, clear lid on, orange queso visible through it. Fills the square with a little space around it.
+> Square 512x512, transparent background. A round tub of queso dip, overhead camera, clear lid on, orange queso visible through it, a sliver of white tub showing below. Fills the square with a little space around it.
 
 **piece-buns.png** (transparent)
-> Landscape 1536x512, exactly three times as wide as tall, transparent background. A long plastic bag of hot dog buns seen from directly above, filling the image edge to edge. Twist tie at one end. No text on the bag.
+> Landscape 1536x512, exactly three times as wide as tall, transparent background. A bag of hot dog buns, overhead camera, filling the image edge to edge: golden buns side by side in clear crinkled plastic, a blue twist tie at the right end. No text on the bag.
 
 **cooler-states.png** (transparent)
 > Landscape 1536x768, transparent background. The same cooler, now seen from the side, low camera, floodlight from above. Drawn twice side by side, same size, same position in each half. Left: lid shut tight and flush, latched. Right: lid propped open on a crooked angle, a bag of buns and a can sticking out under it.
 
 **kickoff-cold.png** (transparent)
-> Portrait 1024x1536, transparent background. A hand reaching up out of a cooler full of ice, holding a frosted Bud Light can, ice chips falling off it, cold mist. Arm in a navy jersey sleeve. Low camera, can in the top half.
+> Portrait 1024x1536, transparent background. A hand reaching up out of a cooler full of ice, holding the attached Bud Light can, frosted, ice chips falling off it, cold mist. Arm in a navy jersey sleeve. Low camera, can in the top half.
 
 **kickoff-warm.png** (transparent)
-> Same image as kickoff-cold.png, same size, same arm and position, but the can is warm and sweating, no ice, the hand holding it limp and tilted. No mist.
+> Same image as kickoff-cold.png, same size, same arm and position, but the can is warm and sweating, no ice, no mist, the hand holding it limp and tilted.
 
 **lot-bg.png**
-> Portrait 1024x1536. Top-down view of a stadium parking lot at night: dark asphalt, faded white parking lines, the edge of a pickup truck tailgate along the bottom, stadium glow from the top edge. The middle of the image is plain asphalt, nothing on it. No people, no text.
+> Portrait 1024x1536. Overhead view of a stadium parking lot at night: dark navy-grey asphalt with texture and a few cracks, faded white parking lines, a strip of grass and curb along the top with the glow of stadium lights spilling onto it, the tailgate of a navy pickup truck along the bottom edge. The middle of the image is plain asphalt, nothing on it. No people, no text.
 
 **Checks before you send them**
 - Pixels the same size across all of them (zoom in and compare)

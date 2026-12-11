@@ -12,6 +12,7 @@ Missing files get a placeholder in code.
 
 ## cooler-tetris/
 - [ ] cooler-open.png
+- [ ] cooler-lid.png
 - [ ] piece-can.png
 - [ ] piece-can-warm.png
 - [ ] piece-can-cold.png

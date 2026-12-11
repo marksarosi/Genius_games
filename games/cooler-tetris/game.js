@@ -22,7 +22,7 @@ function key(im) {   // flat magenta (#FF00FF) becomes see-through
   return c;
 }
 const img = (n, dir) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = key(i); r(); }; i.onerror = r; i.src = dir + n + '.png'; });
-const load = () => Promise.all([...['cooler-open', 'piece-can', 'piece-can-warm', 'piece-can-cold', 'piece-ice', 'piece-brats', 'piece-dip', 'piece-buns', 'cooler-states', 'kickoff-cold', 'kickoff-warm', 'lot-bg'].map(n => img(n, ART)),
+const load = () => Promise.all([...['cooler-open', 'cooler-lid', 'piece-can', 'piece-can-warm', 'piece-can-cold', 'piece-ice', 'piece-brats', 'piece-dip', 'piece-buns', 'cooler-states', 'kickoff-cold', 'kickoff-warm', 'lot-bg'].map(n => img(n, ART)),
   ...['endcard-bg', 'bl-nfl-lockup'].map(n => img(n, SHARED))]).then(standins).then(() => document.fonts.ready);
 
 /* stand-ins: drawn small, hard edges, then scaled up with no smoothing so they read as pixel art */
@@ -191,10 +191,12 @@ function piece(p, ghost) {
   if (p.k === 'can' && G.warm.includes(p) && (reduce || G.t * 4 % 2 < 1.2)) { g.strokeStyle = WARM; g.lineWidth = 2 * u; g.strokeRect(x + u, y + u, w - 2 * u, h - 2 * u); }
 }
 function lid(t, crooked) {
-  const im = P['sim-lid'], w = B.w + 20 * u, h = B.h + 20 * u, x = B.x - 10 * u; let y = B.y - 10 * u - (1 - ease(clamp(t, 0, 1))) * (B.y + h);
+  const real = P['cooler-lid'] && P['cooler-open'], im = real ? P['cooler-lid'] : P['sim-lid'];   // the real lid lines up with the real cooler
+  const w = real ? B.w / FLOOR.w : B.w + 20 * u, h = real ? B.h / FLOOR.h : B.h + 20 * u, x = real ? B.x - FLOOR.x * w : B.x - 10 * u, y0 = real ? B.y - FLOOR.y * h : B.y - 10 * u;
+  let y = y0 - (1 - ease(clamp(t, 0, 1))) * (y0 + h);
   g.save();
   if (crooked) { const k = clamp((t - .9) / .3, 0, 1); y -= ease(k) * 26 * u; g.translate(x + w / 2, y + h / 2); g.rotate(-ease(k) * .09); g.translate(-(x + w / 2), -(y + h / 2)); }
-  R(x + 3 * u, y + 4 * u, w, h, 'rgba(0,0,0,.4)'); g.drawImage(im, x, y, w, h); g.restore();
+  if (!real) R(x + 3 * u, y + 4 * u, w, h, 'rgba(0,0,0,.4)'); g.drawImage(im, x, y, w, h); g.restore();
 }
 function panel(y0, lines, sub) {   // a blue box over the cooler, like the gate
   const h = (lines.length * 16 + (sub ? 22 : 6) + 16) * u, w = 150 * u, x = (W - w) / 2, y = y0 - h / 2;
