@@ -51,6 +51,20 @@ Attach player.png (for the profile angle and scale) plus fans.png and fans2.png 
 Profile sprite sheet. The same rowdy NFL fans as the attached fan sheets, drawn in strict side profile facing right, exactly the same angle, pixel size and scale as the walking guy in the attached player image. One fan per row, 4 rows, evenly spaced. Each row shows 2 poses side by side: 1. seated in profile, knees bent, leaning forward watching, no chair or seat under them (the game draws the seat), 2. standing in profile, cheering, fist up, mouth open. Fans: the shirtless guy with the painted blue belly and beanie, the woman with the curly blue and silver wig and foam finger, the old guy with the gray beard and horned helmet, the guy with the football hat and sunglasses. Full body head to toe. Only one eye visible on each face. Nobody looks at the viewer.
 ```
 
+### fans-side2.png (4 new fans, same profile sheet)
+Attach your fans-side.png (for the angle, scale and layout) and player.png. Then run it again with 4 more new fans as fans-side3.png. The game uses every sheet you add.
+```
+8-bit pixel art video game sprite, chunky visible pixels, hard edges, no anti-aliasing, limited palette of royal blue, navy, white, silver, grass green, skin tones. No text, no letters. Single object centered, isolated on a flat solid magenta background (#FF00FF), no shadow on the background.
+
+Profile sprite sheet in exactly the same layout, angle, pixel size and scale as the attached fan sheet: 4 rows, one fan per row, each shown seated in profile (no chair, nothing under them) and standing cheering, all facing right. Same rowdy NFL fan energy, blue, white and silver, no logos, no letters. 4 brand new fans, each easy to tell apart from far away:
+1. A woman in a blue cowboy hat and an oversized silver jersey, blowing a white plastic horn.
+2. A skinny dad in a blue puffer vest and a white foam wedge hat, holding two blue thundersticks.
+3. A big guy in a full blue and silver body suit with a blue cape, face painted half blue half silver.
+4. A grandma in a clear rain poncho over a blue sweatshirt, silver curls, waving a small pennant with no writing.
+```
+
+Ideas for fans-side3.png: a guy in a giant blue foam cowboy hat and overalls, a woman with blue and white braids and a big foam claw glove, a dad with a baby carrier on his front (baby in ear defenders), a guy in a silver space helmet costume.
+
 ## stands-bg.png (behind the title, the binoculars and the win screen)
 ```
 8-bit pixel art video game background, chunky visible pixels, limited palette of royal blue, navy, white, silver, grass green. Vertical phone screen, 9:19.5 portrait. No text, no letters, no people unless described.
