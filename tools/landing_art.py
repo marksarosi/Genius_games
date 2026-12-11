@@ -12,7 +12,19 @@ def homography(w, h, q):   # the rectangle w x h onto the four corners q. The sa
     for (x, y), (X, Y) in zip(src, q): M += [[x, y, 1, 0, 0, 0, -x * X, -y * X], [0, 0, 0, x, y, 1, -x * Y, -y * Y]]; v += [X, Y]
     return np.linalg.solve(np.array(M, float), np.array(v, float))
 sc = Image.open(os.path.join(A, 'raw', 'landing.png')).convert('RGB'); sc.save(os.path.join(A, 'landing.png'), optimize=True)
-c = homography(SW, SH, Q); sc.transform((SW, SH), Image.PERSPECTIVE, tuple(c), Image.BICUBIC).save(os.path.join(A, 'screen0.png'), optimize=True)
+c = homography(SW, SH, Q); sc.transform((SW, SH), Image.PERSPECTIVE, tuple(c), Image.BICUBIC)
+# the CAN GAMES screen: Mark's own art if it is in raw/, else the one in the picture. Fit to the screen's width,
+# with its yellow button centred at y 892, where every front door has its button (see .door in games/index.html)
+art = os.path.join(A, 'raw', 'can-games-screen.png')
+if os.path.exists(art):
+    im = Image.open(art).convert('RGB'); k = np.asarray(im).astype(int)
+    y = np.where((((k[..., 0] > 200) & (k[..., 1] > 170) & (k[..., 2] < 110)).sum(1)) > im.width * .5)[0]
+    s = SW / im.width; im = im.resize((SW, round(im.height * s)), Image.LANCZOS)
+    top = round(892 - (y.min() + y.max()) / 2 * s)
+    out = Image.new('RGB', (SW, SH), tuple(int(v) for v in np.asarray(im)[1, SW // 2])); out.paste(im, (0, top))
+    out.save(os.path.join(A, 'screen0.png'), optimize=True); print('screen0 from raw/can-games-screen.png, top', top)
+else:
+    sc.transform((SW, SH), Image.PERSPECTIVE, tuple(c), Image.BICUBIC).save(os.path.join(A, 'screen0.png'), optimize=True)
 # the fingers and thumb over the screen's edges: skin, near the phone's sides
 a = np.asarray(sc).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]
 skin = (r > 150) & (r - g > 35) & (g - b > 10) & (g < 205) & (b > 70)

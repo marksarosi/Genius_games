@@ -141,7 +141,10 @@ setInterval(nudge, 5000); stage.addEventListener('pointerdown', () => { touched 
 const open = () => { $('gate').hidden = true; show(); screen.focus?.(); setTimeout(nudge, 1200); };
 $('yes').onclick = () => { try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
-bend(); show(); try { if (sessionStorage.getItem('gg-21')) open(); } catch {}
+bend(); show();
+// the 21+ gate on every visit to the site. Coming back from a game (?back) skips it once you've said yes in this tab
+try { if (/[?&]back\b/.test(location.search) && sessionStorage.getItem('gg-21')) open(); } catch {}
+if (location.search) history.replaceState(null, '', location.pathname);
 }
 </script>
 </body>
