@@ -23,7 +23,9 @@ img{-webkit-user-drag:none;user-drag:none}.slide img,.plate img{pointer-events:n
 /* the phone screen: drawn flat at its own size, then bent onto the phone in the picture */
 #screen{position:absolute;left:0;top:0;width:433px;height:968px;transform-origin:0 0;overflow:hidden;border-radius:42px;background:#00083f;z-index:1;cursor:pointer}
 #track{position:absolute;inset:0;display:flex;transition:transform .3s steps(7)}
-#track.nudge{animation:nudge 1.4s steps(6) 2}
+/* the hint nudge moves a layer of its own, so it never cuts off a swipe's slide */
+#slides{position:absolute;inset:0}
+#slides.nudge{animation:nudge 1.4s steps(6) 2}
 @keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}60%{transform:translateX(0)}}
 .slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
 .slide>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
@@ -58,14 +60,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 /* the sound button, bottom right of the picture */
 .mute{position:absolute;z-index:4;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:#020a3c;color:#fcf7ed;cursor:pointer;box-shadow:0 0 0 3px #fcf7ed}
 #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(prefers-reduced-motion:reduce){#track,#zoom{transition:none}#track.nudge,#hint button{animation:none}}
+@media(prefers-reduced-motion:reduce){#track,#zoom{transition:none}#slides.nudge,#hint button{animation:none}}
 </style>
 </head>
 <body>
 <div id="col"><div id="stage">
   <img id="scene" src="assets/hub/landing.png" alt="A phone in a stadium bathroom stall, showing Bud Light and NFL present Can Games.">
   <div id="screen" role="group" aria-roledescription="carousel" aria-label="Can Games. Swipe to choose a game.">
-    <div id="track"></div>
+    <div id="slides"><div id="track"></div></div>
     <div id="notch"></div>
   </div>
   <img id="hand" src="assets/hub/landing-front.png" alt="">
@@ -119,7 +121,7 @@ GAMES.forEach((gm, i) => {
 });
 const N = GAMES.length + 1;
 function show() {
-  at = (at + N) % N; track.classList.remove('nudge'); track.style.transform = `translateX(${-at * 100}%)`; const gm = GAMES[at - 1];
+  at = (at + N) % N; track.style.transform = `translateX(${-at * 100}%)`; const gm = GAMES[at - 1];
   [...dots.children].forEach((e, i) => e.className = i === at ? 'on' : '');
   if (gm) { say(gm.name + '. ' + gm.week + '. ' + (gm.href ? 'Tap to play.' : 'Coming soon.')); } else say('Can Games. Swipe to choose a game.');
 }
@@ -143,7 +145,7 @@ stage.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { at += dx < 0 ? 1 : -1; show(); return; }
   if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest('button')) { const r = screen.getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) pick(); }
 });
-let touched = false; const nudge = () => { if (touched || reduce || at !== 0 || !$('gate').hidden) return; track.classList.remove('nudge'); void track.offsetWidth; track.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
+let touched = false; const nudge = () => { if (touched || reduce || at !== 0 || !$('gate').hidden) return; const s = $('slides'); s.classList.remove('nudge'); void s.offsetWidth; s.classList.add('nudge'); };   // a hint: the screen slides a little, then back, until you swipe or tap
 setInterval(nudge, 5000); stage.addEventListener('pointerdown', () => { touched = true; }); addEventListener('keydown', () => { touched = true; });
 const tune = () => Music.start(null, 'assets/hub/music.mp3');   // after the YES tap, or the first tap when the gate is skipped
 for (const ev of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) addEventListener(ev, () => { if ($('gate').hidden) tune(); });   // phones count some of these as a tap and not others
