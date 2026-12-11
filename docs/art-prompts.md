@@ -120,34 +120,36 @@ Save them as `assets/cooler-tetris/raw/logo.png` and `raw/words.png`, then run `
 
 ## Seat Upgrade
 
-**bowl-bg.png**
+Attach `assets/seat-upgrade/raw/player.png` to every prompt he's in, and `raw/fans.png` for anything with crowd. Save into `assets/seat-upgrade/raw/` for sprites, `assets/seat-upgrade/` for backgrounds.
+
+**stands-bg.png** (behind the title, the binoculars and the win screen)
 ```
-[background style, but wide landscape 3:1] View from the top row of the upper deck of a football stadium at night, looking down at the whole lower bowl and the green field, stadium lights glowing, crowd as tiny pixel dots, some empty seats scattered in the lower sections.
+[background style] Night. View from the very top row of the upper deck of a football stadium, looking out over the bowl. Top half: dark navy night sky, stadium light towers glowing white. Bottom half: the far side of the stadium as rows of tiny blue seats and crowd dots, the green field a thin bright strip. Dark and quiet enough that white and yellow pixel text reads clearly over it. No text.
 ```
 
-**seats-bg.png**
+**aisle-bg.png** (behind the sneak)
 ```
-[background style] Close-up of a block of blue stadium seats, rows stacked, seen slightly from above. All seats empty. Even grid so fans can be placed in them.
-```
-
-**aisle-bg.png**
-```
-[background style] Steep concrete stadium aisle stairs going down toward the field, seen from above and behind, blue seats on both sides, three section signs hanging along the way with blank boards.
+[background style] Night. Side view inside a stadium lower bowl: a long concrete stair aisle running diagonally from upper left down to lower right, blue seat backs along each step, crowd as dim pixel shapes in the rows behind, stadium lights glowing at the top, a strip of green field at the bottom right. Mostly dark navy and royal blue so sprites read on top. No text, no signs.
 ```
 
-**usher.png**
+**binoculars.png** (the guy holding binoculars, on the title screen)
 ```
-[sprite style] A stadium usher in a yellow vest and cap, holding a flashlight. 3 poses side by side: back turned to the viewer, turning his head over his shoulder, facing forward with flashlight pointed straight at the viewer.
+[sprite style] The football fan from the attached image, sitting in a cheap upper deck stadium seat, seen from behind and slightly to the side, raising a pair of black binoculars to his eyes, leaning forward, elbows up. Same outfit, same pixel style and scale as the attachment.
+```
+
+**usher.png** (one strip, 3 poses, cut into usher-0..2)
+```
+[sprite style] A stadium usher in a bright yellow vest, navy pants and navy cap, holding a flashlight. Side view facing left. 3 poses side by side, evenly spaced, same size: 1. back turned, looking down the stairs away from the viewer. 2. head turned over his shoulder, suspicious. 3. turned fully around, flashlight raised and pointed straight up the stairs. Match the pixel style and scale of the attached fan.
 ```
 
 **caught.png**
 ```
-[sprite style] The usher walking the football fan back up the stairs by the elbow, fan looking down, defeated. Side view.
+[sprite style] Side view. The usher in the yellow vest walking the football fan from the attached image back up the stairs by the elbow. The fan looks down, beaten. The usher points up with his flashlight.
 ```
 
 **win-50.png**
 ```
-[sprite style] The football fan sitting in a front row seat at the 50 yard line, feet up on the railing, hands behind his head, field behind him.
+[sprite style] The football fan from the attached image sitting in a front row stadium seat, feet up on the railing, hands behind his head, a Bud Light can in the cup holder. A strip of green field and a white 50 yard line painted on the grass in front of him (no numbers).
 ```
 
 ---

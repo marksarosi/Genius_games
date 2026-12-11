@@ -31,12 +31,19 @@ Originals go in `raw/` inside each folder. For Cooler Tetris, run `python3 tools
 - [x] lot-bg.png
 
 ## seat-upgrade/
-- [ ] bowl-bg.png
-- [ ] seats-bg.png
+Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
+- [x] raw/player.png (walk strip, cut to player-0..5)
+- [x] raw/fans.png (4 fans x sit, stand, away)
+- [ ] raw/usher.png (3 poses, cut to usher-0..2)
+- [ ] raw/binoculars.png (him in the top row, glasses up: title screen)
+- [ ] raw/caught.png
+- [ ] raw/win-50.png
+- [ ] stands-bg.png
 - [ ] aisle-bg.png
-- [ ] usher.png
-- [ ] caught.png
-- [ ] win-50.png
+
+## shared/
+- [x] raw/endcard-bg.png (the blue brick wall behind GENIUS on every end card)
+- [x] raw/cans.png
 
 ## beat-the-rush/
 - [ ] seatview-bg.png
