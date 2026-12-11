@@ -11,7 +11,13 @@ scene = Image.open(os.path.join(SU, 'raw', 'door-scene.png')).convert('RGB')
 old = Image.open(os.path.join(HUB, 'raw', 'seat-upgrade.png')).convert('RGB')
 sky = tuple(int(v) for v in np.asarray(scene)[8, scene.width // 2])
 out = Image.new('RGB', (W, HH), sky)
-sc = scene.resize((W, round(scene.height * W / scene.width)), Image.LANCZOS); out.paste(sc, (0, HH - sc.height))   # the scene, bottom aligned
+sc = scene.resize((W, round(scene.height * W / scene.width)), Image.LANCZOS)
+SY = -14   # the scene slides up so the player stands clear above the button
+out.paste(sc, (0, SY)); rest = HH - (SY + sc.height)
+if rest > 0:   # the stairs carry on below, mirrored, mostly under the button
+    out.paste(sc.crop((0, sc.height - rest, W, sc.height)).transpose(Image.FLIP_TOP_BOTTOM), (0, SY + sc.height))
+    band = sc.crop((0, sc.height - 58, 320, sc.height))   # clean steps on the left, so the player's shoes don't mirror in
+    for y in range(SY + sc.height, HH, band.height): out.paste(band, (0, y))
 
 def flood_out(a, keep):   # everything reachable from the edges without crossing a 'keep' pixel
     h, w = keep.shape; seen = np.zeros((h, w), bool); q = deque()
@@ -36,11 +42,10 @@ m = Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9
 k = 161 / (186 - 28); top = top.resize((round(top.width * k), round(top.height * k)), Image.LANCZOS); m = m.resize(top.size, Image.LANCZOS)
 out.paste(top, ((W - top.width) // 2, round(29 - (28 - 18) * k)), m)
 
-# SEAT SNEAK, filling the title band like COOLER TETRIS does (y 217 to 505)
+# SEAT SNEAK, big: nearly the full width, between PRESENTS and the stadium lights
 logo = Image.open(os.path.join(SU, 'raw', 'logo.png')).convert('RGBA'); logo = logo.crop(logo.getbbox())
-lh = 505 - 217; lw = round(logo.width * lh / logo.height)
-if lw > 820: lw = 820; lh = round(logo.height * lw / logo.width)
-logo = logo.resize((lw, lh), Image.LANCZOS); out.paste(logo, ((W - lw) // 2, 217 + (288 - lh) // 2), logo)
+lw = 905; lh = round(logo.height * lw / logo.width)
+logo = logo.resize((lw, lh), Image.LANCZOS); out.paste(logo, ((W - lw) // 2, 200), logo)
 
 # TAP TO SNEAK: the button from the earlier door, cut out along its dark outline, sized and placed like TAP TO PACK
 b = old.crop((40, 1680, 812, 1830)); a = np.asarray(b).astype(int)
