@@ -172,26 +172,74 @@ Attach `assets/seat-upgrade/raw/player.png` to every prompt he's in, and `raw/fa
 
 ---
 
-## Beat the Rush
+## Quick Chill
 
-**seatview-bg.png**
+**tub-bg.png**
 ```
-[background style] View from a stadium seat looking at the field during a game at night, players as small pixel figures on the field, a big blank scoreboard hanging above the far end zone, crowd around.
-```
-
-**concourse-bg.png**
-```
-[background style, but wide landscape 3:1] Side view of a stadium concourse, concrete floor, a concession stand with a counter on the left end, a restroom doorway on the right end, empty floor in between for a line of people.
+[background style] Top-down view into a big metal tub full of ice cubes and water on a tailgate table at night, stadium lights glowing past the edge, empty space in the middle of the ice for cans.
 ```
 
-**jumbotron.png**
+**cans-chill.png**
 ```
-[sprite style] A stadium jumbotron screen exploding with fireworks and confetti, bright flashing lights, celebration. No words on the screen.
+[sprite style] A horizontal strip of 4 frames of the same Bud Light can seen from above at a slight angle: warm and plain, a little frost, half frosted, fully frosted with cold mist. Same size and position in every frame.
 ```
 
-**win-seat.png**
+**salt.png**
 ```
-[sprite style] The football fan dropping into his stadium seat just in time, holding a Bud Light can, other fans around him leaning forward watching the field.
+[sprite style] A round blue salt canister tipped over, salt pouring out in a pixel stream.
+```
+
+**win-chill.png**
+```
+[sprite style] Hands lifting a frosted Bud Light can out of an ice tub, cold mist coming off it, the crew cheering behind at a tailgate.
+```
+
+---
+
+## Can Shuffle
+
+**table-bg.png**
+```
+[background style] Top-down view of a party table in a living room on gameday, a TV glow at the top edge, chip bowl and dip in the corners, empty space in the middle for cans.
+```
+
+**hands.png**
+```
+[sprite style] A horizontal strip of 6 cartoon hands seen from above, different sleeves (team jersey, hoodie, flannel, bracelet), each one reaching down with an open grip, ready to slide a can.
+```
+
+**marker.png**
+```
+[sprite style] A black permanent marker, cap off, lying at an angle.
+```
+
+**win-shuffle.png**
+```
+[sprite style] A hand holding up a Bud Light can with a name scribbled on it in black marker as a squiggle (no readable letters), the crew around the table laughing.
+```
+
+---
+
+## One Trip
+
+**kitchen-bg.png**
+```
+[background style, but wide landscape 3:1] Side view of a hallway from an open fridge on the left to a living room couch and glowing TV on the right, a doorway in the middle, wood floor, gameday decorations.
+```
+
+**carrier.png**
+```
+[sprite style] A horizontal strip of 6 frames: the football fan from the attached image walking sideways, arms stacked full of Bud Light cans up to his chin, leaning back to balance.
+```
+
+**obstacles.png**
+```
+[sprite style] Three separate sprites in a row: a happy golden retriever lying across the floor, a kid's toy truck, a door frame seen from the side.
+```
+
+**win-trip.png**
+```
+[sprite style] The football fan handing out cans to the crew on the couch, all of them reaching up, the TV showing a blank green field.
 ```
 
 ---
@@ -212,14 +260,14 @@ Every game gets a home screen. The front doors page (`games/`) lets you swipe th
 **seat-upgrade.png**
 > Title: SEAT UPGRADE. Hero scene: looking down a steep stadium aisle from the cheap seats at night, the field glowing far below, an usher in a yellow vest with his back turned halfway down, and two empty seats right on the 50 lit up like a target. Button: TAP TO SNEAK.
 
-**beat-the-rush.png**
-> Title: BEAT THE RUSH. Hero scene: the stadium concourse, an empty concession line with the counter wide open, a big scoreboard behind showing a blank clock, crowd still in their seats through the tunnel. Button: TAP TO GO.
+**quick-chill.png**
+> Title: QUICK CHILL. Hero scene: a metal tub of ice at a night tailgate, one Bud Light can spinning in the ice water with frost spreading up it and cold mist rising, a salt canister tipped beside it, the stadium glowing behind. Button: TAP TO CHILL.
 
-**kickoff-burgers.png**
-> Title: KICKOFF BURGERS. Hero scene: a tailgate grill seen from above at an angle, burgers, dogs and corn on the grates with smoke rising, a blank scoreboard clock glowing in the distance over the stadium. Button: TAP TO GRILL.
+**can-shuffle.png**
+> Title: CAN SHUFFLE. Hero scene: a party table seen from above at an angle, a crowd of identical Bud Light cans, several hands mid-shuffle, one can glowing with a scribbled name on it in black marker (a squiggle, no readable letters), a marker beside it. Button: TAP TO SHUFFLE.
 
-**the-exit-spot.png**
-> Title: THE EXIT SPOT. Hero scene: a pickup truck backed in nose out at the very front of a stadium parking lot, right by the exit gate, a long line of brake lights and traffic jammed behind it. Button: TAP TO PARK.
+**one-trip.png**
+> Title: ONE TRIP. Hero scene: a football fan walking out of the kitchen with an armful of Bud Light cans stacked to his chin, the fridge door open behind him, a dog lying in his path, the crew on the couch waving in the glow of the TV. Button: TAP TO CARRY.
 
 
 ## CAN GAMES screen

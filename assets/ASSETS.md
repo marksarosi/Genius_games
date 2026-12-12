@@ -46,16 +46,28 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [x] raw/endcard-bg.png (the stadium at night behind GENIUS on every end card)
 - [x] raw/cans.png
 
-## beat-the-rush/
-- [ ] seatview-bg.png
-- [ ] concourse-bg.png
-- [ ] jumbotron.png
-- [ ] win-seat.png
+## quick-chill/
+- [ ] tub-bg.png
+- [ ] cans-chill.png (warm to frosted strip)
+- [ ] salt.png
+- [ ] win-chill.png
+
+## can-shuffle/
+- [ ] table-bg.png
+- [ ] hands.png
+- [ ] marker.png
+- [ ] win-shuffle.png
+
+## one-trip/
+- [ ] kitchen-bg.png
+- [ ] carrier.png (walk strip, arms full)
+- [ ] obstacles.png (dog, doorway, toy)
+- [ ] win-trip.png
 
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
 - [x] kick-the-can.png (Kick the Can's title screen)
 - [x] seat-upgrade.png
-- [ ] beat-the-rush.png
-- [ ] kickoff-burgers.png
-- [ ] the-exit-spot.png
+- [ ] quick-chill.png
+- [ ] can-shuffle.png
+- [ ] one-trip.png

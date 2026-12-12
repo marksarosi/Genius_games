@@ -1,6 +1,6 @@
 # Games
 
-Build order: Cooler Tetris, Seat Upgrade, Beat the Rush. Then Kickoff Burgers and The Exit Spot.
+Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Can Shuffle, One Trip. Weeks 3 to 5 put the can at the center.
 
 ---
 
@@ -34,7 +34,38 @@ Build order: Cooler Tetris, Seat Upgrade, Beat the Rush. Then Kickoff Burgers an
 
 ---
 
-## 3. Beat the Rush
+## 3. Quick Chill
+**End card:** Ice, water, salt. Spin the can. Cold in two minutes.
+
+**Play:** Kickoff clock in the corner. A tub of ice and the crew's warm cans. Tap to shake salt in. Circle your thumb to spin the can in the ice water. Its frost meter fills while it spins. Slow down and it warms back up. Drop the next warm can in. Keep them all spinning.
+**Win:** Every can frosted at kickoff.
+**Lose:** A warm can at kickoff.
+
+---
+
+## 4. Can Shuffle
+**End card:** Writing your name on your can.
+
+**Play:** A party table full of the same can. You set yours down. The crew's hands slide cans around, swap them, pick them up, put them back. Tap yours.
+Round 1 and 2: hard on purpose. Round 3: a marker on the table. Tap it, your name goes on your can, and the shuffle can't fool you anymore.
+**Win:** Your can, three rounds in a row.
+**Lose:** You grab someone else's.
+
+---
+
+## 5. One Trip
+**End card:** One trip to the fridge for the whole crew.
+
+**Play:** Commercial break clock. At the fridge, tap to stack cans in your arms. More cans, more wobble. Then the walk back: drag to keep the stack level past the dog, the doorway and the toy on the floor. Hand them out at the couch.
+**Win:** Back before the break ends, every can still in your arms.
+**Lose:** The game's back on and you're still in the kitchen.
+
+---
+
+## Shelved
+Swapped out for the can games. Specs kept in case they come back.
+
+### Beat the Rush
 **End card:** Going at the two minute warning, not halftime.
 
 **Play:** Seat view with scoreboard showing down, distance and clock. Situations change: TV timeout, third and long, two minute warning, red zone. Tap GO at the right moment. Then get through the line and back.
@@ -45,7 +76,7 @@ Build order: Cooler Tetris, Seat Upgrade, Beat the Rush. Then Kickoff Burgers an
 
 ---
 
-## 4. Kickoff Burgers
+### Kickoff Burgers
 **End card:** Timing the grill so the food hits the plate at kickoff.
 
 **Play:** Burgers, dogs and corn cook at different speeds. Kickoff clock in the corner. Pull each item at the right second.
@@ -54,7 +85,7 @@ Build order: Cooler Tetris, Seat Upgrade, Beat the Rush. Then Kickoff Burgers an
 
 ---
 
-## 5. The Exit Spot
+### The Exit Spot
 **End card:** Parking nose out by the exit before the tailgate starts.
 
 **Play:**
