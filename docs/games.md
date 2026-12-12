@@ -1,6 +1,6 @@
 # Games
 
-Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Can Shuffle, One Trip. Weeks 3 to 5 put the can at the center.
+Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Wind Break, Fridge Stack. Weeks 3 to 5 put the can at the center. Some games are dead simple on purpose.
 
 ---
 
@@ -43,7 +43,28 @@ Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Can Shuf
 
 ---
 
-## 4. Can Shuffle
+## 4. Wind Break
+**End card:** Stacking cases into a wall so the grill stays lit.
+
+**Play:** Dead simple. A windy tailgate, the grill flame flickering. A case of Bud Light slides back and forth above the stack. Tap to drop it. Whatever hangs over the edge falls off, so the wall gets narrower. The wind picks up as you go. About 30 seconds.
+**Win:** The wall is tall enough and the flame stands straight up.
+**Lose:** You miss the stack, or the wind blows the flame out.
+
+---
+
+## 5. Fridge Stack
+**End card:** Stacking the cans on their sides. Twice as many fit.
+
+**Play:** An open fridge shelf. Cans come in lying on their sides. Drop each one into the gap between two below so the pyramid nests tight. A can that lands on top of another rolls off. Fill the shelf before the crew walks in.
+**Win:** Every can fits and the door shuts.
+**Lose:** Cans left on the counter when the doorbell rings.
+
+---
+
+## Shelved
+Swapped out. Specs kept in case they come back.
+
+### Can Shuffle
 **End card:** Writing your name on your can.
 
 **Play:** A party table full of the same can. You set yours down. The crew's hands slide cans around, swap them, pick them up, put them back. Tap yours.
@@ -53,7 +74,7 @@ Round 1 and 2: hard on purpose. Round 3: a marker on the table. Tap it, your nam
 
 ---
 
-## 5. One Trip
+### One Trip
 **End card:** One trip to the fridge for the whole crew.
 
 **Play:** Commercial break clock. At the fridge, tap to stack cans in your arms. More cans, more wobble. Then the walk back: drag to keep the stack level past the dog, the doorway and the toy on the floor. Hand them out at the couch.
@@ -61,9 +82,6 @@ Round 1 and 2: hard on purpose. Round 3: a marker on the table. Tap it, your nam
 **Lose:** The game's back on and you're still in the kitchen.
 
 ---
-
-## Shelved
-Swapped out for the can games. Specs kept in case they come back.
 
 ### Beat the Rush
 **End card:** Going at the two minute warning, not halftime.

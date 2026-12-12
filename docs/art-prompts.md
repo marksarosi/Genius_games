@@ -196,50 +196,45 @@ Attach `assets/seat-upgrade/raw/player.png` to every prompt he's in, and `raw/fa
 
 ---
 
-## Can Shuffle
+## Wind Break
 
-**table-bg.png**
+**tailgate-bg.png**
 ```
-[background style] Top-down view of a party table in a living room on gameday, a TV glow at the top edge, chip bowl and dip in the corners, empty space in the middle for cans.
-```
-
-**hands.png**
-```
-[sprite style] A horizontal strip of 6 cartoon hands seen from above, different sleeves (team jersey, hoodie, flannel, bracelet), each one reaching down with an open grip, ready to slide a can.
+[background style] Side view of a stadium parking lot tailgate at night, wind blowing: a flag snapping, a paper plate tumbling, tents leaning. Flat asphalt at the bottom with empty space on the left for a grill and a stack of cases.
 ```
 
-**marker.png**
+**case.png**
 ```
-[sprite style] A black permanent marker, cap off, lying at an angle.
+[sprite style] One closed Bud Light case box seen straight from the side, wide and flat, blue with white logo.
 ```
 
-**win-shuffle.png**
+**grill.png**
 ```
-[sprite style] A hand holding up a Bud Light can with a name scribbled on it in black marker as a squiggle (no readable letters), the crew around the table laughing.
+[sprite style] A horizontal strip of 4 frames of the same small charcoal grill from the side: flame standing tall and straight, flame flickering, flame bent hard sideways by wind, flame out with a puff of smoke. Same size and position in every frame.
+```
+
+**win-wind.png**
+```
+[sprite style] A tall wall of stacked Bud Light cases at a windy tailgate, a grill behind it with a tall steady flame and burgers sizzling, the crew high fiving.
 ```
 
 ---
 
-## One Trip
+## Fridge Stack
 
-**kitchen-bg.png**
+**fridge-bg.png**
 ```
-[background style, but wide landscape 3:1] Side view of a hallway from an open fridge on the left to a living room couch and glowing TV on the right, a doorway in the middle, wood floor, gameday decorations.
-```
-
-**carrier.png**
-```
-[sprite style] A horizontal strip of 6 frames: the football fan from the attached image walking sideways, arms stacked full of Bud Light cans up to his chin, leaning back to balance.
+[background style] Straight-on view into an open fridge with one empty shelf in the middle and its light glowing, condiments in the door, a kitchen at night around it.
 ```
 
-**obstacles.png**
+**can-side.png**
 ```
-[sprite style] Three separate sprites in a row: a happy golden retriever lying across the floor, a kid's toy truck, a door frame seen from the side.
+[sprite style] One Bud Light can lying on its side, seen straight on from the end so it reads as a circle with the top rim and tab showing, plus one frame of it seen from the side. Two frames in a row.
 ```
 
-**win-trip.png**
+**win-fridge.png**
 ```
-[sprite style] The football fan handing out cans to the crew on the couch, all of them reaching up, the TV showing a blank green field.
+[sprite style] An open fridge packed with a neat pyramid of Bud Light cans on their sides, filling the shelf edge to edge, the fridge light glowing.
 ```
 
 ---
@@ -263,11 +258,11 @@ Every game gets a home screen. The front doors page (`games/`) lets you swipe th
 **quick-chill.png**
 > Title: QUICK CHILL. Hero scene: a metal tub of ice at a night tailgate, one Bud Light can spinning in the ice water with frost spreading up it and cold mist rising, a salt canister tipped beside it, the stadium glowing behind. Button: TAP TO CHILL.
 
-**can-shuffle.png**
-> Title: CAN SHUFFLE. Hero scene: a party table seen from above at an angle, a crowd of identical Bud Light cans, several hands mid-shuffle, one can glowing with a scribbled name on it in black marker (a squiggle, no readable letters), a marker beside it. Button: TAP TO SHUFFLE.
+**wind-break.png**
+> Title: WIND BREAK. Hero scene: a windy night tailgate, flags snapping and a paper plate flying, a grill with a flame bent sideways, and a wall of stacked Bud Light cases half built beside it with one more case hovering above. Button: TAP TO STACK.
 
-**one-trip.png**
-> Title: ONE TRIP. Hero scene: a football fan walking out of the kitchen with an armful of Bud Light cans stacked to his chin, the fridge door open behind him, a dog lying in his path, the crew on the couch waving in the glow of the TV. Button: TAP TO CARRY.
+**fridge-stack.png**
+> Title: FRIDGE STACK. Hero scene: an open fridge glowing in a dark kitchen, a neat pyramid of Bud Light cans on their sides filling a shelf, one more can floating above the gap at the top, a doorbell light by the front door in the background. Button: TAP TO STACK.
 
 
 ## CAN GAMES screen

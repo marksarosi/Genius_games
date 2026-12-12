@@ -52,22 +52,21 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [ ] salt.png
 - [ ] win-chill.png
 
-## can-shuffle/
-- [ ] table-bg.png
-- [ ] hands.png
-- [ ] marker.png
-- [ ] win-shuffle.png
+## wind-break/
+- [ ] tailgate-bg.png
+- [ ] case.png
+- [ ] grill.png (flame strip: tall, flicker, bent, out)
+- [ ] win-wind.png
 
-## one-trip/
-- [ ] kitchen-bg.png
-- [ ] carrier.png (walk strip, arms full)
-- [ ] obstacles.png (dog, doorway, toy)
-- [ ] win-trip.png
+## fridge-stack/
+- [ ] fridge-bg.png
+- [ ] can-side.png
+- [ ] win-fridge.png
 
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
 - [x] kick-the-can.png (Kick the Can's title screen)
 - [x] seat-upgrade.png
 - [ ] quick-chill.png
-- [ ] can-shuffle.png
-- [ ] one-trip.png
+- [ ] wind-break.png
+- [ ] fridge-stack.png
