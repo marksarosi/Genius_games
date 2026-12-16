@@ -22,12 +22,12 @@ const CREW = [   // where each friend is, what they're on, and how they move
   { id: 'fence', x: 1.4, y: 12.2, sit: false, shirt: '#1f8a2a', pants: '#3a3f55', hair: '#111', skin: 4, pace: [.8, 2.6, .55], far: true },
   { id: 'picnic1', x: -2.8, y: 4.95, sit: true, shirt: '#fcf7ed', pants: '#3a3f55', hair: '#5a3218', skin: 1, seat: 'table' },
   { id: 'picnic2', x: -1.95, y: 4.95, sit: true, shirt: '#1f8a2a', pants: '#20306a', hair: '#111', skin: 2, seat: 'table' },
-  { id: 'hammock', x: 4.0, y: 11, lie: true, shirt: '#0b2aa8', pants: '#3a3f55', hair: '#e2b04a', skin: 3 },
+  { id: 'hammock', x: 4.5, y: 11.2, lie: true, shirt: '#0b2aa8', pants: '#3a3f55', hair: '#e2b04a', skin: 3 },
   { id: 'neighbor', x: -4.4, y: 13.45, over: true, far: true, shirt: '#c4cbd8', pants: '#3a3f55', hair: '#8a8a8a', skin: 0 },   // leaning over the fence from next door
 ];
 const TABLE = { x: -2.35, y: 4.7 };   // the picnic table, in front of the two on its bench
 const SPRINK = { x: 1.3, y: 2.6, r: 2.8, top: 2.3 };   // the sprinkler: its jet sweeps back and forth, this far and this high
-const BALL = { a: -3.3, b: 2.9, y: 8.6, fly: 1.5, hold: .9, top: 3.4 };   // two of the crew throwing a football across the lawn, start to end, and how long each part takes
+const BALL = { a: -3.3, b: 2.6, y: 8.6, fly: 1.5, hold: .9, top: 3.4 };   // two of the crew throwing a football across the lawn, start to end, and how long each part takes
 const FLAG = { x: 5.2, h: 3.1 };   // the flag on the fence that shows the wind
 const SAYS = { chair: 'THE CHAIR', couch1: 'THE COUCH', couch2: 'THE COUCH', grill: 'THE GRILL', fence: 'THE FENCE', picnic1: 'THE PICNIC TABLE', picnic2: 'THE PICNIC TABLE', hammock: 'THE HAMMOCK', neighbor: 'THE NEIGHBOR' };
 
@@ -35,7 +35,7 @@ const SAYS = { chair: 'THE CHAIR', couch1: 'THE COUCH', couch2: 'THE COUCH', gri
 const ART = '../../assets/can-toss/', SHARED = '../../assets/shared/', P = {};
 const WORDS = ['caught', 'bank', 'downtown', 'grass', 'dog', 'fence', 'already', 'wide', 'football'];   // call-out lettering, cut from raw/words.png by tools/toss_art.py. Type until then
 const PROPS = ['couch', 'chair', 'grill', 'cooler', 'cooler-open', 'tv', 'table', 'sprinkler', 'football'];
-const MORE = ['crowd-thrower-0', 'crowd-thrower-1', 'crowd-receiver-0', 'crowd-receiver-1', 'flag-0', 'flag-1', 'flag-2', 'smoke-0', 'smoke-1', 'smoke-2', 'spray-0', 'spray-1', 'spray-2'];
+const MORE = ['crowd-thrower-0', 'crowd-thrower-1', 'crowd-thrower-2', 'crowd-receiver-0', 'crowd-receiver-1', 'flag-0', 'flag-1', 'flag-2', 'smoke-0', 'smoke-1', 'smoke-2', 'spray-0', 'spray-1', 'spray-2'];
 const BG = { foot: 596, patio: 1664 };   // in backyard-bg.png: the row where the fence meets the grass, and where the patio starts
 function key(im) {   // flat magenta (#FF00FF) becomes see-through
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
@@ -116,7 +116,7 @@ function land(kind) {   // the can's toss is over, one way or another
   const c = G.can; G.can = null; G.ready = .7;
   if (kind !== 'catch') { sfx.thud(); navigator.vibrate?.(8); }
   if (kind === 'catch' && waiting().length) {   // after each catch the wind changes. The flag on the fence shows it
-    const w = Math.round(rnd(.4, 1.9) * 10) / 10 * (Math.random() < .5 ? -1 : 1); G.wind = w;
+    const right = Math.random() < .5, w = Math.round(rnd(.4, right ? 1.2 : 1.9) * 10) / 10 * (right ? 1 : -1); G.wind = w;   // a stronger push to the right would carry every can past the neighbor
     say(`${Math.abs(w) < 1.2 ? 'A breeze' : 'Wind'} blowing ${w < 0 ? 'left' : 'right'}.`);
   }
   if (!waiting().length) { G.phase = 'won'; G.pt = 0; sfx.win(); say("Everybody's got one. Nobody got up."); return; }
@@ -334,13 +334,13 @@ function crowdStandin(x, y, shirt, sk, arms, face) {   // one of the football cr
   else { b(-5.5, -18, 1.5, 7, sk); b(4, -18, 1.5, 7, sk); }
 }
 function crowd() {   // two of the crew throwing a football across the lawn. The ball is in the way of long tosses
-  const ball = football(), tf = ball.out && ball.k < .25 ? 1 : 0, rf = (!ball.fly && ball.k === 1) || (ball.back && ball.k > .75) || (ball.out && ball.k > .8) ? 1 : 0;
+  const ball = football(), tf = ball.out && ball.k < .25 ? 1 : !ball.fly && ball.k === 0 ? 0 : 2, rf = !ball.fly && ball.k === 1 ? 1 : 0;   // in the art, thrower-0 and receiver-1 are holding the ball
   const one = (name, n, x, sh, sk, arms, face) => { const im = P[`crowd-${name}-${n}`]; if (im) { shadow(x, BALL.y, .4, .3); stand(im, x, BALL.y, 2.2 * im.width / im.height); } else crowdStandin(x, BALL.y, sh, sk, arms, face); };
   one('thrower', tf, BALL.a, '#1238e8', SKIN[2], tf ? 'throw' : ball.back && ball.k < .3 ? 'up' : 'down', 1);
   one('receiver', rf, BALL.b, '#fcf7ed', SKIN[3], rf ? 'up' : 'down', -1);
 }
 function footballBall() {
-  const ball = football(); if (!ball.fly && ball.k > 0 && ball.k < 1) return;
+  const ball = football(); if (!ball.fly && P[ball.k ? 'crowd-receiver-1' : 'crowd-thrower-0']) return;   // it's in the picture of whoever has it
   const p = to(ball.x, ball.y, ball.fly ? ball.z : 2.05), r = Math.max(3 * u, .3 * p.s);
   if (ball.fly) shadow(ball.x, ball.y, .12, .3);
   g.save(); g.translate(p.x, p.y); g.rotate(reduce ? .4 : G.t * (ball.out ? 3 : 9));
