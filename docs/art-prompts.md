@@ -270,6 +270,34 @@ The game runs on drawn stand-ins: the crew, the couch, the grill, the yard. It a
 - Nobody is drinking. Cans are held or in the air, never at a mouth.
 - The button matches the Kick the Can button: same yellow, same height.
 
+### In play: the yard, the crew, the props
+
+These replace the drawn stand-ins. Any that are missing fall back to the stand-in, so they can go in one at a time.
+
+**How to run these**
+- A new ChatGPT chat. Attach the **BEER ME home screen** (`assets/can-toss/raw/home.png`) and the **Kick the Can title screen** to every message. The crew are the same people as on the home screen.
+- Save into `assets/can-toss/raw/` with the names below, then run `python3 tools/toss_art.py`.
+
+**yard.png** (the background. Also attach a flat color layout guide: navy sky, brown fence, striped lawn, grey patio)
+> Make the empty in-game background for this phone game, in the exact style of the attached home screen: high-detail 16-bit pixel art, chunky visible pixels, the same backyard at night. The flat color picture is a layout guide: keep its exact proportions and keep the edges at the same heights. Navy = night sky with a few stars, dark trees and rooftops, a soft stadium glow on the horizon, and warm string lights strung across. Brown = a low wooden fence running straight across the full width. Green = one big open lawn, mowed in straight horizontal stripes of light and dark green that get wider toward the viewer. Grey = a strip of dark blue-grey stone patio along the bottom. Seen from a high deck, looking down the yard. The lawn must be completely empty: no people, no furniture, no TV, no grill, no cooler, no cans, no house in front of the fence. No text. Tall portrait, 9:19.5, full-bleed.
+
+**crew-sit.png** (transparent)
+> Sprite sheet, transparent background, exact style of the attached home screen: high-detail 16-bit pixel art, chunky visible pixels, dark outlines. 3 adult friends, one per row, 3 rows. 2 poses per row, side by side, same size, lots of empty space between everything. All are in a seated position facing the viewer, knees bent, feet flat, but with NO chair, NO couch and nothing under or behind them: the game draws the seat. Left pose: waiting for a can, both arms straight up, hands open and empty, excited. Right pose: just caught one, one arm straight up holding up a blue Bud Light can, the other fist pumped at the chest, big smile. Row 1: a big guy in his 40s with a brown beard, royal blue hoodie, grey shorts, white sneakers. Row 2: the man from the couch on the home screen, blue number 17 jersey, blue cap, tan pants. Row 3: the woman from the couch on the home screen, curly dark hair up, white number 88 jersey, jeans. Full bodies, nothing cropped. Nobody is drinking. No logos, no other text.
+
+**crew-stand.png** (transparent)
+> Same style and rules as the last sheet. Sprite sheet, transparent background. 2 adult friends, one per row, 2 rows. 2 poses per row, side by side, same size, lots of empty space between everything. Both are standing, facing the viewer, full body head to toe. Left pose: both arms straight up, hands open and empty, excited. Right pose: one arm straight up holding up a blue Bud Light can, the other fist pumped at the chest, big smile. Row 1: the grill guy from the home screen, white and blue cap, beard, grey hoodie, navy apron, shorts. Row 2: a tall woman in her 30s, long braids, silver and blue varsity jacket, dark jeans, white sneakers. Nothing cropped. Nobody is drinking. No logos, no text.
+
+**props.png** (transparent)
+> Sprite sheet, transparent background, exact style of the attached home screen. 6 objects in a grid, 2 columns and 3 rows, seen from the front and slightly above, lots of empty space between them, no people, no ground, no shadows. Row 1 left: the blue couch from the home screen, empty. Row 1 right: the blue and white webbed lawn chair, empty, front view. Row 2 left: the round charcoal grill with burgers on it, no smoke. Row 2 right: the blue Bud Light cooler with a white lid, closed. Row 3 left: the same blue cooler with no lid, open at the top, full of ice, no cans, front view. Row 3 right: a big flat TV on two thin legs, front view, the screen a flat plain black rectangle. No text apart from the Bud Light logo on the two coolers.
+
+**dog.png** (transparent)
+> Sprite sheet, transparent background, same style. One golden retriever with a blue bandana, running to the right, side view, nothing in its mouth. 2 frames side by side in one row, same size, lots of empty space between them: 1. running, legs stretched out. 2. running, legs gathered under. Full body, nothing cropped. No ground, no shadow, no text.
+
+ChatGPT won't draw a dog with a beer can in its mouth. The game puts the stolen can there itself.
+
+**hand.png** (transparent)
+> One sprite, transparent background, same style. First person view: your own right hand and forearm, reaching in from the bottom right corner, holding an upright blue Bud Light can in the fist, label facing the viewer, fingers wrapped round the can from the right. Royal blue hoodie sleeve with two white stripes. The forearm runs diagonally down to the bottom right corner and is cut off by the edge of the picture. Nothing else. No text apart from the can label.
+
 ## Front doors
 
 Every game gets a home screen. The front doors page (`games/`) lets you swipe through them and tap one to play. Kick the Can's title screen and the Cooler Tetris home screen set the pattern: the Bud Light + NFL presents lockup at the top, the game's title lockup, one hero scene that shows the act of genius about to happen, and a big yellow button with the verb.

@@ -26,6 +26,8 @@ const SAYS = { chair: 'THE CHAIR', couch1: 'THE COUCH', couch2: 'THE COUCH', gri
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/can-toss/', SHARED = '../../assets/shared/', P = {};
 const WORDS = ['caught', 'bank', 'downtown', 'grass', 'dog', 'fence', 'already', 'wide'];   // call-out lettering, cut from raw/words.png by tools/toss_art.py. Type until then
+const PROPS = ['couch', 'chair', 'grill', 'cooler', 'cooler-open', 'tv'];
+const BG = { foot: 596, patio: 1664 };   // in backyard-bg.png: the row where the fence meets the grass, and where the patio starts
 function key(im) {   // flat magenta (#FF00FF) becomes see-through
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
   try { const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4) if (p[i] > 200 && p[i + 1] < 90 && p[i + 2] > 200) p[i + 3] = 0; x.putImageData(d, 0, 0); } catch {}
@@ -33,10 +35,13 @@ function key(im) {   // flat magenta (#FF00FF) becomes see-through
 }
 const img = (n, src) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = key(i); r(); }; i.onerror = r; i.src = src; });
 const load = () => Promise.all([
-  ...['can', 'logo', 'backyard-bg', ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
+  ...['can', 'logo', 'backyard-bg', 'hand', 'dog-0', 'dog-1', ...PROPS.map(p => 'prop-' + p), ...CREW.flatMap(c => ['crew-' + c.id + '-wait', 'crew-' + c.id + '-got']), ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
   img('endcard-bg', SHARED + 'endcard-bg.png'),
   ...(BR.NFL ? [img('lockup', BR.lockup), img('shield', BR.shield)] : []),
 ]).then(() => document.fonts.ready);
+function stand(im, x, y, wide, hop = 0, squash = 1) {   // a sprite standing on the grass, so many meters wide. Returns its box on screen
+  const s = to(x, y, 0), w = wide * s.s, h = w * im.height / im.width * squash; draw(im, s.x - w / 2, s.y - h - hop * s.s, w, h); return { x: s.x - w / 2, y: s.y - h - hop * s.s, w, h };
+}
 const draw = (im, x, y, w, h) => { g.imageSmoothingEnabled = true; g.drawImage(im, x, y, w, h); };
 
 /* ---- the screen: a tall column, 180 units wide. The yard is drawn in perspective from just behind your chair ---- */
@@ -170,7 +175,14 @@ const at = (sx, sy, s) => { Q = Math.max(1, s * .075); OX = sx; OY = sy; };
 const b = (x, y, w, h, col) => R(OX + x * Q, OY + y * Q, w * Q, h * Q, col);
 
 function yard() {
-  if (P['backyard-bg']) { const im = P['backyard-bg'], s = Math.max(W / im.width, H / im.height); draw(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); return; }
+  const bg = P['backyard-bg'];
+  if (bg) {   // in three slices, so the fence and the patio land where the game thinks they are on any phone. Only the grass stretches
+    const s = W / bg.width, fy = Math.round(gy(FENCE) * u), py = Math.round(gy(-.15) * u), k = Math.max(s, fy / BG.foot), w = W / k;
+    g.imageSmoothingEnabled = true;
+    g.drawImage(bg, (bg.width - w) / 2, BG.foot - fy / k, w, fy / k, 0, 0, W, fy);
+    g.drawImage(bg, 0, BG.foot, bg.width, BG.patio - BG.foot, 0, fy, W, py - fy);
+    g.drawImage(bg, 0, BG.patio, bg.width, bg.height - BG.patio, 0, py, W, Math.max(H - py, (bg.height - BG.patio) * s)); return;
+  }
   const fy = gy(FENCE) * u, top = fy - 1.5 * sc(FENCE) * u;
   const sky = g.createLinearGradient(0, 0, 0, fy); sky.addColorStop(0, '#000530'); sky.addColorStop(1, '#0a1a6a'); g.fillStyle = sky; g.fillRect(0, 0, W, fy);
   for (let i = 0; i < 26; i++) { const x = (i * 53 % 180) * u, y = (i * 29 % Math.max(20, gy(FENCE) - 40)) * u; if ((G.t * .7 + i) % 4 > .4) R(x, y, u, u, i % 3 ? '#7f8fd8' : WHITE); }
@@ -193,8 +205,9 @@ function yard() {
 }
 function tv() {   // the TV on the fence, showing the game
   const x = -1.2, y = FENCE - .05, a = to(x - 1.6, y, 3.3), z = to(x + 1.6, y, 1.4), w = z.x - a.x, h = z.y - a.y;
-  R(a.x - 2 * u, z.y, 2 * u, gy(y) * u - z.y, '#3a3f55'); R(z.x, z.y, 2 * u, gy(y) * u - z.y, '#3a3f55');   // the stand
-  R(a.x - 2 * u, a.y - 2 * u, w + 4 * u, h + 4 * u, '#05070f');
+  if (P['prop-tv']) { const im = P['prop-tv'], fw = w / .9, fh = h / .74; draw(im, a.x - fw * .05, a.y - fh * .055, fw, fh); }   // the frame. The screen is drawn over its black part
+  else { R(a.x - 2 * u, z.y, 2 * u, gy(y) * u - z.y, '#3a3f55'); R(z.x, z.y, 2 * u, gy(y) * u - z.y, '#3a3f55');   // the stand
+  R(a.x - 2 * u, a.y - 2 * u, w + 4 * u, h + 4 * u, '#05070f'); }
   g.save(); g.beginPath(); g.rect(a.x, a.y, w, h); g.clip();
   const won = G.phase === 'won' && G.pt > .4;
   R(a.x, a.y, w, h, won && !reduce && (G.pt * 4 | 0) % 2 ? '#2f9b3a' : '#24872f');
@@ -204,7 +217,7 @@ function tv() {   // the TV on the fence, showing the game
   R(a.x, a.y + h - 5 * u, w, 5 * u, NAVY);   // the score bug
   if (P.shield) { const sh = 4.4 * u; draw(P.shield, a.x + u, a.y + h - 4.8 * u, sh * P.shield.width / P.shield.height, sh); }
   text('4TH  2:00', a.x + w * .62, a.y + h - 2.4 * u, 3.4, { shadow: false });
-  if (won) text('TOUCHDOWN', a.x + w / 2, a.y + h * .4, 5, { col: YEL });
+  if (won) text('TOUCHDOWN', a.x + w / 2, a.y + h * .4, 5, { col: YEL, max: w * .9 });
   g.restore();
   g.fillStyle = 'rgba(120,200,255,.12)'; g.fillRect(a.x - 8 * u, a.y - 6 * u, w + 16 * u, h + 18 * u);   // its glow
 }
@@ -216,6 +229,14 @@ function canIcon(cx, by, hgt, rot = 0) {   // a Bud Light can, standing on a poi
   g.restore();
 }
 function friend(f) {
+  const pic = P[`crew-${f.id}-${f.has ? 'got' : 'wait'}`], base = P[`crew-${f.id}-wait`];
+  if (pic && base) {
+    shadow(f.x, f.y, .45); if (f.seat === 'chair' && P['prop-chair']) stand(P['prop-chair'], f.x, f.y + .05, 1.4);
+    const m = (f.sit ? 1.95 : 2.2) / base.height, hop = reduce ? 0 : f.has ? Math.abs(Math.sin(f.t * 6)) * (f.t < 1.2 ? .16 : 0) : Math.abs(Math.sin(G.t * 4.5 + f.ph)) * (f.sit ? .03 : .06);   // meters per art pixel, the same for both poses
+    const o = stand(pic, f.x + (f.bonk > 0 && !reduce ? Math.sin(f.bonk * 50) * .05 : 0), f.y, pic.width * m, hop);
+    if (!f.has && G.phase === 'play' && (reduce || (G.t * 2 + f.ph) % 1.4 < 1)) { at(o.x + o.w / 2, o.y, Math.max(to(f.x, f.y, 0).s, 18 * u)); const y = -2 + (reduce ? 0 : Math.sin(G.t * 4 + f.ph)); b(-3.5, y - 1, 7, 3, INK); b(-2.5, y + 1, 5, 2, INK); b(-1.5, y + 3, 3, 1, INK); b(-2.5, y, 5, 1, YEL); b(-1.5, y + 1, 3, 1, YEL); b(-.5, y + 2, 1, 1, YEL); }
+    return;
+  }
   const s = to(f.x, f.y, 0); at(s.x, s.y, s.s); const sk = SKIN[f.skin], wave = reduce ? 0 : Math.sin(G.t * 9 + f.ph) * 1.2;
   shadow(f.x, f.y, .45);
   if (f.seat === 'chair') { b(-5, -17, 10, 11, '#0b2aa8'); b(-5, -17, 10, 1, '#5a7bff'); b(-6, -9, 1, 9, SILVER); b(5, -9, 1, 9, SILVER); b(-5, -8, 10, 2, '#0b2aa8'); }   // lawn chair
@@ -243,30 +264,37 @@ function friend(f) {
 }
 function couch() {
   const s = to(-.9, 7.75, 0); at(s.x, s.y, s.s); shadow(-.9, 7.7, 1.2, .3);
+  if (P['prop-couch']) { stand(P['prop-couch'], -.9, 7.7, 2.7); return; }
   b(-17, -16, 34, 10, '#0620b4'); b(-17, -16, 34, 1.5, '#2a4ae8'); b(-19, -11, 4, 11, '#04127a'); b(15, -11, 4, 11, '#04127a');
   b(-15, -7, 30, 5, '#0b2aa8'); b(-15, -7, 30, 1, '#3a5af8'); b(-17, -1, 2, 1, '#111'); b(15, -1, 2, 1, '#111');
 }
 function grill() {
   const x = 1.75, y = 6.5, s = to(x, y, 0); at(s.x, s.y, s.s); shadow(x, y, .4, .3);
-  b(-.5, -9, 1, 9, '#3a3f55'); b(-4, -1, 8, 1, '#3a3f55'); b(-5, -15, 10, 6, '#111a2e'); b(-6, -16, 12, 1.5, '#2a3048'); b(-5, -14, 10, 1, '#3a4058');
+  if (P['prop-grill']) stand(P['prop-grill'], x, y, 1.05); else { b(-.5, -9, 1, 9, '#3a3f55'); b(-4, -1, 8, 1, '#3a3f55'); b(-5, -15, 10, 6, '#111a2e'); b(-6, -16, 12, 1.5, '#2a3048'); b(-5, -14, 10, 1, '#3a4058'); }
   for (let i = 0; i < 4; i++) { const k = reduce ? i * .25 : (G.t * .6 + i * .25) % 1; g.globalAlpha = .45 * (1 - k); b(-2 + Math.sin(k * 6 + i) * 2, -18 - k * 16, 3 + k * 3, 2.5, '#c4cbd8'); } g.globalAlpha = 1;   // smoke
   if (!reduce && (G.t * 8 | 0) % 2) b(-3, -17, 1, 1, '#ff8a3a'); b(2, -17, 1, 1, '#ffb347');
 }
 function bank() {
   const s = to(BANK.x, BANK.y, 0); at(s.x, s.y, s.s); shadow(BANK.x, BANK.y, .55, .35);
-  const hit = G.bankT > 0; b(-6, -7, 12, 7, '#1238e8'); b(-6, -1, 12, 1, '#04127a'); b(-7, -9, 14, 2.5, hit ? YEL : WHITE); b(-7, -9, 14, .8, '#fff'); b(-2, -10, 4, 1, SILVER);
+  const hit = G.bankT > 0;
+  if (P['prop-cooler']) { const o = stand(P['prop-cooler'], BANK.x, BANK.y, 1.12, 0, hit ? .9 : 1); if (hit) { g.strokeStyle = YEL; g.lineWidth = 2 * u; g.beginPath(); g.moveTo(o.x, o.y - 2 * u); g.lineTo(o.x + o.w, o.y - 2 * u); g.stroke(); } return; }
+  b(-6, -7, 12, 7, '#1238e8'); b(-6, -1, 12, 1, '#04127a'); b(-7, -9, 14, 2.5, hit ? YEL : WHITE); b(-7, -9, 14, .8, '#fff'); b(-2, -10, 4, 1, SILVER);
   b(-4, -5, 8, 2, '#fcf7ed');   // the stripe on the side
 }
 function dog() {
   const d = G.dog; if (!d) return; const s = to(d.x, d.y, 0); at(s.x, s.y, s.s); shadow(d.x, d.y, .35, .3);
   const f = d.v > 0 ? 1 : -1, leg = reduce ? 0 : (G.t * 14 | 0) % 2, br = '#b5763a';
+  if (P['dog-0'] && P['dog-1']) {   // one picture, running right. Flipped when it runs left
+    const im = P['dog-' + (reduce ? 0 : (G.t * 7 | 0) % 2)], w = 1.35 * s.s * im.width / P['dog-0'].width, h = w * im.height / im.width;
+    g.save(); g.translate(s.x, s.y); g.scale(f, 1); draw(im, -w / 2, -h, w, h); if (d.got) canIcon(w * .42, -h * .62, .3 * s.s, 1.4); g.restore(); return;
+  }
   b(-4, -6, 8, 3.5, br); b(f > 0 ? 3 : -6, -8.5, 3, 3, br); b(f > 0 ? 5.5 : -7, -7.5, 1.5, 1.5, '#7a4a20'); b(f > 0 ? -5 : 4, -7, 1, 2, br);
   b(-3.5 + leg, -2.5, 1, 2.5, br); b(2 - leg, -2.5, 1, 2.5, br);
   if (d.got) canIcon(s.x + f * 5.5 * Q, s.y - 6 * Q, 3 * Q, f * 1.4);
 }
 function flyingCan() {
   const c = G.can; if (!c) return; shadow(c.x, c.y, .16, .4 + .3 * clamp(1 - c.z / 3, 0, 1));
-  const p = to(c.x, c.y, c.z), h = Math.max(6 * u, .26 * p.s);
+  const p = to(c.x, c.y, c.z), h = Math.max(10 * u, .42 * p.s) + (P.hand ? 15 * u * clamp(1 - c.t / .25, 0, 1) : 0);   // leaves the hand at the size it was held
   canIcon(p.x, p.y + h / 2, h, reduce ? .4 : c.spin);
 }
 function scene() {   // far to near, so nearer things cover farther ones
@@ -287,14 +315,19 @@ function preview() {   // where it's headed: the first part of the arc, in dots
 function you() {   // your hand, low in the middle, holding the next can. Your cooler by your foot
   const cx = 90 * u, cy = (LH - 46) * u;
   const cl = { x: 128 * u, y: (LH - 26) * u, w: 46 * u, h: 22 * u };
+  const ice = P['prop-cooler-open'], n = G.left - (G.can ? 0 : 1);
+  const chest = () => { const w = 54 * u, h = w * ice.height / ice.width, x = 124 * u, y = (LH - 40) * u; draw(ice, x, y, w, h); g.save(); g.beginPath(); g.rect(x, y - 20 * u, w, 20 * u + h * .27); g.clip(); for (let i = 0; i < n && i < 8; i++) canIcon(x + (9 + i * 6) * u, y + h * .4, 13 * u); g.restore(); };   // your cooler, open, with what's left in the ice
+  if (ice) chest(); else {
   R(cl.x, cl.y, cl.w, cl.h, BLUE); R(cl.x - 2 * u, cl.y - 4 * u, cl.w + 4 * u, 5 * u, WHITE); R(cl.x, cl.y + 6 * u, cl.w, 4 * u, WHITE); R(cl.x + cl.w / 2 - 6 * u, cl.y - 5 * u, 12 * u, 2 * u, SILVER);
-  for (let i = 0; i < G.left - (G.can ? 0 : 1) && i < 8; i++) canIcon(cl.x + (5 + i * 6) * u, cl.y - 4 * u, 9 * u);   // what's left, peeking out
+  for (let i = 0; i < G.left - (G.can ? 0 : 1) && i < 8; i++) canIcon(cl.x + (5 + i * 6) * u, cl.y - 4 * u, 9 * u); }   // what's left, peeking out
   if (G.phase !== 'play' || G.can || G.ready > 0 || !G.left) return;
   const a = G.aim, k = a ? clamp(Math.hypot(a.px, a.py) / MAXPULL, 0, 1) : 0, dx = a ? clamp(a.px, -30, 30) * .5 : 0, dy = a ? clamp(a.py, 0, MAXPULL) * .4 : 0;
   const hx = cx + dx * u, hy = cy + dy * u;
+  if (P.hand) { const k = 30 * u / (P.hand.height * .374); draw(P.hand, hx - P.hand.width * .266 * k, hy - P.hand.height * .242 * k, P.hand.width * k, P.hand.height * k); if (ice) chest(); }   // your hand round the can. The can's middle sits on the spot the toss starts from
+  else {
   g.strokeStyle = '#f1b98a'; g.lineWidth = 9 * u; g.lineCap = 'butt'; g.beginPath(); g.moveTo(hx + 4 * u, hy + 4 * u); g.lineTo(cx + 26 * u, H + 4 * u); g.stroke();   // your arm
   g.strokeStyle = BLUE; g.lineWidth = 11 * u; g.beginPath(); g.moveTo(cx + 18 * u, H - 22 * u * 0 + 0); g.lineTo(cx + 30 * u, H + 10 * u); g.stroke();
-  canIcon(hx, hy + 11 * u, 22 * u, a ? -dx * .02 : 0); R(hx - 7 * u, hy + 2 * u, 14 * u, 5 * u, '#f1b98a'); R(hx - 7 * u, hy + 2 * u, 14 * u, u, '#ffd3ad');   // fingers round it
+  canIcon(hx, hy + 11 * u, 22 * u, a ? -dx * .02 : 0); R(hx - 7 * u, hy + 2 * u, 14 * u, 5 * u, '#f1b98a'); R(hx - 7 * u, hy + 2 * u, 14 * u, u, '#ffd3ad'); }   // fingers round it
   if (a) { R(70 * u, (LH - 9) * u, 40 * u, 3 * u, INK); R(70 * u, (LH - 9) * u, 40 * k * u, 3 * u, k > .95 ? WHITE : YEL); }   // how hard
   else if (!G.score && G.left === CANS && (reduce || G.t % 1.2 < .8)) text('PULL BACK. LET GO.', 90 * u, (LH - 74) * u, 6.5, { col: YEL });
 }
