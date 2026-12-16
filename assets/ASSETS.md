@@ -77,6 +77,11 @@ Raw files go in `raw/`. `python3 tools/toss_art.py` trims and cuts them.
 - [x] raw/dog.png (dog-0.png, dog-1.png)
 - [x] dog-can-*.png (the dog with the stolen can, made by tools/toss_dog.py)
 - [x] raw/hand.png (your hand and the can)
+- [ ] crew-picnic1, crew-picnic2, crew-hammock, crew-neighbor (-wait and -got each)
+- [ ] crowd-thrower-0/1, crowd-receiver-0/1, prop-football
+- [ ] prop-table, prop-sprinkler
+- [ ] flag-0, flag-1, flag-2
+- [ ] smoke-0/1/2, spray-0/1/2
 - [ ] music.mp3
 
 ## hub/

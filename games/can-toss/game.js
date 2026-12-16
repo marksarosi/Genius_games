@@ -8,7 +8,7 @@ const BR = window.BRAND || { NFL: false };
 
 /* ---- how it plays ---- */
 const ACT = 'KEEPING THE COOLER AT YOUR FEET AND TOSSING THE CREW A CAN, SO NOBODY GETS UP AND NOBODY MISSES A PLAY.';
-const CANS = 7;   // in the cooler. Five friends, two spares
+const CANS = 12;   // in the cooler. Nine friends, three spares
 const GRAV = 9.8;
 const POINTS = { catch: 100, clean: 50, bank: 150, downtown: 100, moving: 50 };
 /* the backyard, in meters. x across, y away from you, z up. You sit at y 0 with the cooler at your feet. The fence and the TV are at the back */
@@ -19,14 +19,23 @@ const CREW = [   // where each friend is, what they're on, and how they move
   { id: 'couch1', x: -1.35, y: 7.6, sit: true, shirt: '#fcf7ed', pants: '#20306a', hair: '#e2b04a', skin: 3, seat: 'couch' },
   { id: 'couch2', x: -.45, y: 7.6, sit: true, shirt: '#0b2aa8', pants: '#3a3f55', hair: '#111', skin: 2 },
   { id: 'grill', x: 1.05, y: 6.1, sit: false, shirt: '#c4cbd8', pants: '#20306a', hair: '#5a3218', skin: 1, pace: [.55, 1.25, .45] },
-  { id: 'fence', x: 1.4, y: 12.2, sit: false, shirt: '#1f8a2a', pants: '#3a3f55', hair: '#111', skin: 4, pace: [1.1, 3.2, .55] },
+  { id: 'fence', x: 1.4, y: 12.2, sit: false, shirt: '#1f8a2a', pants: '#3a3f55', hair: '#111', skin: 4, pace: [.8, 2.6, .55], far: true },
+  { id: 'picnic1', x: -2.8, y: 4.95, sit: true, shirt: '#fcf7ed', pants: '#3a3f55', hair: '#5a3218', skin: 1, seat: 'table' },
+  { id: 'picnic2', x: -1.95, y: 4.95, sit: true, shirt: '#1f8a2a', pants: '#20306a', hair: '#111', skin: 2, seat: 'table' },
+  { id: 'hammock', x: 4.0, y: 11, lie: true, shirt: '#0b2aa8', pants: '#3a3f55', hair: '#e2b04a', skin: 3 },
+  { id: 'neighbor', x: -4.4, y: 13.45, over: true, far: true, shirt: '#c4cbd8', pants: '#3a3f55', hair: '#8a8a8a', skin: 0 },   // leaning over the fence from next door
 ];
-const SAYS = { chair: 'THE CHAIR', couch1: 'THE COUCH', couch2: 'THE COUCH', grill: 'THE GRILL', fence: 'THE FENCE' };
+const TABLE = { x: -2.35, y: 4.7 };   // the picnic table, in front of the two on its bench
+const SPRINK = { x: 1.3, y: 2.6, r: 2.8, top: 2.3 };   // the sprinkler: its jet sweeps back and forth, this far and this high
+const BALL = { a: -3.3, b: 2.9, y: 8.6, fly: 1.5, hold: .9, top: 3.4 };   // two of the crew throwing a football across the lawn, start to end, and how long each part takes
+const FLAG = { x: 5.2, h: 3.1 };   // the flag on the fence that shows the wind
+const SAYS = { chair: 'THE CHAIR', couch1: 'THE COUCH', couch2: 'THE COUCH', grill: 'THE GRILL', fence: 'THE FENCE', picnic1: 'THE PICNIC TABLE', picnic2: 'THE PICNIC TABLE', hammock: 'THE HAMMOCK', neighbor: 'THE NEIGHBOR' };
 
 /* ---- pictures: real art if it's there, a drawn stand-in if it isn't ---- */
 const ART = '../../assets/can-toss/', SHARED = '../../assets/shared/', P = {};
-const WORDS = ['caught', 'bank', 'downtown', 'grass', 'dog', 'fence', 'already', 'wide'];   // call-out lettering, cut from raw/words.png by tools/toss_art.py. Type until then
-const PROPS = ['couch', 'chair', 'grill', 'cooler', 'cooler-open', 'tv'];
+const WORDS = ['caught', 'bank', 'downtown', 'grass', 'dog', 'fence', 'already', 'wide', 'football'];   // call-out lettering, cut from raw/words.png by tools/toss_art.py. Type until then
+const PROPS = ['couch', 'chair', 'grill', 'cooler', 'cooler-open', 'tv', 'table', 'sprinkler', 'football'];
+const MORE = ['crowd-thrower-0', 'crowd-thrower-1', 'crowd-receiver-0', 'crowd-receiver-1', 'flag-0', 'flag-1', 'flag-2', 'smoke-0', 'smoke-1', 'smoke-2', 'spray-0', 'spray-1', 'spray-2'];
 const BG = { foot: 596, patio: 1664 };   // in backyard-bg.png: the row where the fence meets the grass, and where the patio starts
 function key(im) {   // flat magenta (#FF00FF) becomes see-through
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
@@ -35,7 +44,7 @@ function key(im) {   // flat magenta (#FF00FF) becomes see-through
 }
 const img = (n, src) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = key(i); r(); }; i.onerror = r; i.src = src; });
 const load = () => Promise.all([
-  ...['can', 'logo', 'backyard-bg', 'hand', 'dog-0', 'dog-1', 'dog-can-right-0', 'dog-can-right-1', 'dog-can-left-0', 'dog-can-left-1', ...PROPS.map(p => 'prop-' + p), ...CREW.flatMap(c => ['crew-' + c.id + '-wait', 'crew-' + c.id + '-got']), ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
+  ...['can', 'logo', 'backyard-bg', 'hand', 'dog-0', 'dog-1', 'dog-can-right-0', 'dog-can-right-1', 'dog-can-left-0', 'dog-can-left-1', ...MORE, ...PROPS.map(p => 'prop-' + p), ...CREW.flatMap(c => ['crew-' + c.id + '-wait', 'crew-' + c.id + '-got']), ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
   img('endcard-bg', SHARED + 'endcard-bg.png'),
   ...(BR.NFL ? [img('lockup', BR.lockup), img('shield', BR.shield)] : []),
 ]).then(() => document.fonts.ready);
@@ -70,20 +79,21 @@ const sfx = {
   toss() { tone(260, .16, { type: 'triangle', v: .06, to: 720 }); },
   catch() { tone(1400, .05, { v: .05 }); [659, 988].forEach((f, i) => tone(f, .12, { at: .05 + i * .08, v: .05 })); navigator.vibrate?.(15); },
   bank() { tone(150, .1, { v: .09, to: 90 }); tone(1800, .06, { at: .02, type: 'triangle', v: .04 }); },
-  thud() { tone(110, .16, { v: .08, to: 60 }); }, dog() { [520, 600].forEach((f, i) => tone(f, .07, { at: i * .1, v: .05, to: f * .8 })); },
+  thud() { tone(110, .16, { v: .08, to: 60 }); }, splash() { for (let i = 0; i < 4; i++) tone(2200 + i * 300, .05, { at: i * .03, type: 'triangle', v: .03 }); }, dog() { [520, 600].forEach((f, i) => tone(f, .07, { at: i * .1, v: .05, to: f * .8 })); },
   win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .18, { at: i * .1, v: .05 })); },
   bad() { [311, 277, 247].forEach((f, i) => tone(f, .2, { at: .05 + i * .14, v: .07, to: f * .94 })); },
 };
 document.addEventListener('visibilitychange', () => { if (A.x) document.hidden ? A.x.suspend() : A.x.resume(); });
 
 /* ---- the game ---- */
-const G = { phase: 'gate', t: 0, pt: 0, crew: [], left: 0, score: 0, can: null, aim: null, word: null, dog: null, nextDog: 0, best: 0, ready: 0, pops: [] };
+const G = { wind: 0, phase: 'gate', t: 0, pt: 0, crew: [], left: 0, score: 0, can: null, aim: null, word: null, dog: null, nextDog: 0, best: 0, ready: 0, pops: [] };
 try { G.best = +localStorage.getItem('gg-cantoss-best') || 0; } catch {}
 const say = t => { $('say').textContent = t; };
-const handZ = f => f.sit ? 1.8 : 2.05;   // where their open hands are
+const handZ = f => f.over ? 2.3 : f.lie ? 1.35 : f.sit ? 1.8 : 2.05;   // where their open hands are
 function fresh() {
   G.crew = CREW.map((c, i) => ({ ...c, has: false, t: Math.random() * 5, ph: i, bonk: 0, x0: c.x }));
   G.left = CANS; G.score = 0; G.can = null; G.aim = null; G.word = null; G.dog = null; G.nextDog = rnd(7, 11); G.phase = 'play'; G.pt = 0; G.ready = 0; G.pops = [];
+  G.wind = 0; G.smoke = null; G.nextSmoke = rnd(5, 8);
   say('The crew wants a can. Pull back on the can and let go to toss.');
 }
 const waiting = () => G.crew.filter(f => !f.has);
@@ -94,7 +104,7 @@ function pop(x, y, n) { G.pops.push({ x, y, n, t: 0 }); }
 const MAXPULL = 74;
 function launch(px, py) {   // px, py: the pull, in units. Down is positive
   const len = Math.hypot(px, py); if (len < 8 || py < 2) return null;
-  const p = clamp(len / MAXPULL, 0, 1), a = clamp(Math.atan2(-px, py) * .6, -.8, .8), D = 1.2 + p * 11.6;
+  const p = clamp(len / MAXPULL, 0, 1), a = clamp(Math.atan2(-px, py) * .6, -.8, .8), D = 1.2 + p * 13.2;
   const tx = HAND.x + Math.sin(a) * D, ty = HAND.y + Math.cos(a) * D, T = .52 + D * .048, tz = 1.75;   // aimed to arrive about hand height
   return { x: HAND.x, y: HAND.y, z: HAND.z, vx: (tx - HAND.x) / T, vy: (ty - HAND.y) / T, vz: (tz - HAND.z + .5 * GRAV * T * T) / T, spin: 0, banks: 0, t: 0, p };
 }
@@ -105,6 +115,10 @@ function toss(px, py) {
 function land(kind) {   // the can's toss is over, one way or another
   const c = G.can; G.can = null; G.ready = .7;
   if (kind !== 'catch') { sfx.thud(); navigator.vibrate?.(8); }
+  if (kind === 'catch' && waiting().length) {   // after each catch the wind changes. The flag on the fence shows it
+    const w = Math.round(rnd(.4, 1.9) * 10) / 10 * (Math.random() < .5 ? -1 : 1); G.wind = w;
+    say(`${Math.abs(w) < 1.2 ? 'A breeze' : 'Wind'} blowing ${w < 0 ? 'left' : 'right'}.`);
+  }
   if (!waiting().length) { G.phase = 'won'; G.pt = 0; sfx.win(); say("Everybody's got one. Nobody got up."); return; }
   if (!G.left) { G.phase = 'lost'; G.pt = 0; sfx.bad(); say(`Cooler's empty. ${waiting().length} still waiting. Somebody has to get up. Tap to try again.`); }
 }
@@ -113,29 +127,41 @@ function caught(f, q, c) {
   let pts = POINTS.catch, tags = [];
   if (q < .3) { pts += POINTS.clean; tags.push('RIGHT IN THE HANDS'); }
   if (c.banks) { pts += POINTS.bank * c.banks; tags.unshift('OFF THE COOLER'); }
-  if (f.id === 'fence') { pts += POINTS.downtown; tags.unshift('DOWNTOWN'); }
-  if (f.pace && !c.banks && f.id !== 'fence') { pts += POINTS.moving; tags.push('ON THE MOVE'); }
+  if (f.far) { pts += POINTS.downtown; tags.unshift('DOWNTOWN'); }
+  if (f.pace && !c.banks && !f.far) { pts += POINTS.moving; tags.push('ON THE MOVE'); }
   G.score += pts; const s = to(f.x, f.y, handZ(f) + .3); pop(s.x, s.y, pts);
-  const k = c.banks ? 'bank' : f.id === 'fence' ? 'downtown' : 'caught', big = c.banks ? 'BANK SHOT!' : f.id === 'fence' ? 'DOWNTOWN!' : 'CAUGHT IT!';
+  const k = c.banks ? 'bank' : f.far ? 'downtown' : 'caught', big = c.banks ? 'BANK SHOT!' : f.far ? 'DOWNTOWN!' : 'CAUGHT IT!';
   callout(k, big, tags.filter(t => t !== 'OFF THE COOLER' && t !== 'DOWNTOWN')[0] || '', true);
-  say(`${big} ${SAYS[f.id]}. ${waiting().length} to go. ${G.left} in the cooler.`);
-  land('catch');
+  land('catch'); say(`${big} ${SAYS[f.id]}. ${waiting().length} to go. ${G.left} in the cooler. ${$('say').textContent}`);
+}
+/* the moving parts of the yard, as functions of time, so drawing and physics agree */
+const spray = () => 1.57 + 1.35 * Math.sin(G.t * 1.05);   // the jet's direction: 0 is to the right, a half turn is to the left
+const jet = k => SPRINK.top * 4 * k * (1 - k);   // how high the water is, part way along the jet
+function football() {   // where the ball is: out to the receiver on a high spiral, a short lob back
+  const T = BALL.fly * 2 + BALL.hold * 2, t = (G.t + 2) % T, out = t < BALL.fly, back = t > BALL.fly + BALL.hold && t < BALL.fly * 2 + BALL.hold;
+  const k = out ? t / BALL.fly : back ? 1 - (t - BALL.fly - BALL.hold) / BALL.fly : t < BALL.fly + BALL.hold ? 1 : 0, top = out ? BALL.top : BALL.top * .6;
+  return { x: BALL.a + (BALL.b - BALL.a) * k, y: BALL.y + .2 * Math.sin(k * Math.PI), z: 1.6 + (out || back ? top * 4 * k * (1 - k) - .2 * k : 0), fly: out || back, out, back, k };
 }
 function miss(k, big, sub) { callout(k, big, sub, false); say(`${big} ${G.left} in the cooler.`); land(k); }
 
 function stepCan(dt) {
   const c = G.can; if (!c) return;
   for (let i = 0; i < 4; i++) {
-    const h = dt / 4; c.vz -= GRAV * h; c.x += c.vx * h; c.y += c.vy * h; c.z += c.vz * h; c.t += h; c.spin += h * (8 + c.p * 10);
+    const h = dt / 4; c.vz -= GRAV * h; c.vx += G.wind * h; c.x += c.vx * h; c.y += c.vy * h; c.z += c.vz * h; c.t += h; c.spin += h * (8 + c.p * 10);
     for (const f of G.crew) {   // hands first: a friend who's waiting catches anything near their hands. They reach down further than up
       const dx = (c.x - f.x) / .5, dy = (c.y - f.y) / .85, dz = (c.z - (handZ(f) - .1)) / (c.z < handZ(f) ? .85 : .6), q = dx * dx + dy * dy + dz * dz;
       if (!f.has && q < 1 && c.vz < 2) return caught(f, q, c);   // a can still climbing goes over their hands
       const bz = (c.z - (f.sit ? .8 : 1.05)) / (f.sit ? .55 : .8), b = (c.x - f.x) ** 2 / .09 + (c.y - f.y) ** 2 / .16 + bz * bz;   // someone who has one already: it bounces off them
-      if (f.has && b < 1) { f.bonk = .5; return miss('already', 'GOT ONE ALREADY.', SAYS[f.id]); }
+      if (f.has && !f.over && b < 1) { f.bonk = .5; return miss('already', 'GOT ONE ALREADY.', SAYS[f.id]); }
     }
     if (c.vz < 0 && c.z <= BANK.h && c.z > BANK.h - .35 && Math.abs(c.x - BANK.x) < BANK.w / 2 && Math.abs(c.y - BANK.y) < BANK.d / 2) {   // off the cooler lid
       c.z = BANK.h; c.vz = Math.abs(c.vz) * .8 + 1.1; c.vx *= .92; c.vy *= .92; c.banks++; sfx.bank(); G.bankT = .25;
     }
+    const sp = spray(); if (!c.wet && c.z < SPRINK.top + .2) {   // the sprinkler: a low can that crosses the jet gets knocked sideways
+      const dx = c.x - SPRINK.x, dy = c.y - SPRINK.y, d = Math.hypot(dx, dy), off = Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - sp), Math.cos(Math.atan2(dy, dx) - sp)));
+      if (d > .3 && d < SPRINK.r && off < .35 && c.z < jet(d / SPRINK.r) + .3) { c.wet = 1; c.vx += Math.cos(sp) * 3.2; c.vy += Math.sin(sp) * 1.6; c.vz *= .6; sfx.splash(); G.splash = { x: c.x, y: c.y, z: c.z, t: 0 }; }
+    }
+    const ball = football(); if (ball.fly && Math.hypot(c.x - ball.x, c.y - ball.y, c.z - ball.z) < .45) { G.ballHit = .6; return miss('football', 'HIT THE FOOTBALL.', ''); }
     const d = G.dog; if (d && c.z < .75 && Math.abs(c.x - d.x) < .5 && Math.abs(c.y - d.y) < .45) { d.got = true; sfx.dog(); return miss('dog', 'THE DOG GOT IT.', ''); }
     if (c.z <= 0) return miss('grass', 'IN THE GRASS.', c.y > 9 ? 'SHORT' : '');
     if (c.y > FENCE - .1) return miss('fence', 'OVER THE FENCE.', '');
@@ -154,6 +180,10 @@ function step(dt) {
     stepCan(dt);
     G.nextDog -= dt; if (!G.dog && G.nextDog <= 0 && G.score > 0) { const l = Math.random() < .5; G.dog = { x: l ? -3.5 : 3.5, v: (l ? 1 : -1) * rnd(1.3, 1.9), y: rnd(4, 8.5) }; }   // the dog runs through after the first catch
     if (G.dog) { G.dog.x += G.dog.v * dt; if (Math.abs(G.dog.x) > 3.8) { G.dog = null; G.nextDog = rnd(6, 10); } }
+    G.nextSmoke -= dt; if (!G.smoke && G.nextSmoke <= 0 && G.score > 0) { const v = G.wind ? Math.sign(G.wind) * Math.max(.6, Math.abs(G.wind) * .7) : -.8; G.smoke = { x: 1.75, v, t: 0 }; }   // a big puff off the grill drifts across with the wind
+    if (G.smoke) { G.smoke.x += G.smoke.v * dt; G.smoke.t += dt; if (Math.abs(G.smoke.x) > 5.5) { G.smoke = null; G.nextSmoke = rnd(7, 11); } }
+    if (G.splash) { G.splash.t += dt; if (G.splash.t > .6) G.splash = null; }
+    G.ballHit = Math.max(0, (G.ballHit || 0) - dt);
   }
   if (G.phase === 'won' && G.pt > 3.2) { G.phase = 'end'; G.pt = 0; if (G.score > G.best) { G.best = G.score; try { localStorage.setItem('gg-cantoss-best', G.best); } catch {} } say('Genius. ' + ACT); setTimeout(() => tone(988, .5, { type: 'triangle', v: .04 }), 900); }
 }
@@ -231,14 +261,20 @@ function canIcon(cx, by, hgt, rot = 0) {   // a Bud Light can, standing on a poi
 function friend(f) {
   const pic = P[`crew-${f.id}-${f.has ? 'got' : 'wait'}`], base = P[`crew-${f.id}-wait`];
   if (pic && base) {
-    shadow(f.x, f.y, .45); if (f.seat === 'chair' && P['prop-chair']) stand(P['prop-chair'], f.x, f.y + .05, 1.4);
-    const m = (f.sit ? 1.95 : 2.2) / base.height, hop = reduce ? 0 : f.has ? Math.abs(Math.sin(f.t * 6)) * (f.t < 1.2 ? .16 : 0) : Math.abs(Math.sin(G.t * 4.5 + f.ph)) * (f.sit ? .03 : .06);   // meters per art pixel, the same for both poses
-    const o = stand(pic, f.x + (f.bonk > 0 && !reduce ? Math.sin(f.bonk * 50) * .05 : 0), f.y, pic.width * m, hop);
+    if (!f.over) shadow(f.x, f.y, f.lie ? 1 : .45); if (f.seat === 'chair' && P['prop-chair']) stand(P['prop-chair'], f.x, f.y + .05, 1.4);
+    if (f.over) { g.save(); g.beginPath(); g.rect(0, 0, W, fenceTop(f.x)); g.clip(); }   // the neighbor: only what shows over the fence
+    const m = f.lie ? 2.7 / base.width : f.over ? 1.35 / base.height : (f.sit ? 1.95 : 2.2) / base.height, hop = reduce ? 0 : f.has ? Math.abs(Math.sin(f.t * 6)) * (f.t < 1.2 ? .16 : 0) : Math.abs(Math.sin(G.t * 4.5 + f.ph)) * (f.sit ? .03 : .06);   // meters per art pixel, the same for both poses
+    const o = stand(pic, f.x + (f.bonk > 0 && !reduce ? Math.sin(f.bonk * 50) * .05 : 0), f.y, pic.width * m, hop + (f.over ? 1.05 : 0));
+    if (f.over) g.restore();
     if (!f.has && G.phase === 'play' && (reduce || (G.t * 2 + f.ph) % 1.4 < 1)) { at(o.x + o.w / 2, o.y, Math.max(to(f.x, f.y, 0).s, 18 * u)); const y = -2 + (reduce ? 0 : Math.sin(G.t * 4 + f.ph)); b(-3.5, y - 1, 7, 3, INK); b(-2.5, y + 1, 5, 2, INK); b(-1.5, y + 3, 3, 1, INK); b(-2.5, y, 5, 1, YEL); b(-1.5, y + 1, 3, 1, YEL); b(-.5, y + 2, 1, 1, YEL); }
     return;
   }
   const s = to(f.x, f.y, 0); at(s.x, s.y, s.s); const sk = SKIN[f.skin], wave = reduce ? 0 : Math.sin(G.t * 9 + f.ph) * 1.2;
-  shadow(f.x, f.y, .45);
+  if (f.lie) return hammockStandin(f, sk, wave);
+  if (f.over) { g.save(); g.beginPath(); g.rect(0, 0, W, fenceTop(f.x)); g.clip(); OY -= 3 * Q; standinBody(f, sk, wave); g.restore(); return; }
+  shadow(f.x, f.y, .45); standinBody(f, sk, wave);
+}
+function standinBody(f, sk, wave) {
   if (f.seat === 'chair') { b(-5, -17, 10, 11, '#0b2aa8'); b(-5, -17, 10, 1, '#5a7bff'); b(-6, -9, 1, 9, SILVER); b(5, -9, 1, 9, SILVER); b(-5, -8, 10, 2, '#0b2aa8'); }   // lawn chair
   const bob = f.has && !reduce ? Math.round(Math.abs(Math.sin(f.t * 5)) * (f.t < 1.2 ? 1.5 : 0)) : 0;
   if (f.sit) {
@@ -261,6 +297,74 @@ function friend(f) {
     b(-6.5, sh - 9.5 + wave, 3, 2, sk); b(3.5, sh - 9.5 - wave, 3, 2, sk);
     if (G.phase === 'play' && (reduce || (G.t * 2 + f.ph) % 1.4 < 1)) { const y = sh - 16 + (reduce ? 0 : Math.sin(G.t * 4 + f.ph)); b(-2.5, y, 5, 1, YEL); b(-1.5, y + 1, 3, 1, YEL); b(-.5, y + 2, 1, 1, YEL); }   // a little marker: this one's waiting
   }
+}
+const fenceTop = x => to(x, FENCE, 1.45).y;   // the top of the fence on screen
+function hammockStandin(f, sk, wave) {   // two posts, the net slung between them, someone lying in it with an arm up
+  shadow(f.x, f.y, 1.1, .3); const p = '#5a3a1e';
+  b(-19, -24, 2, 24, p); b(17, -24, 2, 24, p);
+  for (let i = 0; i < 18; i++) { const x = -17 + i * 2, y = -20 + Math.sin(i / 17 * Math.PI) * 8; b(x, y, 2, 2, '#e8d9b0'); }
+  b(-12, -16, 20, 4, f.shirt); b(8, -15, 6, 3, f.pants); b(-16, -18, 5, 5, sk); b(-16, -18.5, 5, 1.8, f.hair);
+  if (f.has) { b(-6, -24, 1.5, 8, sk); canIcon(OX - 5.2 * Q, OY - 23 * Q, 5 * Q, .1); }
+  else { b(-6, -27 + wave, 1.5, 11, sk); b(-7, -28.5 + wave, 3.5, 2, sk); if (G.phase === 'play' && (reduce || (G.t * 2 + f.ph) % 1.4 < 1)) { const y = -35; b(-7.5, y, 5, 1, YEL); b(-6.5, y + 1, 3, 1, YEL); b(-5.5, y + 2, 1, 1, YEL); } }
+}
+function table() {   // the picnic table: the two on its bench sit behind it
+  const s = to(TABLE.x, TABLE.y, 0); at(s.x, s.y, s.s); shadow(TABLE.x, TABLE.y, 1.1, .3);
+  if (P['prop-table']) { stand(P['prop-table'], TABLE.x, TABLE.y, 2.2); return; }
+  const w = '#8a5a2e', d = '#5e3a1a'; b(-14, -11, 28, 2.5, w); b(-14, -8.5, 28, 1, d); b(-12, -8, 2, 8, d); b(10, -8, 2, 8, d); b(-15, -4, 30, 1.5, w);
+}
+function sprinkler() {   // the base on the lawn and its jet of water, sweeping
+  const s = to(SPRINK.x, SPRINK.y, 0); at(s.x, s.y, s.s); const a = spray(), c = Math.cos(a), sn = Math.sin(a);
+  if (P['prop-sprinkler']) stand(P['prop-sprinkler'], SPRINK.x, SPRINK.y, .45); else { b(-3, -2, 6, 2, '#3a3f55'); b(-1, -4, 2, 2, SILVER); }
+  const fr = P['spray-' + (reduce ? 0 : (G.t * 8 | 0) % 3)];
+  if (fr) {   // the art fans out to the right: stretch it from the base to where the jet lands, flipped when it points left
+    const p0 = to(SPRINK.x, SPRINK.y, .15), p1 = to(SPRINK.x + c * SPRINK.r, SPRINK.y + sn * SPRINK.r, 0), w = Math.max(14 * u, Math.abs(p1.x - p0.x)), h = Math.max(w * fr.height / fr.width, p0.y - to(SPRINK.x + c * SPRINK.r / 2, SPRINK.y + sn * SPRINK.r / 2, SPRINK.top).y);
+    g.save(); g.translate(p0.x, p0.y); g.scale(c < 0 ? -1 : 1, 1); g.globalAlpha = .9; draw(fr, 0, -h, w, h * 1.1); g.restore(); g.globalAlpha = 1;
+  } else for (let i = 1; i < 16; i++) {   // drawn: drops along the jet
+    const k = (i / 16 + (reduce ? 0 : G.t * 1.6)) % 1, d = k * SPRINK.r, p = to(SPRINK.x + c * d, SPRINK.y + sn * d, jet(k)), r = Math.max(1.2 * u, .06 * p.s);
+    g.globalAlpha = .85; R(p.x - r / 2, p.y - r / 2, r, r, i % 3 ? '#bfe9ff' : '#ffffff'); g.globalAlpha = 1;
+  }
+  const sp = G.splash; if (sp) { const p = to(sp.x, sp.y, sp.z); for (let i = 0; i < 8; i++) { const a2 = i * .8, r = sp.t * 30 * u; R(p.x + Math.cos(a2) * r, p.y + Math.sin(a2) * r * .6 - sp.t * 10 * u, 2 * u, 2 * u, '#dff4ff'); } }
+}
+function crowdStandin(x, y, shirt, sk, arms, face) {   // one of the football crew, drawn
+  const s = to(x, y, 0); at(s.x, s.y, s.s); shadow(x, y, .4, .3);
+  b(-3, -10, 2.5, 10, '#3a3f55'); b(.5, -10, 2.5, 10, '#3a3f55'); b(-3.5, -1, 3, 1, '#111'); b(.5, -1, 3, 1, '#111');
+  b(-4, -19, 8, 9.5, shirt); b(-2.5, -24, 5, 5, sk); b(-2.5, -24.5, 5, 1.8, '#2a1a0e');
+  if (arms === 'up') { b(-5.5, -27, 1.5, 9, sk); b(4, -27, 1.5, 9, sk); }
+  else if (arms === 'throw') { b(face > 0 ? 4 : -5.5, -26, 1.5, 8, sk); b(face > 0 ? -5.5 : 4, -18, 1.5, 6, sk); }
+  else { b(-5.5, -18, 1.5, 7, sk); b(4, -18, 1.5, 7, sk); }
+}
+function crowd() {   // two of the crew throwing a football across the lawn. The ball is in the way of long tosses
+  const ball = football(), tf = ball.out && ball.k < .25 ? 1 : 0, rf = (!ball.fly && ball.k === 1) || (ball.back && ball.k > .75) || (ball.out && ball.k > .8) ? 1 : 0;
+  const one = (name, n, x, sh, sk, arms, face) => { const im = P[`crowd-${name}-${n}`]; if (im) { shadow(x, BALL.y, .4, .3); stand(im, x, BALL.y, 2.2 * im.width / im.height); } else crowdStandin(x, BALL.y, sh, sk, arms, face); };
+  one('thrower', tf, BALL.a, '#1238e8', SKIN[2], tf ? 'throw' : ball.back && ball.k < .3 ? 'up' : 'down', 1);
+  one('receiver', rf, BALL.b, '#fcf7ed', SKIN[3], rf ? 'up' : 'down', -1);
+}
+function footballBall() {
+  const ball = football(); if (!ball.fly && ball.k > 0 && ball.k < 1) return;
+  const p = to(ball.x, ball.y, ball.fly ? ball.z : 2.05), r = Math.max(3 * u, .3 * p.s);
+  if (ball.fly) shadow(ball.x, ball.y, .12, .3);
+  g.save(); g.translate(p.x, p.y); g.rotate(reduce ? .4 : G.t * (ball.out ? 3 : 9));
+  if (P['prop-football']) { draw(P['prop-football'], -r / 2, -r * .32, r, r * .64); } else { g.fillStyle = '#7a3f1c'; g.beginPath(); g.ellipse(0, 0, r / 2, r * .3, 0, 0, 6.283); g.fill(); R(-r * .15, -u * .3, r * .3, u * .6, WHITE); }
+  g.restore();
+  if (G.ballHit > 0) text('THUNK', p.x, p.y - 8 * u, 5, { col: YEL });
+}
+function flag() {   // the wind: a flag on the fence. Limp, a breeze, or straight out
+  const w = G.wind || 0, n = Math.abs(w) < .3 ? 0 : Math.abs(w) < 1.2 ? 1 : 2, base = to(FLAG.x, FENCE, 0), top = to(FLAG.x, FENCE, FLAG.h);
+  R(top.x - .6 * u, top.y, 1.3 * u, base.y - top.y, '#c4cbd8'); R(top.x - 1.2 * u, top.y - 1.2 * u, 2.4 * u, 2.4 * u, YEL);
+  const im = P['flag-' + n], dir = w < 0 ? -1 : 1, L = (.5 + n * .35) * top.s;
+  if (im) { const h = L * im.height / im.width; g.save(); g.translate(top.x, top.y); g.scale(dir, 1); draw(im, 0, 0, L, h); g.restore(); return; }
+  for (let i = 0; i < 8; i++) {   // drawn: a strip that waves, hanging down when it's still
+    const k = i / 8, wv = reduce ? 0 : Math.sin(G.t * (4 + n * 4) - i) * (n ? 1.2 : .4) * u, hang = n === 0 ? k * L * .9 : n === 1 ? k * L * .35 : 0;
+    R(top.x + dir * k * (n ? L : L * .25), top.y + hang + wv, L / 8 + u, .4 * top.s * (1 - k * .3), i % 2 ? WHITE : BLUE);
+  }
+}
+function smoke() {   // the big puff off the grill. It hides whoever it drifts in front of
+  const sm = G.smoke; if (!sm) return; const a = clamp(sm.t / .6, 0, 1) * clamp((5.5 - Math.abs(sm.x)) / 1.2, 0, 1);
+  const im = P['smoke-' + (reduce ? 0 : (G.t * 3 | 0) % 3)], p = to(sm.x, 6.9, 0);
+  g.globalAlpha = .92 * a;
+  if (im) { const w = 3 * p.s, h = w * im.height / im.width; draw(im, p.x - w / 2, p.y - 2.9 * p.s, w, h); }
+  else for (let i = 0; i < 9; i++) { const q = to(sm.x + Math.cos(i * 2.1 + sm.t) * .9, 6.9, 1.6 + Math.sin(i * 1.7 + sm.t * 1.3) * .6), r = (.55 + (i % 3) * .15) * p.s; g.fillStyle = i % 2 ? '#c4cbd8' : '#e2e6ee'; g.beginPath(); g.arc(q.x, q.y, r, 0, 6.283); g.fill(); }
+  g.globalAlpha = 1;
 }
 function couch() {
   const s = to(-.9, 7.75, 0); at(s.x, s.y, s.s); shadow(-.9, 7.7, 1.2, .3);
@@ -301,7 +405,8 @@ function flyingCan() {
 function scene() {   // far to near, so nearer things cover farther ones
   yard(); tv();
   const list = G.crew.map(f => ({ y: f.y, d: () => friend(f) }));
-  list.push({ y: 7.75, d: couch }, { y: 6.5, d: grill }, { y: BANK.y, d: bank });
+  list.push({ y: 7.75, d: couch }, { y: 6.5, d: grill }, { y: BANK.y, d: bank }, { y: TABLE.y, d: table }, { y: SPRINK.y, d: sprinkler }, { y: BALL.y + .01, d: crowd }, { y: FENCE + .2, d: flag }, { y: 6.9, d: smoke });
+  { const ball = football(); list.push({ y: ball.y - .02, d: footballBall }); }
   if (G.dog) list.push({ y: G.dog.y, d: dog });
   if (G.can) list.push({ y: G.can.y - .01, d: flyingCan });
   list.sort((a, b) => b.y - a.y).forEach(o => o.d());
@@ -309,7 +414,7 @@ function scene() {   // far to near, so nearer things cover farther ones
 function preview() {   // where it's headed: the first part of the arc, in dots
   const a = G.aim; if (!a) return; const c = launch(a.px, a.py); if (!c) return;
   for (let t = .08; t < .42; t += .06) {
-    const x = c.x + c.vx * t, y = c.y + c.vy * t, z = c.z + c.vz * t - .5 * GRAV * t * t, p = to(x, y, z), r = Math.max(2, 3.4 - t * 4) * u;
+    const x = c.x + c.vx * t + .5 * G.wind * t * t, y = c.y + c.vy * t, z = c.z + c.vz * t - .5 * GRAV * t * t, p = to(x, y, z), r = Math.max(2, 3.4 - t * 4) * u;
     g.globalAlpha = 1.1 - t * 1.4; R(p.x - r / 2 - u * .6, p.y - r / 2 - u * .6, r + u * 1.2, r + u * 1.2, INK); R(p.x - r / 2, p.y - r / 2, r, r, YEL); g.globalAlpha = 1;
   }
 }
@@ -351,7 +456,7 @@ function panel(y0, lines, sub) {
   const h = (lines.length * 16 + (sub ? 22 : 6) + 16) * u, w = 150 * u, x = (W - w) / 2, y = y0 - h / 2;
   R(x - 4 * u, y - 4 * u + 6 * u, w + 8 * u, h + 8 * u, INK); R(x - 4 * u, y - 4 * u, w + 8 * u, h + 8 * u, INK); R(x - 2 * u, y - 2 * u, w + 4 * u, h + 4 * u, WHITE); R(x, y, w, h, '#0620b4');
   lines.forEach((l, i) => text(l, W / 2, y + (14 + i * 16) * u, 11, { font: 'slab', max: w - 8 * u }));
-  if (sub) text(sub, W / 2, y + h - 13 * u, 6.5, { col: YEL });
+  if (sub) text(sub, W / 2, y + h - 13 * u, 6.5, { col: YEL, max: w - 10 * u });
 }
 function lockup(cy, wu) {   // Bud Light + NFL from brand.js, or Bud Light in type if the NFL marks are off
   if (P.lockup) { const w = wu * u, h = P.lockup.height * w / P.lockup.width; draw(P.lockup, W / 2 - w / 2, cy - h / 2, w, h); return h; }
@@ -396,7 +501,7 @@ function frame() {
     scene(); preview(); you(); hud(); if (G.phase === 'play') words();
     if (G.phase === 'won' && G.pt > .8) panel(LH * .42 * u, ["EVERYBODY'S", 'GOT ONE.'], 'NOBODY GOT UP.');
     if (G.phase === 'lost' && G.pt > .6) panel(LH * .42 * u, ["COOLER'S", 'EMPTY.'], 'SOMEBODY HAS TO GET UP');
-    if (G.phase === 'lost' && G.pt > 1.2 && (reduce || G.pt % 1.2 < .8)) text('TAP TO TRY AGAIN', W / 2, LH * .42 * u + 46 * u, 7, { col: YEL });
+    if (G.phase === 'lost' && G.pt > 1.2 && (reduce || G.pt % 1.2 < .8)) text('TAP TO TRY AGAIN', W / 2, LH * .42 * u + 56 * u, 7, { col: YEL });
   }
   g.restore();
 }
@@ -438,6 +543,6 @@ $('start').onclick = () => { wake(); $('start').hidden = true; $('front').classL
 $('yes').onclick = () => { wake(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };
 $('no').onclick = () => { $('ask').hidden = true; $('later').hidden = false; };
 try { if (sessionStorage.getItem('gg-21')) open(); } catch {}
-if (location.hash === '#debug') window.CT = { G, fresh, toss, launch, to, CREW, stepCan, get HAND() { return HAND; } };   // for testing only
+if (location.hash === '#debug') window.CT = { G, fresh, toss, launch, to, CREW, stepCan, football, spray, get HAND() { return HAND; } };   // for testing only
 requestAnimationFrame(loop);
 }

@@ -298,6 +298,32 @@ ChatGPT won't draw a dog with a beer can in its mouth. So `python3 tools/toss_do
 **hand.png** (transparent)
 > One sprite, transparent background, same style. First person view: your own right hand and forearm, reaching in from the bottom right corner, holding an upright blue Bud Light can in the fist, label facing the viewer, fingers wrapped round the can from the right. Royal blue hoodie sleeve with two white stripes. The forearm runs diagonally down to the bottom right corner and is cut off by the edge of the picture. Nothing else. No text apart from the can label.
 
+### In play: obstacles and the bigger crowd
+
+The game already draws stand-ins for all of these, so each file can land on its own. Everything goes in `assets/can-toss/`, transparent PNG, cut tight to the sprite. Sizes are a guide: the game scales by the size in meters below, so the shape matters more than the pixel count.
+
+**Catchers** (same rules as the crew: `-wait` has both hands up and empty, `-got` holds up one blue Bud Light can. Both poses the same height, feet at the bottom center)
+- `crew-picnic1-wait.png`, `crew-picnic1-got.png`: seated, no bench (the table hides the legs). About 300x450. Drawn 1.95 m tall.
+- `crew-picnic2-wait.png`, `crew-picnic2-got.png`: the same, a different person.
+- `crew-hammock-wait.png`, `crew-hammock-got.png`: lying in a hammock with its stand, one arm up. Landscape, about 600x300. Drawn 2.7 m wide.
+- `crew-neighbor-wait.png`, `crew-neighbor-got.png`: waist up, leaning over a fence (no fence in the picture). About 300x300. Drawn 1.35 m tall, and the bottom is hidden behind the fence.
+
+**The football toss** (two adults, never kids. Full body, standing, about 300x600, drawn 2.2 m tall)
+- `crowd-thrower-0.png` ready, `crowd-thrower-1.png` throwing. Stands on the left, faces right.
+- `crowd-receiver-0.png` ready, `crowd-receiver-1.png` hands up catching. Stands on the right, faces left.
+- `prop-football.png`: just the ball, side on. About 120x76.
+
+**Props**
+- `prop-table.png`: picnic table with its front bench, front view. About 600x300. Drawn 2.2 m wide.
+- `prop-sprinkler.png`: the sprinkler base on its own, no water. About 160x120. Drawn .45 m wide.
+
+**Wind flag** (blowing to the right. The game flips it for left)
+- `flag-0.png` limp, hanging down. `flag-1.png` a breeze. `flag-2.png` straight out. About 240x160, the pole end on the left edge. No pole: the game draws it.
+
+**Effects**
+- `smoke-0.png`, `smoke-1.png`, `smoke-2.png`: a thick grey cloud of grill smoke, three frames of it rolling. About 500x350. Drawn 3 m wide.
+- `spray-0.png`, `spray-1.png`, `spray-2.png`: a sprinkler jet fanning out to the right, starting at the bottom left corner. About 400x260. The game stretches it to where the water lands and flips it for left.
+
 ## Front doors
 
 Every game gets a home screen. The front doors page (`games/`) lets you swipe through them and tap one to play. Kick the Can's title screen and the Cooler Tetris home screen set the pattern: the Bud Light + NFL presents lockup at the top, the game's title lockup, one hero scene that shows the act of genius about to happen, and a big yellow button with the verb.
