@@ -63,6 +63,16 @@ Raw sheets go in `raw/`. `python3 tools/seat_art.py` cuts them into frames.
 - [ ] can-side.png
 - [ ] win-fridge.png
 
+## can-toss/
+Raw files go in `raw/`. `python3 tools/toss_art.py` trims and cuts them.
+- [x] can.png (the Bud Light can, from shared/raw/can-0.png)
+- [x] brand/bl-nfl-lockup.png (from Kick the Can. NFL marks: see games/can-toss/brand.js)
+- [x] brand/nfl-shield.png (cut from the lockup, for the TV score bug)
+- [ ] raw/logo.png (CAN TOSS lockup)
+- [ ] raw/words.png (call-outs, cut into word-*.png)
+- [ ] raw/home.png (the front door)
+- [ ] music.mp3
+
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
 - [x] kick-the-can.png (Kick the Can's title screen)

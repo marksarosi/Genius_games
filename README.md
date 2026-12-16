@@ -18,6 +18,8 @@
 ## Games
 - **Cooler Tetris**: `games/cooler-tetris/`. Playable with drawn stand-ins. Drop the art into `assets/cooler-tetris/` with the names in `assets/ASSETS.md` and it swaps in. Once `cooler-open.png` lands, measure where its floor sits and set `FLOOR` at the top of `game.js`.
 
+- **Can Toss** (prototype): `games/can-toss/`. Toss the crew a can from your chair. Pull back on the can and let go. Real NFL marks for now, all in `games/can-toss/brand.js`: set `NFL: false` to take them out. Art prompts in `docs/art-prompts.md`, then `python3 tools/toss_art.py`.
+
 ## Play
 Serve the repo root with any local server, then open `/` for the front doors, or `/games/cooler-tetris/` for the game:
 

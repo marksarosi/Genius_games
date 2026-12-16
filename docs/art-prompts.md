@@ -239,6 +239,37 @@ Attach `assets/seat-upgrade/raw/player.png` to every prompt he's in, and `raw/fa
 
 ---
 
+## Can Toss (prototype)
+
+The game runs on drawn stand-ins: the crew, the couch, the grill, the yard. It already uses the real Bud Light can (`assets/can-toss/can.png`) and the Bud Light + NFL lockup from Kick the Can. These three are what's missing.
+
+**How to run these**
+- One ChatGPT chat for all three. Attach the **Kick the Can title screen** and the **Cooler Tetris home screen** to the first message.
+- Save them as `assets/can-toss/raw/logo.png`, `raw/words.png` and `raw/home.png`, then run `python3 tools/toss_art.py`. It trims the lockup, cuts words.png into one file per call-out and sizes the home screen. The game picks them up on its own.
+
+**logo.png** (the title lockup, transparent)
+> Landscape 1536x1024, **transparent background**. A game title lockup that reads **CAN TOSS**, in the exact lettering of "KICK THE CAN" on the attached title screen: chunky italic slab letters, white face, deep royal blue 3D extrusion going down and to the right, dark navy outline, same pixel size. CAN on the top line, TOSS on the bottom line, the same size. One blue Bud Light can flying in an arc over the words, with three short motion lines behind it. Spell it exactly as written. Nothing else in the image.
+
+**words.png** (the call-outs, transparent)
+> Same chat. Portrait 1024x1536, **transparent background**. Big game call-outs in the exact lettering of the CAN TOSS lockup: chunky italic slab letters, white face, deep royal blue 3D extrusion, dark navy outline. One per row, centered, lots of empty space between rows, in this order:
+> CAUGHT IT!
+> BANK SHOT!
+> DOWNTOWN!
+> IN THE GRASS!
+> THE DOG GOT IT!
+> OVER THE FENCE!
+> GOT ONE ALREADY!
+> WIDE!
+> The first three have a white face. The last five have a pale grey face, no shine. Spell every word exactly as written.
+
+**home.png** (the front door)
+> Make a mobile game home screen in the exact style and layout of the two attached images: high-detail 16-bit pixel art, chunky visible pixels, night palette of deep navy, royal blue, white, silver and warm string-light glow. Portrait 941x1672. Top: the Bud Light + NFL lockup and the word PRESENTS, exactly as in the attachments. Below it: CAN TOSS in the same chunky italic slab lettering with the deep blue 3D extrusion. Hero scene: a backyard at night on gameday. A TV on the back fence showing a football game, string lights overhead, a blue couch dragged out onto the striped lawn with two friends on it, a buddy at a smoking grill, all of them with their hands up. In the front, seen from behind, a guy in a lawn chair with a blue cooler at his feet, one Bud Light can mid-air in an arc from his hand toward the couch. At the very bottom: a big yellow pixel button with dark navy text TAP TO TOSS. Spell every word exactly as I write it. No other text.
+
+**Checks**
+- The can in the air reads at phone size, and every hand in the scene is open and up.
+- Nobody is drinking. Cans are held or in the air, never at a mouth.
+- The button matches the Kick the Can button: same yellow, same height.
+
 ## Front doors
 
 Every game gets a home screen. The front doors page (`games/`) lets you swipe through them and tap one to play. Kick the Can's title screen and the Cooler Tetris home screen set the pattern: the Bud Light + NFL presents lockup at the top, the game's title lockup, one hero scene that shows the act of genius about to happen, and a big yellow button with the verb.

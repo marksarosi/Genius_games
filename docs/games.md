@@ -61,6 +61,19 @@ Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Wind Bre
 
 ---
 
+## Prototype: Can Toss
+**End card:** Keeping the cooler at your feet and tossing the crew a can, so nobody gets up and nobody misses a play.
+
+**Play:** Backyard on gameday night. The TV on the fence, the couch on the lawn, a buddy at the grill, one more by the fence. You're in your chair with the cooler at your feet. Pull back on the can and let go: longer pull, longer toss, the angle aims it. Whoever has their hands up catches it. Bank it off the other cooler on the lawn for a trick shot. The dog runs through and steals low ones.
+
+**Score:** accuracy only. Catch 100, right in the hands +50, off the cooler +150, downtown to the fence +100, a moving target +50. Never anything about how many cans or how fast.
+**Win:** The whole crew has a can. Touchdown on the TV.
+**Lose:** Cooler's empty and someone's still waiting. Somebody has to get up.
+
+**NFL marks:** real ones for the prototype, all listed in `games/can-toss/brand.js`. Set `NFL: false` there to take them out.
+
+---
+
 ## Shelved
 Swapped out. Specs kept in case they come back.
 
