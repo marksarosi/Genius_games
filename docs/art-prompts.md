@@ -265,6 +265,11 @@ The game runs on drawn stand-ins: the crew, the couch, the grill, the yard. It a
 **home.png** (the front door)
 > Make a mobile game home screen in the exact style and layout of the two attached images: high-detail 16-bit pixel art, chunky visible pixels, night palette of deep navy, royal blue, white, silver and warm string-light glow. Portrait 941x1672. Top: the Bud Light + NFL lockup and the word PRESENTS, exactly as in the attachments. Below it: BEER ME in the same chunky italic slab lettering with the deep blue 3D extrusion. Hero scene: a backyard at night on gameday. A TV on the back fence showing a football game, string lights overhead, a blue couch dragged out onto the striped lawn with two friends on it, a buddy at a smoking grill, all of them with their hands up. In the front, seen from behind, a guy in a lawn chair with a blue cooler at his feet, one Bud Light can mid-air in an arc from his hand toward the couch. At the very bottom: a big yellow pixel button with dark navy text TAP TO TOSS. Spell every word exactly as I write it. No other text.
 
+**home.png, second pass** (the current one. Attach the first home.png, crew-sit.png and crew-stand.png)
+> Edit the first attached image, our mobile game home screen. Portrait 941x1672, full bleed. Keep everything exactly as it is: the lockup, PRESENTS, the BEER ME lettering, the night backyard, string lights, TV, couch, grill, lawn chair, the cooler, the flying can with its label, and the yellow TAP TO TOSS button, all in the same places and the same pixel art style. Change only the people: swap them for the rowdy football fans in the other two attached sheets, same faces, outfits and jersey numbers. On the couch: number 17 and number 88. At the grill: number 72. Standing by the fence on the right: number 21. In the front lawn chair, seen from behind, tossing the can: number 54. The friends all have arms up, hands open, yelling for a can. All are clearly adults. Nobody is drinking. No other logos or text, plain sneakers.
+
+It came back 981x1602, so plain night sky was added on top to reach 941x1672 without squashing it.
+
 **Checks**
 - The can in the air reads at phone size, and every hand in the scene is open and up.
 - Nobody is drinking. Cans are held or in the air, never at a mouth.
@@ -281,11 +286,17 @@ These replace the drawn stand-ins. Any that are missing fall back to the stand-i
 **yard.png** (the background. Also attach a flat color layout guide: navy sky, brown fence, striped lawn, grey patio)
 > Make the empty in-game background for this phone game, in the exact style of the attached home screen: high-detail 16-bit pixel art, chunky visible pixels, the same backyard at night. The flat color picture is a layout guide: keep its exact proportions and keep the edges at the same heights. Navy = night sky with a few stars, dark trees and rooftops, a soft stadium glow on the horizon, and warm string lights strung across. Brown = a low wooden fence running straight across the full width. Green = one big open lawn, mowed in straight horizontal stripes of light and dark green that get wider toward the viewer. Grey = a strip of dark blue-grey stone patio along the bottom. Seen from a high deck, looking down the yard. The lawn must be completely empty: no people, no furniture, no TV, no grill, no cooler, no cans, no house in front of the fence. No text. Tall portrait, 9:19.5, full-bleed.
 
-**crew-sit.png** (transparent)
-> Sprite sheet, transparent background, exact style of the attached home screen: high-detail 16-bit pixel art, chunky visible pixels, dark outlines. 3 adult friends, one per row, 3 rows. 2 poses per row, side by side, same size, lots of empty space between everything. All are in a seated position facing the viewer, knees bent, feet flat, but with NO chair, NO couch and nothing under or behind them: the game draws the seat. Left pose: waiting for a can, both arms straight up, hands open and empty, excited. Right pose: just caught one, one arm straight up holding up a blue Bud Light can, the other fist pumped at the chest, big smile. Row 1: a big guy in his 40s with a brown beard, royal blue hoodie, grey shorts, white sneakers. Row 2: the man from the couch on the home screen, blue number 17 jersey, blue cap, tan pants. Row 3: the woman from the couch on the home screen, curly dark hair up, white number 88 jersey, jeans. Full bodies, nothing cropped. Nobody is drinking. No logos, no other text.
+**The fans** (every sheet below is transparent, and each one attaches the earlier sheets so the people match)
 
-**crew-stand.png** (transparent)
-> Same style and rules as the last sheet. Sprite sheet, transparent background. 2 adult friends, one per row, 2 rows. 2 poses per row, side by side, same size, lots of empty space between everything. Both are standing, facing the viewer, full body head to toe. Left pose: both arms straight up, hands open and empty, excited. Right pose: one arm straight up holding up a blue Bud Light can, the other fist pumped at the chest, big smile. Row 1: the grill guy from the home screen, white and blue cap, beard, grey hoodie, navy apron, shorts. Row 2: a tall woman in her 30s, long braids, silver and blue varsity jacket, dark jeans, white sneakers. Nothing cropped. Nobody is drinking. No logos, no text.
+Shared style text: Sprite sheet, transparent background, exact style of the attached pictures: high-detail 16-bit pixel art, chunky visible pixels, dark outlines. Real, rowdy football fans at a backyard watch party, clearly adults in their late 20s to 60s. Royal blue and white fan gear: jerseys, face paint, eye black, beads, scarves, backward caps. Same size, lots of empty space between everything, nothing cropped. Nobody is drinking. No team logos, no brand marks on clothes or shoes, no text apart from jersey numbers and the Bud Light can. Left pose: both arms straight up, hands open and empty, yelling. Right pose: one arm straight up holding a blue Bud Light can, the other fist pumped.
+
+- **crew-sit.png** (portrait 1024x1536, 3 rows, seated with nothing under them): a burly bearded guy, half his face painted blue, beads, number 54 tank top, camo shorts. A guy with a mustache, eye black, backward cap, number 17 jersey over a hoodie, striped scarf. A woman with curly hair up, bandana, number 88 jersey, ripped jeans, foam finger in the left pose.
+- **crew-stand.png** (square, 2 rows, standing): the grill guy, beard, backward cap, sunglasses on his head, number 72 jersey, navy apron. A woman with long braids, eye black, varsity jacket, number 21 shirt, football necklace.
+- **crew-picnic.png** (square, 2 rows, seated): a guy in his 60s with a silver mullet and mustache, aviators, shiny blue jacket, cutoff jeans. A shirtless guy with a blue and white wig, body paint with a big 1, striped overalls.
+- **crew-more.png** (square, 2 rows): a long-haired guy in sunglasses and a number 12 jersey, lying in a striped hammock with its stand. The neighbor, waist up: a rival fan in red, bald, grey beard, face paint, number 99, red and white scarf.
+- **crowd-football.png** (square, 2 rows): a woman in a number 7 jersey throwing a football to the right, wind-up with the ball, then follow-through. A big guy in a knit hat and number 33 jersey facing left, hands out, then hugging the ball.
+
+The cutter cleans the stripes off the sneakers, and makes `crowd-thrower-2.png`, the thrower with empty hands.
 
 **props.png** (transparent)
 > Sprite sheet, transparent background, exact style of the attached home screen. 6 objects in a grid, 2 columns and 3 rows, seen from the front and slightly above, lots of empty space between them, no people, no ground, no shadows. Row 1 left: the blue couch from the home screen, empty. Row 1 right: the blue and white webbed lawn chair, empty, front view. Row 2 left: the round charcoal grill with burgers on it, no smoke. Row 2 right: the blue Bud Light cooler with a white lid, closed. Row 3 left: the same blue cooler with no lid, open at the top, full of ice, no cans, front view. Row 3 right: a big flat TV on two thin legs, front view, the screen a flat plain black rectangle. No text apart from the Bud Light logo on the two coolers.
@@ -297,6 +308,34 @@ ChatGPT won't draw a dog with a beer can in its mouth. So `python3 tools/toss_do
 
 **hand.png** (transparent)
 > One sprite, transparent background, same style. First person view: your own right hand and forearm, reaching in from the bottom right corner, holding an upright blue Bud Light can in the fist, label facing the viewer, fingers wrapped round the can from the right. Royal blue hoodie sleeve with two white stripes. The forearm runs diagonally down to the bottom right corner and is cut off by the edge of the picture. Nothing else. No text apart from the can label.
+
+### In play: obstacles and the bigger crowd
+
+These come from `raw/crew-picnic.png`, `raw/crew-more.png`, `raw/crowd-football.png`, `raw/props2.png` (two rows: table, sprinkler, football, then the flag limp, in a breeze, straight out), `raw/fx.png` (two rows: smoke small, medium, large, then the water jet low, medium, high) and `raw/word-football.png` (HIT THE FOOTBALL! in the pale grey lettering of words.png). `tools/toss_art.py` cuts them, and takes the painted pole off the flag.
+
+The game already draws stand-ins for all of these, so each file can land on its own. Everything goes in `assets/can-toss/`, transparent PNG, cut tight to the sprite. Sizes are a guide: the game scales by the size in meters below, so the shape matters more than the pixel count.
+
+**Catchers** (same rules as the crew: `-wait` has both hands up and empty, `-got` holds up one blue Bud Light can. Both poses the same height, feet at the bottom center)
+- `crew-picnic1-wait.png`, `crew-picnic1-got.png`: seated, no bench (the table hides the legs). About 300x450. Drawn 1.95 m tall.
+- `crew-picnic2-wait.png`, `crew-picnic2-got.png`: the same, a different person.
+- `crew-hammock-wait.png`, `crew-hammock-got.png`: lying in a hammock with its stand, one arm up. Landscape, about 600x300. Drawn 2.7 m wide.
+- `crew-neighbor-wait.png`, `crew-neighbor-got.png`: waist up, leaning over a fence (no fence in the picture). About 300x300. Drawn 1.35 m tall, and the bottom is hidden behind the fence.
+
+**The football toss** (two adults, never kids. Full body, standing, about 300x600, drawn 2.2 m tall)
+- `crowd-thrower-0.png` holding the ball, `crowd-thrower-1.png` just threw it, `crowd-thrower-2.png` waiting, hands empty. Stands on the left, faces right.
+- `crowd-receiver-0.png` waiting, hands empty, `crowd-receiver-1.png` holding the ball. Stands on the right, faces left.
+- `prop-football.png`: just the ball, side on. About 120x76.
+
+**Props**
+- `prop-table.png`: picnic table with its front bench, front view. About 600x300. Drawn 2.2 m wide.
+- `prop-sprinkler.png`: the sprinkler base on its own, no water. About 160x120. Drawn .45 m wide.
+
+**Wind flag** (blowing to the right. The game flips it for left)
+- `flag-0.png` limp, hanging down. `flag-1.png` a breeze. `flag-2.png` straight out. About 240x160, the pole end on the left edge. No pole: the game draws it.
+
+**Effects**
+- `smoke-0.png`, `smoke-1.png`, `smoke-2.png`: a thick grey cloud of grill smoke, three frames of it rolling. About 500x350. Drawn 3 m wide.
+- `spray-0.png`, `spray-1.png`, `spray-2.png`: a sprinkler jet fanning out to the right, starting at the bottom left corner. About 400x260. The game stretches it to where the water lands and flips it for left.
 
 ## Front doors
 

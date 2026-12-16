@@ -67,6 +67,10 @@ Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Wind Bre
 **Play:** Backyard on gameday night. The TV on the fence, the couch on the lawn, a buddy at the grill, one more by the fence. You're in your chair with the cooler at your feet. Pull back on the can and let go: longer pull, longer toss, the angle aims it. Whoever has their hands up catches it. Bank it off the other cooler on the lawn for a trick shot. The dog runs through and steals low ones.
 
 **Score:** accuracy only. Catch 100, right in the hands +50, off the cooler +150, downtown to the fence +100, a moving target +50. Never anything about how many cans or how fast.
+**In the way:** wind after the first catch (the flag on the fence shows it), a big puff of grill smoke that drifts across and hides whoever's behind it, a sprinkler whose jet knocks low cans sideways, and two of the crew throwing a football across the back of the lawn. Hit the football and the can drops.
+
+**The crew:** nine catchers. The chair, the couch, the grill, the fence, two at the picnic table, the hammock and the neighbor leaning over the fence. Twelve cans in the cooler.
+
 **Win:** The whole crew has a can. Touchdown on the TV.
 **Lose:** Cooler's empty and someone's still waiting. Somebody has to get up.
 

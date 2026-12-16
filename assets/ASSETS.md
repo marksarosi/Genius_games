@@ -77,7 +77,12 @@ Raw files go in `raw/`. `python3 tools/toss_art.py` trims and cuts them.
 - [x] raw/dog.png (dog-0.png, dog-1.png)
 - [x] dog-can-*.png (the dog with the stolen can, made by tools/toss_dog.py)
 - [x] raw/hand.png (your hand and the can)
-- [ ] music.mp3
+- [x] raw/crew-picnic.png, raw/crew-more.png (crew-picnic1, crew-picnic2, crew-hammock, crew-neighbor, -wait and -got each)
+- [x] raw/crowd-football.png (crowd-thrower-0/1/2, crowd-receiver-0/1)
+- [x] raw/props2.png (prop-table, prop-sprinkler, prop-football, flag-0/1/2)
+- [x] raw/fx.png (smoke-0/1/2, spray-0/1/2)
+- [x] raw/word-football.png (the HIT THE FOOTBALL! call-out)
+- [x] music.mp3 (made by tools/chiptunes.py: original grungy tailgate rock, 58 s loop)
 
 ## hub/
 Home screens for the front doors page. Prompts in `docs/art-prompts.md`.
