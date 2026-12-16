@@ -328,7 +328,7 @@ function title() {
   g.fillStyle = 'rgba(0,8,63,.55)'; g.fillRect(0, 0, W, H);
   lockup(30 * u, 96);
   if (P.logo) { const w = 160 * u, h = P.logo.height * w / P.logo.width; draw(P.logo, W / 2 - w / 2, 62 * u, w, h); }
-  else { text('CAN', W / 2, 74 * u, 30, { font: 'slab' }); text('TOSS', W / 2, 104 * u, 30, { font: 'slab' }); }
+  else { text('BEER', W / 2, 74 * u, 30, { font: 'slab' }); text('ME', W / 2, 104 * u, 30, { font: 'slab' }); }
   ['THE CREW WANTS A CAN.', 'NOBODY GETS UP.', 'PULL BACK ON THE CAN. LET GO.', 'BANK IT OFF THE COOLER.'].forEach((s, i) => text(s, W / 2, (136 + i * 12) * u, 5.6, { col: i < 2 ? WHITE : '#a9b8ff', shadow: i < 2 }));
   if (G.best) text('BEST ' + G.best, W / 2, (192) * u, 5.6, { col: '#a9b8ff', shadow: false });
   if (reduce || G.t % 1.2 < .8) text('TAP TO TOSS', W / 2, (LH - 60) * u, 10, { col: YEL });
@@ -398,7 +398,7 @@ if (home.complete && home.naturalWidth) home.onload();
 function open() {   // with a home screen: tap it to start. Without one: the drawn title
   $('gate').hidden = true;
   load().then(() => { size(); if (new URLSearchParams(location.search).has('play')) { $('front').classList.add('gone'); fresh(); cv.focus(); } else if (HOME) {
-    G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Can Toss. Tap to toss.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Can Toss. Tap to toss.'); cv.focus(); } });
+    G.phase = 'home'; $('start').hidden = false; $('start').focus(); say('Beer Me. Tap to toss.'); } else { $('front').classList.add('gone'); G.phase = 'title'; say('Beer Me. Tap to toss.'); cv.focus(); } });
 }
 $('start').onclick = () => { wake(); $('start').hidden = true; $('front').classList.add('gone'); fresh(); cv.focus(); };
 $('yes').onclick = () => { wake(); try { sessionStorage.setItem('gg-21', '1'); } catch {} open(); };

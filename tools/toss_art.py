@@ -1,4 +1,4 @@
-"""Can Toss art: trims the title lockup and cuts the call-out sheet into one file per word.
+"""Beer Me art: trims the title lockup and cuts the call-out sheet into one file per word.
 
 Drop ChatGPT's files in assets/can-toss/raw/ (logo.png, words.png, home.png), then run:
     python3 tools/toss_art.py

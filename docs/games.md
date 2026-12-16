@@ -61,7 +61,7 @@ Build order: Cooler Tetris, Seat Sneak (was Seat Upgrade), Quick Chill, Wind Bre
 
 ---
 
-## Prototype: Can Toss
+## Prototype: Beer Me (was Can Toss)
 **End card:** Keeping the cooler at your feet and tossing the crew a can, so nobody gets up and nobody misses a play.
 
 **Play:** Backyard on gameday night. The TV on the fence, the couch on the lawn, a buddy at the grill, one more by the fence. You're in your chair with the cooler at your feet. Pull back on the can and let go: longer pull, longer toss, the angle aims it. Whoever has their hands up catches it. Bank it off the other cooler on the lawn for a trick shot. The dog runs through and steals low ones.

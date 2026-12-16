@@ -68,9 +68,9 @@ Raw files go in `raw/`. `python3 tools/toss_art.py` trims and cuts them.
 - [x] can.png (the Bud Light can, from shared/raw/can-0.png)
 - [x] brand/bl-nfl-lockup.png (from Kick the Can. NFL marks: see games/can-toss/brand.js)
 - [x] brand/nfl-shield.png (cut from the lockup, for the TV score bug)
-- [x] raw/logo.png (CAN TOSS lockup)
+- [ ] raw/logo.png (BEER ME lockup, being remade)
 - [x] raw/words.png (call-outs, cut into word-*.png)
-- [x] raw/home.png (the front door)
+- [ ] raw/home.png (the front door, being remade)
 - [ ] music.mp3
 
 ## hub/
