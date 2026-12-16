@@ -3,6 +3,8 @@ triangle bass, noise drums. Each loops clean.
   assets/cooler-tetris/music.mp3  Cooler Tetris. C major, 132 bpm, bouncy. Not the Tetris theme.
   assets/hub/music.mp3            the CAN GAMES landing. Pep: G major, 150 bpm, a bright lead that leaps up with a
                                   second voice in thirds, bouncing octave bass, sparkly arpeggios, handclaps on 2 and 4.
+  assets/can-toss/music.mp3       Beer Me. Tailgate stomp: D major, 144 bpm, brassy lead with a short-long hook, offbeat
+                                  chord stabs, stomp stomp clap, a grill cowbell. Its own tune.
   assets/seat-upgrade/music.mp3   Seat Upgrade. Sneaky: E minor, 108 bpm, swung. Staccato tiptoe lead, chromatic
                                   slides, a walking bass that creeps into each chord. Spy-caper mood, its own tune.
 Run: python3 tools/chiptunes.py (needs ffmpeg)"""
@@ -238,3 +240,54 @@ def render_pep(SONG, BPM, name):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', dst], input=pcm, check=True)
     print(dst, round(L / SR, 1), 's')
 render_pep(PA + PA + PB + PA, 150, ('assets', 'hub', 'music.mp3'))
+
+# ---- Beer Me: a backyard tailgate stomp. D major, 144 bpm. Its own tune ----
+# The hook is a two-note call, short then long (beer ME), answered by the band. Cowbell for the grill, a stomp-stomp-clap.
+CH.update(Bm=['B', 'D', 'F#'], A=['A', 'C#', 'E'], A7=['A', 'C#', 'G'], Gmaj=['G', 'B', 'D'])
+BA = [('D', [('A4', 1), ('D5', 3), ('R', 1), ('F#5', 1), ('E5', 1), ('D5', 1)]),
+      ('Bm', [('F#5', 1), ('B5', 3), ('R', 1), ('A5', 1), ('F#5', 1), ('D5', 1)]),
+      ('G', [('E5', 1), ('G5', 1), ('B5', 2), ('A5', 1), ('G5', 1), ('E5', 2)]),
+      ('A', [('C#5', 1), ('E5', 1), ('A5', 2), ('G5', 1), ('E5', 1), ('C#5', 1), ('E5', 1)]),
+      ('D', [('A4', 1), ('D5', 3), ('R', 1), ('F#5', 1), ('A5', 1), ('D6', 1)]),
+      ('Bm', [('D6', 1), ('C#6', 1), ('B5', 2), ('F#5', 2), ('B5', 2)]),
+      ('G', [('B5', 1), ('A5', 1), ('G5', 1), ('B5', 1), ('A5', 2), ('E5', 2)]),
+      ('D', [('D5', 2), ('A5', 1), ('D6', 3), ('R', 2)])]
+BB = [('G', [('B5', 1), ('R', 1), ('B5', 1), ('A5', 1), ('G5', 2), ('D5', 2)]),
+      ('D', [('A5', 1), ('R', 1), ('A5', 1), ('G5', 1), ('F#5', 2), ('D5', 2)]),
+      ('G', [('G5', 1), ('A5', 1), ('B5', 1), ('D6', 1), ('E6', 2), ('D6', 2)]),
+      ('A7', [('C#6', 2), ('B5', 1), ('A5', 1), ('G5', 2), ('E5', 2)]),
+      ('Bm', [('F#5', 1), ('R', 1), ('F#5', 1), ('A5', 1), ('B5', 2), ('D6', 2)]),
+      ('G', [('E6', 1), ('D6', 1), ('B5', 1), ('G5', 1), ('B5', 2), ('D6', 2)]),
+      ('Em', [('E6', 1), ('R', 1), ('E6', 1), ('D6', 1), ('B5', 1), ('G5', 1), ('E5', 2)]),
+      ('A7', [('A5', 1), ('C#6', 1), ('E6', 1), ('G6', 1), ('E6', 1), ('C#6', 1), ('A5', 2)])]
+def cowbell(v):
+    n = int(.12 * SR); t = t_(n); return (np.where((t * 562) % 1 < .5, 1., -1.) + np.where((t * 845) % 1 < .5, 1., -1.)) * v * np.exp(-t * 28)
+def render_stomp(SONG, BPM, name):
+    global L, out
+    E8 = 60 / BPM / 2; S16 = E8 / 2
+    L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
+    for b, (ch, mel) in enumerate(SONG):
+        t0 = b * 8 * E8; at = t0
+        for nt, d in mel:   # the lead: brassy, with a second horn under it
+            if nt != 'R':
+                add(at, brass(hz(nt), d * E8 * (.75 if d < 2 else .92), .1))
+                add(at, square(mhz(below(nt, ch)), d * E8 * .7, .125, .03))
+            at += d * E8
+        notes = CH[ch]
+        for i in (1, 3, 5, 7):   # offbeat chord stabs, the backyard bounce
+            for k, nn in enumerate(notes): add(t0 + i * E8, square(hz(nn + '4'), E8 * .45, .25, .018))
+        root = notes[0]
+        for i, o in enumerate(['2', '2', '3', '2', '2', '2', '3', '2']):   # bass: root, root, octave pops
+            add(t0 + i * E8, tri(hz(root + o) * (1.5 if i == 5 else 1), E8 * .85, .27))
+        for i in (0, 1, 4, 5): add(t0 + i * E8, kick())   # stomp stomp
+        for i in (2, 6): add(t0 + i * E8, clap(.22))   # clap
+        for i in range(8): add(t0 + i * E8, cowbell(.03 if i % 2 else .02))   # the grill cowbell
+        if b % 8 == 0: add(t0, noise(.8, .12, .3))
+        if b % 8 == 7:   # a drum roll into the next part
+            for i in range(8): add(t0 + 4 * E8 + i * S16, snare(.06 + i * .015))
+    out /= np.max(np.abs(out)) * 1.12
+    pcm = (out * 32767).astype('<i2').tobytes()
+    dst = os.path.join(H, *name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '96k', dst], input=pcm, check=True)
+    print(dst, round(L / SR, 1), 's')
+render_stomp(BA + BA + BB + BA, 144, ('assets', 'can-toss', 'music.mp3'))
