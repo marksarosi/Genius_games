@@ -293,7 +293,7 @@ These replace the drawn stand-ins. Any that are missing fall back to the stand-i
 **dog.png** (transparent)
 > Sprite sheet, transparent background, same style. One golden retriever with a blue bandana, running to the right, side view, nothing in its mouth. 2 frames side by side in one row, same size, lots of empty space between them: 1. running, legs stretched out. 2. running, legs gathered under. Full body, nothing cropped. No ground, no shadow, no text.
 
-ChatGPT won't draw a dog with a beer can in its mouth. The game puts the stolen can there itself.
+ChatGPT won't draw a dog with a beer can in its mouth. So `python3 tools/toss_dog.py` paints our can into the mouth of our dog (dog-can-*.png). Run it after toss_art.py.
 
 **hand.png** (transparent)
 > One sprite, transparent background, same style. First person view: your own right hand and forearm, reaching in from the bottom right corner, holding an upright blue Bud Light can in the fist, label facing the viewer, fingers wrapped round the can from the right. Royal blue hoodie sleeve with two white stripes. The forearm runs diagonally down to the bottom right corner and is cut off by the edge of the picture. Nothing else. No text apart from the can label.

@@ -75,6 +75,7 @@ Raw files go in `raw/`. `python3 tools/toss_art.py` trims and cuts them.
 - [x] raw/crew-sit.png, raw/crew-stand.png (the crew, cut into crew-*-wait.png and crew-*-got.png)
 - [x] raw/props.png (cut into prop-*.png)
 - [x] raw/dog.png (dog-0.png, dog-1.png)
+- [x] dog-can-*.png (the dog with the stolen can, made by tools/toss_dog.py)
 - [x] raw/hand.png (your hand and the can)
 - [ ] music.mp3
 
