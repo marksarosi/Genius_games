@@ -24,6 +24,16 @@ def clear(im):
     return im
 
 
+def solid(im):
+    """Near-invisible pixels go fully clear, so no faint wash shows over the game."""
+    r, g, b, a = im.split(); return Image.merge('RGBA', (r, g, b, a.point(lambda v: 0 if v <= 40 else v)))
+
+
+def box(im):
+    """What you can actually see. Stray near-invisible pixels don't count, so every word sits centered."""
+    return im.split()[3].point(lambda a: 255 if a > 40 else 0).getbbox()
+
+
 def rows(im, gap=8):
     """The bands of the image with something in them, top to bottom."""
     a = im.split()[3]; w, h = im.size; filled = [any(a.getpixel((x, y)) > 40 for x in range(0, w, 2)) for y in range(h)]
@@ -40,12 +50,12 @@ def rows(im, gap=8):
 
 def main():
     if (RAW / 'logo.png').exists():
-        im = clear(Image.open(RAW / 'logo.png')); im.crop(im.getbbox()).save(ROOT / 'logo.png'); print('logo.png')
+        im = clear(Image.open(RAW / 'logo.png')); solid(im.crop(box(im))).save(ROOT / 'logo.png'); print('logo.png')
     if (RAW / 'words.png').exists():
         im = clear(Image.open(RAW / 'words.png')); bands = rows(im)
         if len(bands) != len(WORDS): print(f'words.png: found {len(bands)} rows, expected {len(WORDS)}. Check the sheet.')
         for name, (a, b) in zip(WORDS, bands):
-            band = im.crop((0, a, im.width, b)); band.crop(band.getbbox()).save(ROOT / f'word-{name}.png'); print(f'word-{name}.png')
+            band = im.crop((0, a, im.width, b)); solid(band.crop(box(band))).save(ROOT / f'word-{name}.png'); print(f'word-{name}.png')
     if (RAW / 'home.png').exists():
         Image.open(RAW / 'home.png').convert('RGB').resize((941, 1672), Image.LANCZOS).save(ROOT / 'home.png'); print('home.png')
 

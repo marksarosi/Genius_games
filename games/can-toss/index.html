@@ -20,7 +20,7 @@ canvas{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);height:
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#0a1a6a,#00083f 70%)}
 #front{position:fixed;inset:0;background:#00083f;z-index:2;transition:transform .4s steps(10)}
 #front::before{content:'';position:absolute;inset:-40px;background:var(--home) center/cover;filter:blur(18px) brightness(.45)}
-#front.gone{transform:translateY(-100%)}
+#front.gone{transform:translateY(-100%);visibility:hidden;transition:transform .4s steps(10),visibility 0s .4s}   /* gone for good: its blurred edge would hang over the top of the game */
 /* a phone taller than the art: the door's own night sky carries on above it, no blur */
 @media(max-aspect-ratio:941/1672){#front{background:#000943}#front::before{display:none}}
 #front img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(100%,calc(100vw*1.777));display:block}
