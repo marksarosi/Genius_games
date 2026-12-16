@@ -3,8 +3,8 @@ triangle bass, noise drums. Each loops clean.
   assets/cooler-tetris/music.mp3  Cooler Tetris. C major, 132 bpm, bouncy. Not the Tetris theme.
   assets/hub/music.mp3            the CAN GAMES landing. Pep: G major, 150 bpm, a bright lead that leaps up with a
                                   second voice in thirds, bouncing octave bass, sparkly arpeggios, handclaps on 2 and 4.
-  assets/can-toss/music.mp3       Beer Me. Tailgate rock: D mixolydian, 138 bpm, I bVII IV changes, overdriven power-chord
-                                  guitar, stadium brass with blue notes, driving bass, stomp stomp clap. Its own tune.
+  assets/can-toss/music.mp3       Beer Me. Grungy tailgate rock: D mixolydian, 132 bpm, I bVII IV changes, low fuzzed power
+                                  chords double-tracked, fuzz bass, gritty horn hook with blue notes, big drums. Its own tune.
   assets/seat-upgrade/music.mp3   Seat Upgrade. Sneaky: E minor, 108 bpm, swung. Staccato tiptoe lead, chromatic
                                   slides, a walking bass that creeps into each chord. Spy-caper mood, its own tune.
 Run: python3 tools/chiptunes.py (needs ffmpeg)"""
@@ -241,7 +241,7 @@ def render_pep(SONG, BPM, name):
     print(dst, round(L / SR, 1), 's')
 render_pep(PA + PA + PB + PA, 150, ('assets', 'hub', 'music.mp3'))
 
-# ---- Beer Me: tailgate rock. D mixolydian, 138 bpm. Its own tune ----
+# ---- Beer Me: grungy tailgate rock. D mixolydian, 132 bpm. Its own tune ----
 # Big I, flat VII, IV rock changes. Overdriven power-chord guitar chugging eighths, a stadium brass hook with blue notes,
 # driving eighth-note bass, stomp stomp clap. No bells, no plucks.
 CH.update(D5=['D', 'A', 'D'], C5=['C', 'G', 'C'], G5=['G', 'D', 'G'], A5=['A', 'E', 'A'], Bb5=['Bb', 'F', 'Bb'])
@@ -262,45 +262,61 @@ BB = [('G5', [('B5', 1), ('R', 1), ('B5', 1), ('C6', 1), ('D6', 2), ('B5', 2)]),
       ('D5', [('A5', 1), ('D6', 1), ('F6', 1), ('F#6', 1), ('D6', 2), ('A5', 2)]),
       ('A5', [('A5', 1), ('C#6', 1), ('E6', 1), ('G6', 1), ('E6', 1), ('C#6', 1), ('A5', 2)])]
 def saw(f, n): return 2 * ((t_(n) * f) % 1) - 1
-def power(root, d, v, mute):   # an overdriven power chord: root, fifth and octave, two slightly detuned saws each, clipped hard
-    n = int(d * SR); x = np.zeros(n); f = hz(root + '3') if N[root] <= N['E'] else hz(root + '2')
-    for k in (1, 1.4983, 2): x += saw(f * k * 1.003, n) + saw(f * k * .997, n)
-    x = np.tanh(x * 2.2) * v
-    e = np.minimum(1, t_(n) / .004) * (np.exp(-t_(n) * 14) * .8 + .2 if mute else 1 - .3 * np.minimum(1, t_(n) / .4))
-    k = min(int(.02 * SR), n); e[-k:] *= np.linspace(1, 0, k); return x * e
-def lowpass(x, a=.35):   # one-pole, takes the fizz off the distortion
-    y = np.zeros_like(x); acc = 0.
-    for i in range(0, len(x), 1): acc += a * (x[i] - acc); y[i] = acc
-    return y
+def power(root, d, v, mute, det=1.):   # a fuzzed power chord, tuned low: root, fifth and octave, detuned saws, clipped very hard
+    n = int(d * SR); x = np.zeros(n); f = hz(root + '2') * det
+    while f > 110: f /= 2
+    for k in (1, 1.4983, 2): x += saw(f * k * 1.004, n) + saw(f * k * .996, n) + .6 * np.where((t_(n) * f * k) % 1 < .5, 1., -1.)
+    x = np.tanh(x * 6) * v
+    e = np.minimum(1, t_(n) / .003) * (np.exp(-t_(n) * 11) * .75 + .25 if mute else 1 - .2 * np.minimum(1, t_(n) / .5))
+    k = min(int(.015 * SR), n); e[-k:] *= np.linspace(1, 0, k); return x * e
+def lowpass(x, a=.35):   # takes the fizz off the distortion: a short moving average, twice. Smaller a, darker
+    w = max(2, int(round(2 / a)))
+    for _ in range(2): c = np.cumsum(np.concatenate([np.zeros(w), x])); x = (c[w:] - c[:-w]) / w
+    return x
+def fuzzbass(f, d, v):
+    n = int(d * SR); x = saw(f, n) + .5 * saw(f * 2.003, n); x = np.tanh(x * 4) * v
+    e = np.minimum(1, t_(n) / .003); k = min(int(.02 * SR), n); e[-k:] *= np.linspace(1, 0, k); return x * e
+def bigkick():
+    n = int(.25 * SR); t = t_(n); f = 160 * np.exp(-t * 35) + 48
+    k = np.sin(2 * np.pi * np.cumsum(f) / SR) * .8 * np.exp(-t * 11); c = int(.004 * SR); k[:c] += rng.uniform(-1, 1, c) * .4   # the beater click
+    return k
+def bigsnare(v):
+    n = int(.22 * SR); t = t_(n); body = np.sin(2 * np.pi * 185 * t) * np.exp(-t * 30) * v * .8
+    return body + rng.uniform(-1, 1, n) * v * np.exp(-t * 14)
+def gritty(f, d, v):   # the horn hook, pushed into the amp
+    return np.tanh(brass(f, d, 1) * 2.5) * v
 def render_rock(SONG, BPM, name):
     global L, out
     E8 = 60 / BPM / 2; S16 = E8 / 2
     L = int(len(SONG) * 8 * E8 * SR); out = np.zeros(L)
-    gtr = np.zeros(L)
+    gtr = np.zeros(L); bass = np.zeros(L)
+    def put(buf, at, sig): j = int(at * SR); sig = sig[:L - j]; buf[j:j + len(sig)] += sig
     for b, (ch, mel) in enumerate(SONG):
         t0 = b * 8 * E8; at = t0
-        for nt, d in mel:   # the stadium horns: lead plus a second horn under it
+        for nt, d in mel:   # the hook: a gritty lead, an octave-down double
             if nt != 'R':
-                add(at, brass(hz(nt), d * E8 * (.8 if d < 2 else .94), .11))
-                add(at, brass(mhz(below(nt, ch.rstrip('5')) if ch.rstrip('5') in CH else midi(nt) - 5), d * E8 * .8, .045))
+                add(at, gritty(hz(nt), d * E8 * (.8 if d < 2 else .94), .075))
+                add(at, gritty(hz(nt) / 2, d * E8 * .85, .035))
             at += d * E8
         root = CH[ch][0]
         hits = [(0, 2, False), (2, 1, True), (3, 1, True), (4, 2, False), (6, 1, True), (7, 1, True)]   # ring, chug chug, ring, chug chug
-        for i, d, mute in hits:
-            s = power(root, d * E8 * .95, .07, mute); j = int((t0 + i * E8) * SR); s = s[:L - j]; gtr[j:j + len(s)] += s
-        for i in range(8):   # bass: driving eighths on the root, up to the fifth on the last two
-            add(t0 + i * E8, tri(hz(root + '2') * (1.5 if i >= 6 else 1), E8 * .85, .3))
-            add(t0 + i * E8, square(hz(root + '2') * (1.5 if i >= 6 else 1), E8 * .7, .5, .025))
-        for i in (0, 1, 4, 5): add(t0 + i * E8, kick())   # stomp stomp
-        for i in (2, 6): add(t0 + i * E8, clap(.24)); add(t0 + i * E8, snare(.12))   # clap, with a snare under it
-        for i in range(8): add(t0 + i * E8, noise(.025, .025, .008))   # tight closed hat
-        if b % 8 == 0: add(t0, noise(1.0, .1, .35))
-        if b % 8 == 7:   # tom-ish snare roll into the next part
-            for i in range(8): add(t0 + 4 * E8 + i * S16, snare(.06 + i * .016))
-    out += lowpass(gtr)
-    out /= np.max(np.abs(out)) * 1.12
+        for i, d, mute in hits:   # two guitars, a hair apart in time and tune: double-tracked
+            put(gtr, t0 + i * E8, power(root, d * E8 * .95, .07, mute))
+            put(gtr, t0 + i * E8 + .011, power(root, d * E8 * .93, .06, mute, 1.006))
+        for i in range(8):   # fuzz bass on the root, up to the fifth on the last two
+            f = hz(root + '1'); f = f * 2 if f < 40 else f
+            put(bass, t0 + i * E8, fuzzbass(f * (1.5 if i >= 6 else 1), E8 * .9, .16))
+        for i in (0, 1, 4, 5): add(t0 + i * E8, bigkick())   # stomp stomp
+        for i in (2, 6): add(t0 + i * E8, bigsnare(.3)); add(t0 + i * E8, clap(.18))   # snare and clap together
+        for i in range(8): add(t0 + i * E8, noise(.03, .03, .01))   # hat
+        if b % 4 == 0: add(t0, noise(1.4, .16, .45))   # crash
+        if b % 8 == 7:   # snare roll into the next part
+            for i in range(8): add(t0 + 4 * E8 + i * S16, bigsnare(.08 + i * .025))
+    out += lowpass(gtr, .3) + lowpass(bass, .25)
+    out = np.tanh(out / np.max(np.abs(out)) * 2.2)   # glue it together, loud
+    out /= np.max(np.abs(out)) * 1.5   # then back down to sit with the other games' music
     pcm = (out * 32767).astype('<i2').tobytes()
     dst = os.path.join(H, *name)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '96k', dst], input=pcm, check=True)
     print(dst, round(L / SR, 1), 's')
-render_rock(BA + BA + BB + BA, 138, ('assets', 'can-toss', 'music.mp3'))
+render_rock(BA + BA + BB + BA, 132, ('assets', 'can-toss', 'music.mp3'))
