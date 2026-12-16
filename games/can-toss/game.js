@@ -35,7 +35,7 @@ function key(im) {   // flat magenta (#FF00FF) becomes see-through
 }
 const img = (n, src) => new Promise(r => { const i = new Image; i.onload = () => { P[n] = key(i); r(); }; i.onerror = r; i.src = src; });
 const load = () => Promise.all([
-  ...['can', 'logo', 'backyard-bg', 'hand', 'dog-0', 'dog-1', ...PROPS.map(p => 'prop-' + p), ...CREW.flatMap(c => ['crew-' + c.id + '-wait', 'crew-' + c.id + '-got']), ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
+  ...['can', 'logo', 'backyard-bg', 'hand', 'dog-0', 'dog-1', 'dog-can-right-0', 'dog-can-right-1', 'dog-can-left-0', 'dog-can-left-1', ...PROPS.map(p => 'prop-' + p), ...CREW.flatMap(c => ['crew-' + c.id + '-wait', 'crew-' + c.id + '-got']), ...WORDS.map(w => 'word-' + w)].map(n => img(n, ART + n + '.png')),
   img('endcard-bg', SHARED + 'endcard-bg.png'),
   ...(BR.NFL ? [img('lockup', BR.lockup), img('shield', BR.shield)] : []),
 ]).then(() => document.fonts.ready);
@@ -285,8 +285,9 @@ function dog() {
   const d = G.dog; if (!d) return; const s = to(d.x, d.y, 0); at(s.x, s.y, s.s); shadow(d.x, d.y, .35, .3);
   const f = d.v > 0 ? 1 : -1, leg = reduce ? 0 : (G.t * 14 | 0) % 2, br = '#b5763a';
   if (P['dog-0'] && P['dog-1']) {   // one picture, running right. Flipped when it runs left
-    const im = P['dog-' + (reduce ? 0 : (G.t * 7 | 0) % 2)], w = 1.35 * s.s * im.width / P['dog-0'].width, h = w * im.height / im.width;
-    g.save(); g.translate(s.x, s.y); g.scale(f, 1); draw(im, -w / 2, -h, w, h); if (d.got) canIcon(w * .42, -h * .62, .3 * s.s, 1.4); g.restore(); return;
+    const n = reduce ? 0 : (G.t * 7 | 0) % 2, carry = d.got && P[`dog-can-${f > 0 ? 'right' : 'left'}-${n}`];   // got one: its own pictures, one each way, so the label reads right
+    const im = carry || P['dog-' + n], w = 1.35 * s.s * im.width / P['dog-0'].width, h = w * im.height / im.width;
+    g.save(); g.translate(s.x, s.y); if (!carry) g.scale(f, 1); draw(im, -w / 2, -h, w, h); if (d.got && !carry) canIcon(w * .42, -h * .62, .3 * s.s, 1.4); g.restore(); return;
   }
   b(-4, -6, 8, 3.5, br); b(f > 0 ? 3 : -6, -8.5, 3, 3, br); b(f > 0 ? 5.5 : -7, -7.5, 1.5, 1.5, '#7a4a20'); b(f > 0 ? -5 : 4, -7, 1, 2, br);
   b(-3.5 + leg, -2.5, 1, 2.5, br); b(2 - leg, -2.5, 1, 2.5, br);
